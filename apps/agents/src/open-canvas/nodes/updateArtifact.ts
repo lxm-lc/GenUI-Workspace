@@ -12,7 +12,6 @@ import {
   createContextDocumentMessages,
   ensureStoreInConfig,
   formatReflections,
-  getModelConfig,
   getModelFromConfig,
   isUsingO1MiniModel,
 } from "@/utils";
@@ -32,27 +31,9 @@ export const updateArtifact = async (
 ): Promise<OpenCanvasGraphReturnType> => {
   const startTime = Date.now();
   const requestInfo = extractRequestInfo(config);
-  const { modelProvider, modelName } = getModelConfig(config);
-  let smallModel: Awaited<ReturnType<typeof getModelFromConfig>>;
-  if (modelProvider.includes("openai") || modelName.includes("3-5-sonnet")) {
-    // Custom model is intelligent enough for updating artifacts
-    smallModel = await getModelFromConfig(config, {
-      temperature: 0,
-    });
-  } else {
-    // Custom model is not intelligent enough for updating artifacts
-    smallModel = await getModelFromConfig(
-      {
-        ...config,
-        configurable: {
-          customModelName: "gpt-4o",
-        },
-      },
-      {
-        temperature: 0,
-      }
-    );
-  }
+  const smallModel = await getModelFromConfig(config, {
+    temperature: 0,
+  });
 
   const store = ensureStoreInConfig(config);
   const assistantId = config.configurable?.assistant_id;

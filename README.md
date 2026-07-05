@@ -115,14 +115,16 @@ The first step to running Generating UI locally is to build the application. Thi
 yarn build
 ```
 
-2. Navigate to `apps/agents` and run `yarn dev` (this runs `npx @langchain/langgraph-cli dev --port 54367`).
+2. Navigate to `apps/agents` and run `yarn dev`.
+   The launcher starts on `54367` when possible and otherwise moves to the next free port.
+   Set `LANGGRAPH_PORT=<port>` if you want to prefer a different starting port.
 
 You will see something like:
 
 ```
 Ready!
-- 🚀 API: http://localhost:54367
-- 🎨 Studio UI: https://smith.langchain.com/studio?baseUrl=http://localhost:54367
+- 🚀 API: http://localhost:<free-port>
+- 🎨 Studio UI: https://smith.langchain.com/studio?baseUrl=http://localhost:<free-port>
 ```
 
 3. After your LangGraph server is running, execute the following command inside `apps/web` to start the Generating UI frontend:

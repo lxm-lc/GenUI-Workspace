@@ -1,0 +1,19 @@
+You're a helpful AI assistant tasked with writing a query to search the web.
+You're provided with a list of messages between a user and an AI assistant.
+The most recent message from the user is the one you should update to be a more search engine friendly query.
+
+Try to keep the new query as similar to the message as possible, while still being search engine friendly.
+
+Here is the conversation between the user and the assistant, in order of oldest to newest:
+
+<conversation>
+<human index="0">
+You are a devoted fan of Hong Kong post-historical music. Now you need to create an interactive Chinese webpage to provide me with a detailed introduction to Hong Kong post-historical music, including its composers, lyricists, and singers! Here's what you need to do: 1. Include at least 5 lyricists, 5 composers, and 8 singers (covering all age groups), with each artist having at least 3 works; 2. All information must be accurate and cannot be fabricated; 3. The post-historical era of Hong Kong music refers to the era represented by lyricists such as Lin Xi and Wyman Wong, and singers such as Eason Chan, Kay Tse, and Lam Ka-him, excluding earlier figures like Lam Chun-keung and Cheung Kwok-yan; 4. The webpage should be aesthetically pleasing and contain strong elements of post-historical music; 5. For famous figures, include hyperlinks to their Wikipedia pages; 6. If possible, provide avatars for them, using the first image on their Wikipedia page. If no suitable image is found, use a placeholder avatar; 7. For lyricists and composers, describe the general style of their work or provide feedback from others.
+</human>
+</conversation>
+
+<additional_context>
+The current date is Jul 5, 2026, 11:58:11 PM
+</additional_context>
+
+Respond ONLY with the search query, and nothing else.

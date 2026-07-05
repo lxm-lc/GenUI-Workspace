@@ -114,6 +114,27 @@ const schema = BlockNoteSchema.create({
   },
 })
 
+const HTML_CODE_FENCE_REGEX = /```(?:html)?\s*([\s\S]*?)\s*```/i;
+
+function extractHtmlPreviewSource(content: string): string | undefined {
+  if (!content) {
+    return undefined;
+  }
+
+  const trimmed = content.trim();
+  const fencedMatch = trimmed.match(HTML_CODE_FENCE_REGEX);
+  if (fencedMatch?.[1]) {
+    return fencedMatch[1].trim();
+  }
+
+  const rawHtmlMatch = trimmed.match(/(?:<!doctype html|<html[\s>])[\s\S]*/i);
+  if (rawHtmlMatch?.[0]) {
+    return rawHtmlMatch[0].trim();
+  }
+
+  return undefined;
+}
+
 const cleanText = (text: string) => {
   return text.replaceAll("\\\n", "\n");
 };
@@ -121,9 +142,11 @@ const cleanText = (text: string) => {
 function ViewRawText({
   isRawView,
   setIsRawView,
+  isHtmlPreview,
 }: {
   isRawView: boolean;
   setIsRawView: Dispatch<SetStateAction<boolean>>;
+  isHtmlPreview: boolean;
 }) {
   return (
     <motion.div
@@ -133,7 +156,7 @@ function ViewRawText({
       transition={{ duration: 0.2 }}
     >
       <TooltipIconButton
-        tooltip={`View ${isRawView ? "rendered" : "raw"} markdown`}
+        tooltip={`View ${isRawView ? "source" : isHtmlPreview ? "preview" : "raw"} markdown`}
         variant="outline"
         delayDuration={400}
         onClick={() => setIsRawView((p) => !p)}
@@ -171,8 +194,23 @@ export function TextRendererComponent(props: TextRendererProps) {
   const [isRawView, setIsRawView] = useState(false);
   const [manuallyUpdatingArtifact, setManuallyUpdatingArtifact] =
     useState(false);
+  const currentArtifactContent = artifact
+    ? getArtifactContent(artifact)
+    : undefined;
+  const artifactSource = currentArtifactContent
+    ? isArtifactMarkdownContent(currentArtifactContent)
+      ? currentArtifactContent.fullMarkdown
+      : currentArtifactContent.code
+    : "";
+  const htmlPreviewSource = extractHtmlPreviewSource(artifactSource);
+  const isHtmlPreview = Boolean(htmlPreviewSource);
 
   useEffect(() => {
+    if (isHtmlPreview) {
+      setSelectedBlocks(undefined);
+      return;
+    }
+
     const selectedText = editor.getSelectedText();
     const selection = editor.getSelection();
 
@@ -207,16 +245,26 @@ export function TextRendererComponent(props: TextRendererProps) {
         });
       })();
     }
-  }, [editor.getSelectedText()]);
+  }, [editor.getSelectedText(), artifact, isHtmlPreview, editor, setSelectedBlocks]);
 
   useEffect(() => {
+    if (isHtmlPreview) {
+      setSelectedBlocks(undefined);
+    }
+
     if (!props.isInputVisible) {
       setSelectedBlocks(undefined);
     }
-  }, [props.isInputVisible]);
+  }, [props.isInputVisible, isHtmlPreview, setSelectedBlocks]);
 
   useEffect(() => {
     if (!artifact) {
+      return;
+    }
+    if (isHtmlPreview) {
+      setRawMarkdown(htmlPreviewSource || artifactSource);
+      setUpdateRenderedArtifactRequired(false);
+      setManuallyUpdatingArtifact(false);
       return;
     }
     if (
@@ -247,9 +295,24 @@ export function TextRendererComponent(props: TextRendererProps) {
       setManuallyUpdatingArtifact(false);
       setUpdateRenderedArtifactRequired(false);
     }
-  }, [artifact, updateRenderedArtifactRequired]);
+  }, [
+    artifact,
+    updateRenderedArtifactRequired,
+    isHtmlPreview,
+    htmlPreviewSource,
+    artifactSource,
+    isStreaming,
+    manuallyUpdatingArtifact,
+    editor,
+    setUpdateRenderedArtifactRequired,
+  ]);
 
   useEffect(() => {
+    if (isHtmlPreview) {
+      setRawMarkdown(htmlPreviewSource || artifactSource);
+      return;
+    }
+
     if (isRawView) {
       editor.blocksToMarkdownLossy(editor.document).then(setRawMarkdown);
     } else if (!isRawView && rawMarkdown) {
@@ -265,11 +328,21 @@ export function TextRendererComponent(props: TextRendererProps) {
         setManuallyUpdatingArtifact(false);
       }
     }
-  }, [isRawView, editor]);
+  }, [
+    isRawView,
+    editor,
+    isHtmlPreview,
+    htmlPreviewSource,
+    artifactSource,
+    rawMarkdown,
+  ]);
 
   const isComposition = useRef(false);
 
   const onChange = async () => {
+    if (isHtmlPreview) {
+      return;
+    }
     if (
       isStreaming ||
       manuallyUpdatingArtifact ||
@@ -346,12 +419,32 @@ export function TextRendererComponent(props: TextRendererProps) {
       {props.isHovering && artifact && (
         <div className="absolute flex gap-2 top-2 right-4 z-10">
           <CopyText currentArtifactContent={getArtifactContent(artifact)} />
-          <ViewRawText isRawView={isRawView} setIsRawView={setIsRawView} />
+          <ViewRawText
+            isRawView={isRawView}
+            setIsRawView={setIsRawView}
+            isHtmlPreview={isHtmlPreview}
+          />
         </div>
       )}
-      {isRawView ? (
+      {isHtmlPreview && !isRawView ? (
+        <div className="flex min-h-full flex-col px-[54px]">
+          <div className="mb-3 flex items-center justify-between rounded-2xl border border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-600">
+            <span>HTML preview</span>
+            <span>Use the eye button to inspect the source.</span>
+          </div>
+          <div className="h-[80vh] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <iframe
+              title={currentArtifactContent?.title || "Generated webpage preview"}
+              srcDoc={htmlPreviewSource || ""}
+              className="h-full w-full border-0 bg-white"
+              sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals"
+              key={htmlPreviewSource}
+            />
+          </div>
+        </div>
+      ) : isRawView ? (
         <Textarea
-          className="whitespace-pre-wrap font-mono text-sm px-[54px] border-0 shadow-none h-full outline-none ring-0 rounded-none  focus-visible:ring-0 focus-visible:ring-offset-0"
+          className="whitespace-pre-wrap font-mono text-sm px-[54px] border-0 shadow-none h-[80vh] outline-none ring-0 rounded-none  focus-visible:ring-0 focus-visible:ring-offset-0"
           value={rawMarkdown}
           onChange={onChangeRawMarkdown}
         />

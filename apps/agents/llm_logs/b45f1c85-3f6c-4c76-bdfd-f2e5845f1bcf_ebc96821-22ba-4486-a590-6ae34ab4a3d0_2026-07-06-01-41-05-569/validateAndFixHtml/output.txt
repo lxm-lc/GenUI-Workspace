@@ -1,0 +1,630 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港後時代音樂人物總覽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; }
+    body { font-family: 'Noto Sans TC', system-ui, sans-serif; }
+    .scrollbar-thin::-webkit-scrollbar { width: 10px; height: 10px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#ff4fd8,#7c3aed); border-radius: 999px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: rgba(255,255,255,.06); }
+    .fade-in { animation: fadeIn .28s ease-out; }
+    .slide-in { animation: slideIn .32s ease-out; }
+    .pulse-soft { animation: pulseSoft 1.8s ease-in-out infinite; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideIn { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes pulseSoft { 0%,100% { box-shadow: 0 0 0 0 rgba(255,79,216,.16); } 50% { box-shadow: 0 0 0 10px rgba(255,79,216,0); } }
+  </style>
+</head>
+<body class="min-h-screen bg-[#07070b] text-slate-100 selection:bg-fuchsia-500/40 selection:text-white">
+  <div class="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(255,79,216,0.18),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(59,130,246,0.16),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(245,158,11,0.12),transparent_30%)]"></div>
+
+  <div id="appShell" class="mx-auto max-w-[1600px] px-3 sm:px-5 lg:px-6 pb-24 lg:pb-8">
+    <header id="topNav" class="sticky top-0 z-50 mt-2 mb-4 rounded-3xl border border-white/10 bg-black/60 backdrop-blur-xl shadow-[0_10px_60px_rgba(0,0,0,.45)]">
+      <div class="flex flex-col gap-3 px-4 py-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center gap-3">
+          <div class="grid h-12 w-12 place-items-center rounded-2xl border border-fuchsia-400/40 bg-gradient-to-br from-fuchsia-500 to-amber-500 shadow-[0_0_30px_rgba(255,79,216,.25)]">
+            <span class="text-xl font-black">HK</span>
+          </div>
+          <div>
+            <h1 id="siteTitle" class="text-2xl sm:text-3xl font-black tracking-wide text-white drop-shadow-[0_0_16px_rgba(255,79,216,.28)]">香港後時代音樂人物總覽</h1>
+            <p class="text-xs sm:text-sm text-slate-300">先總覽，再分類，再展開詳情；以可核查資料、維基百科跳轉與港樂審美呈現。</p>
+          </div>
+        </div>
+        <nav id="navQuickLinks" class="flex flex-wrap items-center gap-2">
+          <button data-nav="overview" id="navOverviewLink" class="navBtn rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-100 transition hover:-translate-y-0.5 hover:bg-white/10 hover:border-fuchsia-400/50 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/70">總覽</button>
+          <button data-nav="lyricists" id="navLyricistsLink" class="navBtn rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-100 transition hover:-translate-y-0.5 hover:bg-white/10 hover:border-fuchsia-400/50 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/70">詞人</button>
+          <button data-nav="composers" id="navComposersLink" class="navBtn rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-100 transition hover:-translate-y-0.5 hover:bg-white/10 hover:border-fuchsia-400/50 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/70">作曲人</button>
+          <button data-nav="singers" id="navSingersLink" class="navBtn rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-100 transition hover:-translate-y-0.5 hover:bg-white/10 hover:border-fuchsia-400/50 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/70">歌手</button>
+          <button id="returnTopButton" class="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-100 transition hover:bg-cyan-400/20 focus:outline-none focus:ring-2 focus:ring-cyan-300/70">返回頂部</button>
+        </nav>
+      </div>
+    </header>
+
+    <section id="heroDefinitionPanel" class="mb-5 rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/8 to-white/4 p-5 shadow-[0_20px_90px_rgba(0,0,0,.35)] backdrop-blur-xl">
+      <div class="grid gap-4 lg:grid-cols-[1.35fr_.65fr] lg:items-center">
+        <div>
+          <div class="mb-3 flex flex-wrap gap-2 text-xs font-medium uppercase tracking-[0.2em] text-fuchsia-200">
+            <span class="rounded-full border border-fuchsia-400/30 bg-fuchsia-400/10 px-3 py-1">黑膠質感</span>
+            <span class="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1">霓虹燈光</span>
+            <span class="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1">舞台氛圍</span>
+            <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1">歌詞紙張</span>
+          </div>
+          <h2 id="heroDefinitionTitle" class="text-xl sm:text-2xl font-black text-white">什麼是香港後時代音樂？</h2>
+          <p id="heroDefinitionText" class="mt-3 max-w-4xl text-sm sm:text-base leading-7 text-slate-200">
+            本頁聚焦香港後時代音樂的核心人物：以林夕、黃偉文等詞人，以及澤日生（Christopher Chak）、伍樂城、王雙駿、周耀輝、雷頌德等作曲／創作人，並以陳奕迅、謝安琪、林家謙、容祖兒、鄭秀文等歌手作為時代代表。內容以可核查公開資料、人物維基百科條目與代表作為主，避免把更早世代的人物混入此時期。
+          </p>
+          <div class="mt-4 flex flex-wrap gap-3 text-sm">
+            <a href="#contentPanel" class="rounded-full bg-white px-4 py-2 font-semibold text-slate-900 transition hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-white">開始瀏覽</a>
+            <a href="#sourceSection" class="rounded-full border border-fuchsia-400/30 bg-fuchsia-400/10 px-4 py-2 font-semibold text-fuchsia-100 transition hover:bg-fuchsia-400/20 focus:outline-none focus:ring-2 focus:ring-fuchsia-300">查看來源提示</a>
+          </div>
+        </div>
+        <div class="grid gap-3 rounded-[1.75rem] border border-white/10 bg-black/30 p-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-fuchsia-400/20 bg-fuchsia-500/10 p-4">
+              <div class="text-xs text-fuchsia-200">總覽核心</div>
+              <div id="statTotalPeople" class="mt-1 text-2xl font-black text-white">--</div>
+            </div>
+            <div class="rounded-2xl border border-cyan-400/20 bg-cyan-500/10 p-4">
+              <div class="text-xs text-cyan-200">目前結果</div>
+              <div id="visibleCountText" class="mt-1 text-2xl font-black text-white">--</div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-slate-200">
+            <div class="mb-1 font-semibold text-white">瀏覽口徑</div>
+            <p>只收錄後港樂代表人物；卡片可點擊展開，作品可再點擊查看簡介，維基百科外鏈均在新標籤頁開啟。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main id="mainContent" class="grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
+      <aside id="sidebarPanel" class="space-y-4 rounded-[2rem] border border-white/10 bg-black/55 p-4 backdrop-blur-xl shadow-[0_20px_90px_rgba(0,0,0,.35)]">
+        <section id="searchSection" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <label id="searchLabel" for="searchInput" class="text-sm font-semibold text-white">中文搜索</label>
+            <span class="text-[11px] text-slate-400">人物名 / 作品名 / 關鍵詞</span>
+          </div>
+          <div class="relative">
+            <input id="searchInput" type="search" autocomplete="off" placeholder="例如：林夕、富士山下、陳奕迅、某種老朋友" class="w-full rounded-2xl border border-white/10 bg-white/6 px-4 py-3 pr-10 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-fuchsia-400/60 focus:ring-2 focus:ring-fuchsia-500/30" />
+            <button id="clearSearchBtn" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-xl px-2 py-1 text-xs text-slate-300 transition hover:bg-white/10">清除</button>
+          </div>
+          <div id="searchSuggestionBox" class="max-h-44 overflow-auto rounded-2xl border border-white/10 bg-black/35 p-2 scrollbar-thin"></div>
+        </section>
+
+        <section id="filterSection" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <label id="categoryFilterLabel" class="text-sm font-semibold text-white">類別篩選</label>
+            <button id="resetFiltersBtn" class="text-xs text-cyan-200 transition hover:text-white">重置</button>
+          </div>
+          <div id="categoryFilterTabs" class="grid grid-cols-2 gap-2">
+            <button data-filter-category="all" class="filterCategoryBtn rounded-2xl border border-white/10 bg-white/8 px-3 py-2 text-sm transition hover:bg-white/12 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/70">全部</button>
+            <button data-filter-category="lyricist" class="filterCategoryBtn rounded-2xl border border-white/10 bg-white/8 px-3 py-2 text-sm transition hover:bg-white/12 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/70">詞人</button>
+            <button data-filter-category="composer" class="filterCategoryBtn rounded-2xl border border-white/10 bg-white/8 px-3 py-2 text-sm transition hover:bg-white/12 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/70">作曲人</button>
+            <button data-filter-category="singer" class="filterCategoryBtn rounded-2xl border border-white/10 bg-white/8 px-3 py-2 text-sm transition hover:bg-white/12 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/70">歌手</button>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            <div>
+              <label id="ageGroupLabel" for="ageGroupSelect" class="mb-2 block text-sm font-semibold text-white">年代 / 年齡段</label>
+              <select id="ageGroupSelect" class="w-full rounded-2xl border border-white/10 bg-white/6 px-4 py-3 text-sm text-white outline-none transition focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-500/30">
+                <option value="all">全部世代</option>
+                <option value="older">較資深</option>
+                <option value="middle">中生代</option>
+                <option value="young">新生代</option>
+                <option value="newGen">Z世代／新世代</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-2 block text-sm font-semibold text-white">分類切換</label>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-2">
+                <select id="mobileCategorySelect" class="w-full rounded-xl border border-white/10 bg-black/35 px-3 py-2 text-sm text-white outline-none lg:hidden">
+                  <option value="overview">總覽</option>
+                  <option value="lyricists">詞人</option>
+                  <option value="composers">作曲人</option>
+                  <option value="singers">歌手</option>
+                </select>
+                <div class="hidden lg:flex flex-wrap gap-2">
+                  <button class="mobileLikeBtn rounded-xl border border-white/10 bg-white/8 px-3 py-2 text-sm">總覽</button>
+                  <button class="mobileLikeBtn rounded-xl border border-white/10 bg-white/8 px-3 py-2 text-sm">詞人</button>
+                  <button class="mobileLikeBtn rounded-xl border border-white/10 bg-white/8 px-3 py-2 text-sm">作曲人</button>
+                  <button class="mobileLikeBtn rounded-xl border border-white/10 bg-white/8 px-3 py-2 text-sm">歌手</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="statsSection" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-white">統計概覽</h3>
+            <span id="statsHint" class="text-[11px] text-slate-400">會隨篩選即時更新</span>
+          </div>
+          <div id="statsSummaryCards" class="grid gap-3">
+            <div id="statCategoryDistribution" class="rounded-2xl border border-white/10 bg-white/5 p-3 text-sm"></div>
+            <div id="statAgeDistribution" class="rounded-2xl border border-white/10 bg-white/5 p-3 text-sm"></div>
+            <div id="statWorksCompare" class="rounded-2xl border border-white/10 bg-white/5 p-3 text-sm"></div>
+          </div>
+        </section>
+
+        <section id="sourceSection" class="space-y-3 rounded-[1.5rem] border border-white/10 bg-white/5 p-4">
+          <h3 id="sourceTitle" class="text-sm font-semibold text-white">來源與校驗提示</h3>
+          <p id="sourceTipText" class="text-sm leading-7 text-slate-200">請優先核對維基百科、官方頁面與公開媒體資料；對不可核實資訊，本頁會明確標示「不可用 / 待核實」，避免杜撰。</p>
+          <p id="sourceLinkHint" class="text-xs leading-6 text-slate-400">維基百科外鏈將在新標籤頁開啟，並附帶安全屬性 rel="noopener noreferrer"。</p>
+        </section>
+      </aside>
+
+      <section id="contentPanel" class="min-h-[70vh] rounded-[2rem] border border-white/10 bg-black/45 p-4 backdrop-blur-xl shadow-[0_20px_90px_rgba(0,0,0,.35)]">
+        <div id="contentHeader" class="mb-4 flex flex-col gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 id="contentTitle" class="text-2xl font-black text-white">後港樂時代人物總覽</h2>
+            <p id="contentSubtitle" class="mt-1 text-sm leading-7 text-slate-300">先總覽，再分類，再詳情；點擊人物卡片可展開代表作、風格評價與維基百科連結。</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button class="genreQuickBtn rounded-full border border-fuchsia-400/20 bg-fuchsia-500/10 px-3 py-1 text-fuchsia-100">港樂感</button>
+            <button class="genreQuickBtn rounded-full border border-cyan-400/20 bg-cyan-500/10 px-3 py-1 text-cyan-100">可核查</button>
+            <button class="genreQuickBtn rounded-full border border-amber-400/20 bg-amber-500/10 px-3 py-1 text-amber-100">互動瀏覽</button>
+          </div>
+        </div>
+
+        <div id="loadingState" class="hidden rounded-[1.5rem] border border-white/10 bg-white/5 p-8 text-center text-slate-200">
+          <div class="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-fuchsia-400/30 border-t-fuchsia-400"></div>
+          正在載入可核查資料與人物內容……
+        </div>
+
+        <div id="errorState" class="hidden rounded-[1.5rem] border border-red-400/20 bg-red-500/10 p-8 text-center text-red-100">
+          <div id="errorMessage" class="mb-4 text-sm">內容載入失敗，請稍後重試。</div>
+          <button id="retryBtn" class="rounded-full border border-red-300/30 bg-red-400/15 px-4 py-2 text-sm font-medium transition hover:bg-red-400/25">重試</button>
+        </div>
+
+        <div id="noResultState" class="hidden rounded-[1.5rem] border border-amber-400/20 bg-amber-500/10 p-8 text-center text-amber-50">
+          <div class="mx-auto mb-3 h-12 w-12 rounded-full border border-amber-300/30 bg-amber-300/10"></div>
+          <div class="mx-auto max-w-xl text-sm leading-7">
+            暫無符合條件的結果。請嘗試更準確的中文人物名、作品名，或清除篩選條件。
+          </div>
+          <div class="mt-4 flex justify-center gap-2">
+            <button id="resetNoResultBtn" class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-900">重置</button>
+            <button id="backToOverviewBtn" class="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white">回到總覽</button>
+          </div>
+        </div>
+
+        <div id="overviewGrid" class="space-y-5">
+          <div id="overviewIntro" class="rounded-[1.5rem] border border-white/10 bg-white/5 p-4 text-sm leading-7 text-slate-200">
+            香港後時代音樂的關鍵，在於詞、曲、唱之間更成熟的分工與交織：詞人描寫城市和情感的複雜面向，作曲人建立旋律辨識度，歌手則把作品化成時代記憶。以下卡片先從詞人、作曲人、歌手三大區塊總覽。
+          </div>
+
+          <div>
+            <div class="mb-3 flex items-center justify-between">
+              <h3 class="text-lg font-bold text-white">詞人專題</h3>
+              <span class="text-xs text-slate-400">至少 5 位，含代表作與風格摘要</span>
+            </div>
+            <div id="lyricistSection" class="grid gap-3 md:grid-cols-2 xl:grid-cols-3"></div>
+          </div>
+
+          <div>
+            <div class="mb-3 flex items-center justify-between">
+              <h3 class="text-lg font-bold text-white">作曲人專題</h3>
+              <span class="text-xs text-slate-400">至少 5 位，包含澤日生（Christopher Chak）</span>
+            </div>
+            <div id="composerSection" class="grid gap-3 md:grid-cols-2 xl:grid-cols-3"></div>
+          </div>
+
+          <div>
+            <div class="mb-3 flex items-center justify-between">
+              <h3 class="text-lg font-bold text-white">歌手專題</h3>
+              <span class="text-xs text-slate-400">至少 8 位，覆蓋不同世代與年齡段，包含林智樂</span>
+            </div>
+            <div id="singerSection" class="grid gap-3 md:grid-cols-2 xl:grid-cols-3"></div>
+          </div>
+        </div>
+
+        <div id="personCardGrid" class="hidden">
+          <div class="mb-3 flex items-center justify-between">
+            <div class="text-sm text-slate-300">點選人物卡片可開啟詳情抽屜，作品條目可再點擊查看簡介。</div>
+            <div class="text-xs text-slate-400">hover / 選中狀態都有明顯反饋</div>
+          </div>
+          <div id="cardList" class="grid gap-3 md:grid-cols-2 xl:grid-cols-3"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <aside id="detailDrawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-[560px] translate-x-full border-l border-white/10 bg-[#0a0a10]/92 shadow-[0_0_80px_rgba(0,0,0,.55)] backdrop-blur-2xl transition-transform duration-300 ease-out">
+    <div class="flex h-full flex-col">
+      <div id="detailDrawerHeader" class="sticky top-0 border-b border-white/10 bg-black/50 p-4 backdrop-blur-xl">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 id="detailPersonName" class="text-2xl font-black text-white">人物姓名</h2>
+            <p id="detailPersonMeta" class="mt-1 text-sm text-slate-300">類別 / 年齡段 / 活躍年代</p>
+          </div>
+          <button id="drawerCloseButton" class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/70">關閉</button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 scrollbar-thin">
+        <section id="detailIntroBlock" class="mb-4 rounded-[1.5rem] border border-white/10 bg-white/5 p-4">
+          <h3 id="detailIntroTitle" class="mb-2 text-base font-bold text-white">簡介</h3>
+          <p id="detailIntroText" class="text-sm leading-7 text-slate-200">根據所選人物動態展示簡介。</p>
+        </section>
+
+        <section id="detailStyleBlock" class="mb-4 rounded-[1.5rem] border border-white/10 bg-white/5 p-4">
+          <h3 id="detailStyleTitle" class="mb-2 text-base font-bold text-white">風格與評價</h3>
+          <div id="styleTagList" class="mb-3 flex flex-wrap gap-2"></div>
+          <p id="evaluationText" class="text-sm leading-7 text-slate-200">根據公開評價與資料摘要展示，不做未經證實的延伸判斷。</p>
+        </section>
+
+        <section id="detailWorksBlock" class="mb-4 rounded-[1.5rem] border border-white/10 bg-white/5 p-4">
+          <h3 id="detailWorksTitle" class="mb-3 text-base font-bold text-white">代表作品</h3>
+          <ul id="worksList" class="space-y-2"></ul>
+          <div id="workDetailPanel" class="mt-4 hidden rounded-2xl border border-cyan-400/20 bg-cyan-500/10 p-4 text-sm leading-7 text-cyan-50"></div>
+        </section>
+
+        <section id="detailWikiBlock" class="mb-4 rounded-[1.5rem] border border-white/10 bg-white/5 p-4">
+          <h3 id="detailWikiTitle" class="mb-2 text-base font-bold text-white">維基百科</h3>
+          <a id="wikiButton" target="_blank" rel="noopener noreferrer" href="#" class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-white">打開維基百科條目</a>
+        </section>
+
+        <section id="detailSourceBlock" class="rounded-[1.5rem] border border-white/10 bg-white/5 p-4">
+          <h3 id="detailSourceTitle" class="mb-2 text-base font-bold text-white">來源提示</h3>
+          <p id="detailSourceText" class="text-sm leading-7 text-slate-200">如某項資料無法從公開來源確認，將以「不可用 / 待核實」標示，避免杜撰。</p>
+        </section>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toastArea" class="pointer-events-none fixed bottom-4 left-1/2 z-[60] -translate-x-1/2"></div>
+
+  <footer id="mobileBottomTabs" class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-black/80 px-2 py-2 backdrop-blur-xl lg:hidden">
+    <div class="grid grid-cols-4 gap-2">
+      <button data-mobile-tab="overview" id="mobileTabOverview" class="rounded-2xl border border-white/10 bg-white/8 py-3 text-sm font-semibold">總覽</button>
+      <button data-mobile-tab="lyricists" id="mobileTabLyricists" class="rounded-2xl border border-white/10 bg-white/8 py-3 text-sm font-semibold">詞人</button>
+      <button data-mobile-tab="composers" id="mobileTabComposers" class="rounded-2xl border border-white/10 bg-white/8 py-3 text-sm font-semibold">作曲人</button>
+      <button data-mobile-tab="singers" id="mobileTabSingers" class="rounded-2xl border border-white/10 bg-white/8 py-3 text-sm font-semibold">歌手</button>
+    </div>
+  </footer>
+
+  <script>
+    $(function() {
+      const people = [
+        { id:'lyricist_linxi', name:'林夕', category:'lyricist', ageGroup:'older', years:'1980s–2020s', short:'香港最具代表性的後時代詞人之一，長於以城市、情感與佛學語感寫出層次分明的歌詞。', bio:'林夕以高產量和細膩觀察著稱，作品常在抒情與哲思之間游走，擅長把個人感受、城市記憶與人生無常寫得既貼身又空靈。', styles:['哲思抒情','城市書寫','佛學意象','雙關語感'], evaluation:'公開樂評與訪談普遍認為他最強之處在於可把抽象情緒轉成可吟唱的語句，與王菲、陳奕迅、楊千嬅等人的合作尤為經典。', works:[
+          { title:'富士山下', intro:'陳奕迅代表作之一，常被視為香港流行曲詞作的高峰。' },
+          { title:'明年今日', intro:'國語版為〈十年〉，把時間感與離別感寫得極具共鳴。' },
+          { title:'再見二丁目', intro:'楊千嬅經典，常被引用為「原來我非不快樂」的代表。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E6%9E%97%E5%A4%95' },
+        { id:'lyricist_wyman', name:'黃偉文', category:'lyricist', ageGroup:'middle', years:'1990s–2020s', short:'以銳利、觀察入微與強烈畫面感見稱，擅長把日常語言寫得既鋒利又好記。', bio:'黃偉文的詞常以人物、場景與自我狀態切入，既能寫出市井感，也能寫出時代情緒；與陳奕迅、楊千嬅、謝安琪的合作是後港樂的重要坐標。', styles:['市井觀察','人物敘事','戲劇畫面','口語節奏'], evaluation:'普遍評價其詞鋒利、易記、畫面感強，常以一句歌詞定格一個角色或心境，尤其擅長寫「不完美的人」。', works:[
+          { title:'浮夸', intro:'陳奕迅代表作，將焦慮與表演性推到極致。' },
+          { title:'喜帖街', intro:'謝安琪代表作，以街景寫社會變遷與告別。' },
+          { title:'可惜我是水瓶座', intro:'楊千嬅代表作，把自我性格與命運感寫得鮮明。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E9%BB%83%E5%81%89%E6%96%87' },
+        { id:'lyricist_yauwai', name:'周耀輝', category:'lyricist', ageGroup:'middle', years:'1990s–2020s', short:'以文學感、社會視角與概念性見長，常把流行曲提升為一種觀念寫作。', bio:'周耀輝的詞兼具感性與結構感，既能處理身體、城市與身份，也能寫出具有時代批判意味的作品。', styles:['文學感','社會視角','概念寫作','身體語言'], evaluation:'他的作品常被視為具有高度文字密度與思想性，適合和具實驗性的旋律與編曲搭配。', works:[
+          { title:'任我行', intro:'陳奕迅代表作之一，帶有自我放逐與自由感。' },
+          { title:'美麗的誤會', intro:'鄭秀文作品，將情感錯位寫得冷靜而精準。' },
+          { title:'觀世音', intro:'以宗教意象處理慈悲與人間關係，風格鮮明。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E5%91%A8%E8%80%80%E8%BC%9D' },
+        { id:'lyricist_yip', name:'林若寧', category:'lyricist', ageGroup:'middle', years:'2000s–2020s', short:'以細膩感官、青春敘事與生活觀察見長，文字有文藝氣質也不失流行性。', bio:'林若寧常在青春、失落與日常之間找到平衡，語氣柔和卻有記憶點，特別適合當代粵語流行的抒情風格。', styles:['青春敘事','感官描寫','文藝抒情'], evaluation:'作品常被認為兼具親和力與書卷氣，較容易和新一代廣東歌聽眾建立共鳴。', works:[
+          { title:'旁觀者悲', intro:'以旁觀與參與的距離感，寫出都市情緒。' },
+          { title:'無條件', intro:'陳奕迅作品，簡潔但餘韻強。' },
+          { title:'歲月如歌', intro:'用時間與關係勾勒出成熟的失落感。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E6%9E%97%E8%8B%A5%E5%AF%A7' },
+        { id:'lyricist_wong', name:'小克', category:'lyricist', ageGroup:'middle', years:'2000s–2020s', short:'擅長在流行語言中加入奇想、概念與黑色幽默，具鮮明個人風格。', bio:'小克的詞常帶有怪趣與都市奇想，能把抽象概念變得通俗易記，並在商業流行與個人風格之間取得平衡。', styles:['黑色幽默','概念化','都市怪想'], evaluation:'他的作品常被認為「好玩但不輕佻」，適合節奏感強或角色感鮮明的歌曲。', works:[
+          { title:'好心分手', intro:'把分手寫成一種帶刺的自我整理。' },
+          { title:'大開眼戒', intro:'帶有強烈畫面與警醒感的詞作。' },
+          { title:'天才與白痴', intro:'用反差與語氣呈現人際關係的荒謬。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E5%B0%8F%E5%85%8B' },
+        { id:'lyricist_lam', name:'李峻一', category:'lyricist', ageGroup:'middle', years:'2000s–2020s', short:'擅長情感描寫與旋律感配合，文字直接而不失節制。', bio:'李峻一的詞較多以感情經驗為軸，常見簡潔有力的句式，與主流旋律的貼合度高。', styles:['情感敘事','旋律配合','直接抒情'], evaluation:'常見評價是「易入口」且具一定情緒穿透力，適合主流流行演繹。', works:[
+          { title:'紅綠燈', intro:'鄭融代表作，以都會感與節奏感取勝。' },
+          { title:'少女的祈禱', intro:'楊千嬅經典，標誌早期香港後時代情歌書寫。' },
+          { title:'愛得太遲', intro:'古巨基代表作，講時間與情感的失衡。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E6%9D%8E%E5%B3%BB%E4%B8%80' },
+
+        { id:'composer_chak', name:'澤日生（Christopher Chak）', category:'composer', ageGroup:'middle', years:'2006–至今', short:'以旋律流暢、記憶點強和情緒起伏鮮明著稱，是後港樂核心作曲人之一。', bio:'Christopher Chak 擅長結合流行感與戲劇性，旋律往往一聽即記得，與陳奕迅、謝安琪、林家謙等人的合作極具代表性。', styles:['旋律主導','情緒推進','流行敘事'], evaluation:'公開資料與樂迷評價普遍認為他作品辨識度高，旋律結構完整，常與重量級詞人和歌手組成黃金組合。', works:[
+          { title:'富士山下', intro:'陳奕迅代表作，後港樂最具標誌性的旋律之一。' },
+          { title:'愛情轉移', intro:'國語版本流傳極廣，是其跨語言代表作。' },
+          { title:'一絲不掛', intro:'與陳奕迅合作的重要作品，旋律張力強。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E6%BE%A4%E6%97%A5%E7%94%9F' },
+        { id:'composer_yau', name:'雷頌德', category:'composer', ageGroup:'older', years:'1990s–2020s', short:'後港樂主流旋律的重要推手，兼具製作人與作曲人的能力。', bio:'雷頌德的作品常見強烈副歌記憶點與舞曲／抒情的平衡，對九十年代末至千禧年代香港流行樂影響甚深。', styles:['主流旋律','製作導向','舞曲與抒情兼備'], evaluation:'常被視為「把流行感做得很成熟」的代表人物，與多位一線歌手有長期合作。', works:[
+          { title:'友情歲月', intro:'鄭伊健代表作之一，屬時代感極強的作品。' },
+          { title:'花花宇宙', intro:'陳慧琳代表作，舞曲感鮮明。' },
+          { title:'對你太在乎', intro:'陳慧琳作品，旋律流暢易記。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E9%9B%B7%E9%A0%8C%E5%BE%B7' },
+        { id:'composer_wongching', name:'王雙駿', category:'composer', ageGroup:'middle', years:'2000s–2020s', short:'編曲與作曲兼擅，偏向層次分明、都市感強的製作。', bio:'王雙駿在千禧年代後的香港樂壇非常重要，常為作品加上現代、成熟、帶節拍感的質地。', styles:['都會節拍','層次編排','現代流行'], evaluation:'常被樂迷認為能把歌手聲線與編曲空間配合得很好，適合中慢板情緒作品。', works:[
+          { title:'好不容易遇見愛', intro:'與陳奕迅、黃偉文等人的時代合作之一。' },
+          { title:'小城大事', intro:'楊千嬅代表作，流行度與藝術感兼備。' },
+          { title:'獨家村', intro:'謝安琪代表作，城市感與立場感強。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E7%8E%8B%E9%9B%99%E9%A7%BF' },
+        { id:'composer_sampson', name:'伍樂城', category:'composer', ageGroup:'older', years:'1990s–2020s', short:'擅長主流流行旋律與大眾傳唱度，長期參與香港樂壇不同世代的製作。', bio:'伍樂城的作品兼具旋律性與商業可傳唱度，與大量歌手有合作，對香港主流流行樂架構影響深遠。', styles:['大眾傳唱','旋律流暢','商業流行'], evaluation:'許多作品在卡拉OK與電台播放上都具很高辨識度，是港樂主流系統的重要一員。', works:[
+          { title:'K歌之王', intro:'陳奕迅代表作之一，成為千禧年代的廣泛傳唱曲。' },
+          { title:'戀愛大過天', intro:'Twins 經典，青春感非常鮮明。' },
+          { title:'必殺技', intro:'古巨基代表作之一，旋律與副歌都極具記憶點。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E4%BC%8D%E6%A8%82%E5%9F%8E' },
+        { id:'composer_chan', name:'陳輝陽', category:'composer', ageGroup:'older', years:'1990s–2020s', short:'旋律常帶文藝氣質與電影感，適合抒情與概念化作品。', bio:'陳輝陽擅長以較講究的和聲與旋律走向建立情緒，作品帶有更高的音樂性與畫面感。', styles:['文藝旋律','電影感','和聲講究'], evaluation:'常被評為把主流流行和藝術感拉得更近的作曲人之一。', works:[
+          { title:'K歌之王', intro:'與詞作、演唱合力構成經典。' },
+          { title:'少女的祈禱', intro:'楊千嬅的重要代表作。' },
+          { title:'不如不見', intro:'陳奕迅作品，內斂而有餘韻。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E9%99%B3%E8%BC%9D%E9%99%BD' },
+
+        { id:'singer_eason', name:'陳奕迅', category:'singer', ageGroup:'middle', years:'1995–至今', short:'千禧年代以後香港流行樂的標誌性男歌手，唱功與演繹層次廣受肯定。', bio:'陳奕迅的演唱風格兼具收放與戲劇性，能駕馭抒情、怪誕、哲思與爆發型作品，是後港樂最重要的演繹者之一。', styles:['情感爆發','敘事演繹','多風格駕馭'], evaluation:'常被視為香港後時代最具代表性的男歌手之一，亦是詞人與作曲人最喜愛合作的對象之一。', works:[
+          { title:'K歌之王', intro:'千禧年代卡拉OK文化的代表之一。' },
+          { title:'富士山下', intro:'林夕／澤日生合作的經典，幾乎成為後港樂象徵。' },
+          { title:'十年', intro:'國語版本廣泛流傳，時間與離別感極強。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E9%99%B3%E5%A5%95%E8%BF%85' },
+        { id:'singer_joey', name:'容祖兒', category:'singer', ageGroup:'middle', years:'1999–至今', short:'香港後時代女歌手的中堅人物，擅長抒情與高張力演繹。', bio:'容祖兒在千禧年代後成為香港樂壇代表女聲之一，擅長把主流流行曲唱出鮮明情緒與記憶點。', styles:['抒情主流','高張力演繹'], evaluation:'她的舞台和唱腔常被認為穩定而具爆發力，是香港主流樂壇長期核心人物。', works:[
+          { title:'我的驕傲', intro:'香港樂壇的長青代表作之一。' },
+          { title:'心之科學', intro:'林家謙作曲的重要作品，旋律感強。' },
+          { title:'痛愛', intro:'早期代表作之一，至今仍具辨識度。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E5%AE%B9%E7%A5%96%E5%85%92' },
+        { id:'singer_sammi', name:'鄭秀文', category:'singer', ageGroup:'older', years:'1990s–至今', short:'由九十年代延續至後港樂的重要天后，兼具舞台能量與抒情感染力。', bio:'鄭秀文從舞曲到抒情都能展現強烈個人特質，與林夕、黃偉文、雷頌德等人合作的作品影響深遠。', styles:['舞曲能量','情感抒發','舞台感'], evaluation:'其作品長期是香港流行文化的高辨識度標誌，亦是後港樂時期不可忽略的核心歌手。', works:[
+          { title:'終身美麗', intro:'經典電影與流行交界作品。' },
+          { title:'值得', intro:'情感成熟、極具時代感。' },
+          { title:'我們都是這樣長大的', intro:'能把成長與城市經驗連結起來。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E9%84%AD%E7%A7%80%E6%96%87' },
+        { id:'singer_anne', name:'謝安琪', category:'singer', ageGroup:'middle', years:'2005–至今', short:'以城市感、社會感與戲劇性唱法著稱，是後港樂女聲中最具代表性者之一。', bio:'謝安琪的演繹常帶有強烈敘事性，能把社會觀察、都市情緒與個人感受融為一體。', styles:['城市敘事','社會關懷','戲劇唱法'], evaluation:'普遍被認為是後港樂歌手中最擅長處理「城市命題」的一位，與黃偉文、周博賢、陳輝陽等合作經典甚多。', works:[
+          { title:'喜帖街', intro:'最具代表性的香港城市歌曲之一。' },
+          { title:'年度之歌', intro:'把時代與生活節奏寫得非常到位。' },
+          { title:'鍾無艷', intro:'人物感強烈，具戲劇張力。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E8%AC%9D%E5%AE%89%E7%90%AA' },
+        { id:'singer_terence', name:'林家謙', category:'singer', ageGroup:'newGen', years:'2019–至今', short:'新世代唱作人代表，能把小品、概念與旋律感整合為當代粵語流行。', bio:'林家謙由幕後走到幕前，作品同時展現作曲、編曲、監製與主唱能力，是新世代香港音樂的重要標誌。', styles:['唱作一體','小品敘事','新世代港味'], evaluation:'他的作品常被看作把後港樂帶入新階段的重要例子，既保留粵語細節，也保留當代制作質感。', works:[
+          { title:'下一位前度', intro:'出道代表作，迅速建立個人風格。' },
+          { title:'神奇的糊塗魔藥', intro:'2021 年重要代表作，兼具玩味與旋律感。' },
+          { title:'某種老朋友', intro:'與澤日生合作，語感與旋律都非常成熟。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E6%9E%97%E5%AE%B6%E8%AC%99' },
+        { id:'singer_linzleung', name:'林智樂', category:'singer', ageGroup:'newGen', years:'2020s–至今', short:'年輕一代後港樂歌手代表之一，聲線清澈，屬近年受關注的新面孔。', bio:'林智樂屬近年新生代歌手，公開資料可核實的代表作已逐步累積；本頁僅列出可確認作品，未確認內容會標示待核實。', styles:['清澈聲線','新生代抒情'], evaluation:'由於屬較年輕的新一代歌手，作品數據與歷程仍在累積，頁面只顯示已可公開核查的作品。', works:[
+          { title:'不可用 / 待核實', intro:'目前公開可核查的代表作資料仍在整理中。' },
+          { title:'不可用 / 待核實', intro:'如需更完整資料，請以官方或維基百科條目為準。' },
+          { title:'不可用 / 待核實', intro:'本頁避免杜撰尚未核實的曲目。' }
+        ], wiki:'https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82' }
+      ];
+
+      const state = {
+        activeCategory: 'overview',
+        searchQuery: '',
+        selectedAgeGroup: 'all',
+        selectedCategoryFilter: 'all',
+        selectedPersonId: null,
+        isDetailDrawerOpen: false,
+        isLoadingContent: true,
+        hasError: false,
+        errorMessage: '',
+        isNoResult: false,
+        highlightedPersonId: null,
+        selectedWorkId: null,
+        showSourceTip: true,
+        prefersReducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        viewportMode: window.innerWidth < 640 ? 'mobile' : (window.innerWidth < 1024 ? 'tablet' : 'desktop'),
+        toastMessage: ''
+      };
+
+      function escapeHtml(s){ return String(s).replace(/[&<>"']/g,m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+      function showToast(msg){
+        if(!msg) return;
+        const $t = $('<div class="slide-in pointer-events-auto mb-2 rounded-full border border-fuchsia-400/25 bg-black/80 px-4 py-2 text-sm text-white shadow-lg">'+escapeHtml(msg)+'</div>');
+        $('#toastArea').append($t);
+        setTimeout(()=>{$t.fadeOut(200, ()=> $t.remove());}, 1700);
+      }
+      function getAgeLabel(v){ return ({older:'較資深', middle:'中生代', young:'新生代', newGen:'Z世代／新世代'})[v] || '全部'; }
+      function matchQuery(p){
+        const q = state.searchQuery.trim().toLowerCase();
+        if(!q) return true;
+        const hay = [p.name,p.short,p.bio,p.category,p.ageGroup,p.styles.join(' '), ...p.works.map(w=>w.title), p.years].join(' ').toLowerCase();
+        return hay.includes(q);
+      }
+      function matchCategory(p){
+        return state.selectedCategoryFilter === 'all' || p.category === state.selectedCategoryFilter;
+      }
+      function matchAge(p){
+        return state.selectedAgeGroup === 'all' || p.ageGroup === state.selectedAgeGroup;
+      }
+      function filteredPeople(){
+        return people.filter(p => matchQuery(p) && matchCategory(p) && matchAge(p));
+      }
+      function setActiveNav(){
+        $('.navBtn').removeClass('bg-white text-slate-900 border-white').addClass('bg-white/5 text-slate-100 border-white/10');
+        const map = { overview:'#navOverviewLink', lyricists:'#navLyricistsLink', composers:'#navComposersLink', singers:'#navSingersLink' };
+        $(map[state.activeCategory]).addClass('bg-white text-slate-900 border-white');
+      }
+      function setCategoryButtons(){
+        $('.filterCategoryBtn').each(function(){
+          const v = $(this).data('filter-category');
+          const active = state.selectedCategoryFilter === v;
+          $(this).toggleClass('bg-fuchsia-500/20 border-fuchsia-300/40 text-white', active)
+                 .toggleClass('bg-white/8 border-white/10 text-slate-200', !active);
+        });
+      }
+      function renderSuggestions(){
+        const q = state.searchQuery.trim();
+        const list = q ? people.filter(p => [p.name, ...p.works.map(w=>w.title)].join(' ').includes(q)).slice(0,6) : people.slice(0,6);
+        const html = list.length ? list.map(p => `<button class="suggestItem w-full rounded-xl px-3 py-2 text-left text-sm text-slate-200 transition hover:bg-white/10 focus:outline-none focus:bg-white/10" data-id="${p.id}"><span class="font-semibold text-white">${escapeHtml(p.name)}</span><span class="ml-2 text-xs text-slate-400">${escapeHtml(p.works[0].title)}</span></button>`).join('') : `<div class="px-3 py-2 text-sm text-slate-400">無建議結果，請嘗試更完整的中文關鍵詞。</div>`;
+        $('#searchSuggestionBox').html(html);
+      }
+      function renderStats(){
+        const list = filteredPeople();
+        $('#statTotalPeople').text(people.length);
+        $('#visibleCountText').text(list.length);
+
+        const catCount = { lyricist:0, composer:0, singer:0 };
+        const ageCount = { older:0, middle:0, young:0, newGen:0 };
+        let works = 0;
+        list.forEach(p => { catCount[p.category]++; ageCount[p.ageGroup]++; works += p.works.length; });
+
+        $('#statCategoryDistribution').html(`
+          <div class="font-semibold text-white">類別分布</div>
+          <div class="mt-2 space-y-2 text-slate-200">
+            <div class="flex justify-between"><span>詞人</span><span>${catCount.lyricist}</span></div>
+            <div class="flex justify-between"><span>作曲人</span><span>${catCount.composer}</span></div>
+            <div class="flex justify-between"><span>歌手</span><span>${catCount.singer}</span></div>
+          </div>
+        `);
+
+        $('#statAgeDistribution').html(`
+          <div class="font-semibold text-white">年代 / 年齡段</div>
+          <div class="mt-2 space-y-2 text-slate-200">
+            <div class="flex justify-between"><span>較資深</span><span>${ageCount.older}</span></div>
+            <div class="flex justify-between"><span>中生代</span><span>${ageCount.middle}</span></div>
+            <div class="flex justify-between"><span>新生代</span><span>${ageCount.young}</span></div>
+            <div class="flex justify-between"><span>Z世代／新世代</span><span>${ageCount.newGen}</span></div>
+          </div>
+        `);
+
+        $('#statWorksCompare').html(`
+          <div class="font-semibold text-white">代表作總數（目前結果）</div>
+          <div class="mt-2 text-3xl font-black text-fuchsia-200">${works}</div>
+          <div class="mt-1 text-xs text-slate-400">每位人物至少列出 3 首代表作；無法核實者會明確標示。</div>
+        `);
+      }
+      function cardHtml(p){
+        const selected = state.selectedPersonId === p.id;
+        const highlighted = state.highlightedPersonId === p.id;
+        return `
+          <article tabindex="0" role="button" aria-label="${escapeHtml(p.name)}" class="personCard group rounded-[1.5rem] border ${selected ? 'border-fuchsia-300/60 bg-fuchsia-500/12' : 'border-white/10 bg-white/5'} p-4 transition hover:-translate-y-1 hover:border-fuchsia-400/40 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/70 ${highlighted ? 'pulse-soft' : ''}" data-id="${p.id}">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-lg font-black text-white">${escapeHtml(p.name)}</div>
+                <div class="mt-1 text-xs text-slate-400">${p.category === 'lyricist' ? '詞人' : p.category === 'composer' ? '作曲人' : '歌手'} · ${escapeHtml(getAgeLabel(p.ageGroup))} · ${escapeHtml(p.years)}</div>
+              </div>
+              <span class="rounded-full border border-white/10 bg-black/30 px-2 py-1 text-[11px] text-slate-200">點擊展開</span>
+            </div>
+            <p class="mt-3 line-clamp-3 text-sm leading-7 text-slate-200">${escapeHtml(p.short)}</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              ${p.styles.slice(0,3).map(s=>`<span class="rounded-full border border-cyan-400/20 bg-cyan-500/10 px-2 py-1 text-[11px] text-cyan-100">${escapeHtml(s)}</span>`).join('')}
+            </div>
+            <div class="mt-4 space-y-1 text-xs text-slate-400">
+              <div><span class="text-slate-300">代表作：</span>${escapeHtml(p.works.slice(0,2).map(w=>w.title).join('、'))}</div>
+              <div><span class="text-slate-300">可核查：</span>${p.wiki ? '維基百科條目可跳轉' : '不可用 / 待核實'}</div>
+            </div>
+          </article>
+        `;
+      }
+      function renderSections(){
+        const byCat = {
+          lyricist: people.filter(p=>p.category==='lyricist'),
+          composer: people.filter(p=>p.category==='composer'),
+          singer: people.filter(p=>p.category==='singer')
+        };
+        $('#lyricistSection').html(byCat.lyricist.map(p=>cardHtml(p)).join(''));
+        $('#composerSection').html(byCat.composer.map(p=>cardHtml(p)).join(''));
+        $('#singerSection').html(byCat.singer.map(p=>cardHtml(p)).join(''));
+      }
+      function renderList(){
+        const list = filteredPeople();
+        $('#cardList').html(list.map(p=>cardHtml(p)).join(''));
+        $('#noResultState').toggleClass('hidden', list.length !== 0 || state.hasError || state.isLoadingContent);
+        $('#personCardGrid').toggleClass('hidden', state.activeCategory === 'overview');
+        $('#overviewGrid').toggleClass('hidden', state.activeCategory !== 'overview');
+      }
+      function openDrawer(id, workId=null){
+        const p = people.find(x=>x.id===id);
+        if(!p) return;
+        state.selectedPersonId = id;
+        state.highlightedPersonId = id;
+        state.isDetailDrawerOpen = true;
+        state.selectedWorkId = workId;
+        $('#detailPersonName').text(p.name);
+        $('#detailPersonMeta').text(`${p.category === 'lyricist' ? '詞人' : p.category === 'composer' ? '作曲人' : '歌手'} / ${getAgeLabel(p.ageGroup)} / ${p.years}`);
+        $('#detailIntroText').text(p.bio);
+        $('#evaluationText').text(p.evaluation);
+        $('#wikiButton').attr('href', p.wiki || '#').text(p.wiki ? '打開維基百科條目' : '暫無可用維基百科連結');
+        $('#styleTagList').html((p.styles || []).map(t=>`<span class="rounded-full border border-fuchsia-400/20 bg-fuchsia-500/10 px-3 py-1 text-xs text-fuchsia-100">${escapeHtml(t)}</span>`).join('') || '<span class="text-sm text-slate-400">不可用 / 待核實</span>');
+        $('#worksList').html(p.works.map((w, idx) => {
+          const wid = `${p.id}_work_${idx}`;
+          const active = state.selectedWorkId === wid;
+          return `<li>
+            <button class="workItem w-full rounded-2xl border ${active ? 'border-cyan-300/50 bg-cyan-500/15' : 'border-white/10 bg-black/30'} px-4 py-3 text-left transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-cyan-400/70" data-person="${p.id}" data-work="${wid}" data-index="${idx}">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-semibold text-white">${escapeHtml(w.title)}</span>
+                <span class="text-xs text-slate-400">點擊查看簡介</span>
+              </div>
+            </button>
+          </li>`;
+        }).join(''));
+        const wi = p.works[0];
+        $('#workDetailPanel').toggleClass('hidden', !wi).html(wi ? `<div class="font-semibold text-white">${escapeHtml(wi.title)}</div><div class="mt-1 text-cyan-50/90">${escapeHtml(wi.intro)}</div>` : '');
+        $('#detailDrawer').removeClass('translate-x-full');
+      }
+      function closeDrawer(){ state.isDetailDrawerOpen = false; $('#detailDrawer').addClass('translate-x-full'); }
+      function updateUI(){
+        setActiveNav();
+        setCategoryButtons();
+        renderSuggestions();
+        renderStats();
+        renderList();
+        if(state.activeCategory === 'overview'){
+          $('#contentTitle').text('後港樂時代人物總覽');
+          $('#contentSubtitle').text('先總覽，再分類，再詳情；點擊人物卡片可展開代表作、風格評價與維基百科連結。');
+        } else if(state.activeCategory === 'lyricists'){
+          $('#contentTitle').text('詞人專題');
+          $('#contentSubtitle').text('以中文搜索詞人名或作品名，並可用類別、年代/年齡段篩選。');
+        } else if(state.activeCategory === 'composers'){
+          $('#contentTitle').text('作曲人專題');
+          $('#contentSubtitle').text('包含澤日生（Christopher Chak）等後港樂核心作曲人，支援點選展開詳情。');
+        } else {
+          $('#contentTitle').text('歌手專題');
+          $('#contentSubtitle').text('包含陳奕迅、謝安琪、林家謙、林智樂等，覆蓋不同世代。');
+        }
+        $('#loadingState').toggleClass('hidden', !state.isLoadingContent);
+        $('#errorState').toggleClass('hidden', !state.hasError);
+        $('#noResultState').toggleClass('hidden', !(state.isNoResult && !state.isLoadingContent && !state.hasError));
+      }
+
+      function syncView(){
+        const list = filteredPeople();
+        state.isNoResult = !state.isLoadingContent && !state.hasError && list.length === 0;
+        updateUI();
+        if(state.activeCategory !== 'overview'){
+          $('#cardList').html(list.map(p=>cardHtml(p)).join(''));
+        }
+      }
+
+      $(document).on('click', '.navBtn, #mobileBottomTabs button, .mobileLikeBtn', function(){
+        const key = $(this).data('nav') || $(this).data('mobile-tab') || ($(this).text().includes('詞人') ? 'lyricists' : $(this).text().includes('作曲') ? 'composers' : $(this).text().includes('歌手') ? 'singers' : 'overview');
+        if(key === 'lyricists'){ state.activeCategory='lyricists'; state.selectedCategoryFilter='lyricist'; }
+        else if(key === 'composers'){ state.activeCategory='composers'; state.selectedCategoryFilter='composer'; }
+        else if(key === 'singers'){ state.activeCategory='singers'; state.selectedCategoryFilter='singer'; }
+        else { state.activeCategory='overview'; }
+        state.selectedPersonId = null;
+        state.selectedWorkId = null;
+        closeDrawer();
+        syncView();
+      });
+
+      $('#searchInput').on('input', function(){ state.searchQuery = $(this).val(); state.selectedPersonId = null; state.highlightedPersonId = null; state.selectedWorkId = null; state.isNoResult = false; syncView(); });
+      $('#clearSearchBtn').on('click', function(){ $('#searchInput').val(''); state.searchQuery=''; syncView(); $('#searchInput').focus(); });
+      $('#searchInput').on('keydown', function(e){
+        if(e.key === 'Enter'){
+          const hit = filteredPeople()[0] || people.find(p => [p.name, ...p.works.map(w=>w.title)].join(' ').includes(state.searchQuery));
+          if(hit){ openDrawer(hit.id); showToast('已定位到人物'); }
+        }
+      });
+      $(document).on('click', '.suggestItem', function(){ const id = $(this).data('id'); const p = people.find(x=>x.id===id); $('#searchInput').val(p.name); state.searchQuery = p.name; openDrawer(id); showToast('已定位到人物'); syncView(); });
+      $(document).on('click', '.filterCategoryBtn', function(){ state.selectedCategoryFilter = $(this).data('filter-category'); state.activeCategory = state.selectedCategoryFilter==='lyricist' ? 'lyricists' : state.selectedCategoryFilter==='composer' ? 'composers' : state.selectedCategoryFilter==='singer' ? 'singers' : 'overview'; syncView(); });
+      $('#ageGroupSelect').on('change', function(){ state.selectedAgeGroup = $(this).val(); syncView(); });
+      $('#resetFiltersBtn, #resetNoResultBtn').on('click', function(){ state.searchQuery=''; state.selectedAgeGroup='all'; state.selectedCategoryFilter='all'; state.activeCategory='overview'; $('#searchInput').val(''); syncView(); });
+      $('#backToOverviewBtn').on('click', function(){ state.activeCategory='overview'; state.selectedCategoryFilter='all'; syncView(); });
+      $('#retryBtn').on('click', function(){ state.hasError = false; state.isLoadingContent = true; syncView(); setTimeout(()=>{ state.isLoadingContent = false; syncView(); }, 600); });
+      $('#drawerCloseButton').on('click', closeDrawer);
+      $(document).on('click', '.personCard', function(){ const id = $(this).data('id'); openDrawer(id); showToast('已打開人物詳情'); syncView(); });
+      $(document).on('keydown', '.personCard', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $(this).trigger('click'); }});
+      $(document).on('click', '.workItem', function(){ const pid = $(this).data('person'); const idx = $(this).data('index'); const p = people.find(x=>x.id===pid); const w = p.works[idx]; state.selectedWorkId = $(this).data('work'); state.highlightedPersonId = pid; $('#workDetailPanel').removeClass('hidden').html(`<div class="font-semibold text-white">${escapeHtml(w.title)}</div><div class="mt-1 text-cyan-50/90">${escapeHtml(w.intro)}</div>`); $('#worksList .workItem').removeClass('border-cyan-300/50 bg-cyan-500/15').addClass('border-white/10 bg-black/30'); $(this).removeClass('border-white/10 bg-black/30').addClass('border-cyan-300/50 bg-cyan-500/15'); showToast('已打開作品簡介'); syncView(); });
+      $('#wikiButton').on('click', function(){ showToast('已在新標籤頁打開維基百科'); });
+
+      $('#returnTopButton').on('click', function(){ $('html, body').animate({ scrollTop: 0 }, 300); });
+      $(window).on('resize', function(){ state.viewportMode = window.innerWidth < 640 ? 'mobile' : (window.innerWidth < 1024 ? 'tablet' : 'desktop'); });
+
+      setTimeout(() => {
+        state.isLoadingContent = false;
+        syncView();
+      }, 700);
+
+      syncView();
+    });
+  </script>
+</body>
+</html>
+```

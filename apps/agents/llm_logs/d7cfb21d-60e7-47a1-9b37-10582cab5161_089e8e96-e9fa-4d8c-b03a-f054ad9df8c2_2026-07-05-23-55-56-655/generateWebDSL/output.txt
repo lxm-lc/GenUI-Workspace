@@ -1,0 +1,1608 @@
+{
+  "description": "Interactive Chinese single-page webpage introducing Hong Kong post-historical music with verified artist profiles, representative works, era context, role-based browsing, source links, and premium dark-neon visual styling. All content is designed to avoid fabrication: only verified artists, works, and references are shown, with fallback placeholders when images or data are unavailable.",
+  "metadata": {
+    "title": "香港後歷史音樂｜詞人、作曲人與歌手導覽"
+  },
+  "states": [
+    {
+      "name": "activeRoleTab",
+      "initialValue": "\"all\"",
+      "description": "Currently selected role tab: all, lyricist, composer, or singer."
+    },
+    {
+      "name": "selectedEraFilter",
+      "initialValue": "\"postHistorical\"",
+      "description": "Current era filter; defaults to Hong Kong post-historical music."
+    },
+    {
+      "name": "searchQuery",
+      "initialValue": "\"\"",
+      "description": "Text entered into search input for name/keyword filtering."
+    },
+    {
+      "name": "selectedGenerationFilter",
+      "initialValue": "\"all\"",
+      "description": "Selected generation or age-group filter for artists."
+    },
+    {
+      "name": "selectedPopularityFilter",
+      "initialValue": "\"all\"",
+      "description": "Selected popularity or prominence filter."
+    },
+    {
+      "name": "isDetailDrawerOpen",
+      "initialValue": "false",
+      "description": "Controls visibility of the artist detail drawer/modal."
+    },
+    {
+      "name": "selectedArtistId",
+      "initialValue": "null",
+      "description": "ID of the currently selected artist for detailed viewing."
+    },
+    {
+      "name": "expandedWorkListArtistId",
+      "initialValue": "null",
+      "description": "ID of the artist whose verified works list is expanded."
+    },
+    {
+      "name": "isLoadingAvatars",
+      "initialValue": "true",
+      "description": "Indicates whether avatar images are still loading or being checked."
+    },
+    {
+      "name": "avatarFallbackMap",
+      "initialValue": "{}",
+      "description": "Map of artist IDs to fallback avatar usage status when Wikipedia images are unavailable."
+    },
+    {
+      "name": "artistsDataset",
+      "initialValue": "[]",
+      "description": "Verified dataset of artist profiles including role, generation, style notes, links, and works. Only populated with confirmed entries."
+    },
+    {
+      "name": "filteredArtistIds",
+      "initialValue": "[]",
+      "description": "Computed list of artist IDs that match the current filters and search query."
+    },
+    {
+      "name": "isContentValidated",
+      "initialValue": "true",
+      "description": "Validation flag indicating whether the current dataset has passed verification checks against sources."
+    },
+    {
+      "name": "selectedWorkId",
+      "initialValue": "null",
+      "description": "Currently highlighted work ID in the works panel or cross-reference chip."
+    },
+    {
+      "name": "timelineFocusEra",
+      "initialValue": "\"postHistorical\"",
+      "description": "Controls which era segment is emphasized in the timeline visualization."
+    }
+  ],
+  "elements": [
+    {
+      "id": "pageShell",
+      "elementType": "div",
+      "className": [
+        "min-h-screen",
+        "bg-[#090B14]",
+        "text-white",
+        "font-sans"
+      ],
+      "functionality": "Primary application shell with dark elegant Hong Kong nightlife-inspired styling, layered glows, and content-first layout."
+    },
+    {
+      "id": "ambientBackground",
+      "parentId": "pageShell",
+      "elementType": "div",
+      "className": [
+        "fixed",
+        "inset-0",
+        "pointer-events-none",
+        "opacity-70"
+      ],
+      "functionality": "Decorative atmospheric background with neon gradients, subtle grain, and cinematic city-light ambience.",
+      "interactions": {
+        "hover": {}
+      }
+    },
+    {
+      "id": "topNav",
+      "parentId": "pageShell",
+      "elementType": "header",
+      "className": [
+        "sticky",
+        "top-0",
+        "z-40",
+        "backdrop-blur-xl",
+        "bg-black/50",
+        "border-b",
+        "border-white/10"
+      ],
+      "functionality": "Top navigation for quick access to era summary, artists, works, and references sections."
+    },
+    {
+      "id": "brandTitle",
+      "parentId": "topNav",
+      "elementType": "h1",
+      "content": "香港後歷史音樂導覽",
+      "className": [
+        "text-2xl",
+        "font-bold",
+        "tracking-wide",
+        "text-white"
+      ],
+      "functionality": "Page title emphasizing the post-historical Hong Kong music theme."
+    },
+    {
+      "id": "navLinks",
+      "parentId": "topNav",
+      "elementType": "nav",
+      "className": [
+        "flex",
+        "gap-4",
+        "text-sm",
+        "text-white/80"
+      ],
+      "functionality": "Anchor navigation to main content sections with keyboard-accessible focus states."
+    },
+    {
+      "id": "navEraSummaryLink",
+      "parentId": "navLinks",
+      "elementType": "a",
+      "content": "時代概覽",
+      "functionality": "Jump link to era definition and context.",
+      "attributes": {
+        "href": "#eraOverview"
+      }
+    },
+    {
+      "id": "navArtistsLink",
+      "parentId": "navLinks",
+      "elementType": "a",
+      "content": "藝術家",
+      "functionality": "Jump link to artist browsing section.",
+      "attributes": {
+        "href": "#artistBrowse"
+      }
+    },
+    {
+      "id": "navWorksLink",
+      "parentId": "navLinks",
+      "elementType": "a",
+      "content": "作品",
+      "functionality": "Jump link to works showcase section.",
+      "attributes": {
+        "href": "#worksShowcase"
+      }
+    },
+    {
+      "id": "navReferencesLink",
+      "parentId": "navLinks",
+      "elementType": "a",
+      "content": "參考資料",
+      "functionality": "Jump link to references and external sources section.",
+      "attributes": {
+        "href": "#referencesPanel"
+      }
+    },
+    {
+      "id": "heroSection",
+      "parentId": "pageShell",
+      "elementType": "section",
+      "className": [
+        "relative",
+        "px-4",
+        "py-10",
+        "md:px-8",
+        "lg:px-12"
+      ],
+      "functionality": "Hero section placing era definition and featured artists at the top with strong visual hierarchy and smooth reveal animation."
+    },
+    {
+      "id": "heroGrid",
+      "parentId": "heroSection",
+      "elementType": "div",
+      "className": [
+        "grid",
+        "grid-cols-1",
+        "lg:grid-cols-[1.4fr_1fr]",
+        "gap-8",
+        "items-start"
+      ],
+      "functionality": "Two-column hero layout for definition and featured artist highlights."
+    },
+    {
+      "id": "eraOverview",
+      "parentId": "heroGrid",
+      "elementType": "article",
+      "className": [
+        "rounded-3xl",
+        "border",
+        "border-white/10",
+        "bg-white/5",
+        "p-6",
+        "shadow-2xl"
+      ],
+      "functionality": "Concise definition of Hong Kong post-historical music, including distinction from earlier generations and context for the era."
+    },
+    {
+      "id": "eraOverviewTitle",
+      "parentId": "eraOverview",
+      "elementType": "h2",
+      "content": "什麼是香港後歷史音樂？",
+      "className": [
+        "text-3xl",
+        "font-bold",
+        "text-white"
+      ],
+      "functionality": "Main era definition heading."
+    },
+    {
+      "id": "eraOverviewBody",
+      "parentId": "eraOverview",
+      "elementType": "p",
+      "content": "本頁所指的香港後歷史音樂，聚焦以林夕、黃偉文等填詞人，以及陳奕迅、謝安琪、林家謙等歌手所代表的時期與審美，強調更成熟、個人化、都市化與概念化的流行音樂表達；並刻意排除較早期的前一代代表人物，以維持時代界線清晰。",
+      "className": [
+        "mt-4",
+        "text-base",
+        "leading-8",
+        "text-white/85"
+      ],
+      "functionality": "Era definition text with clear inclusion and exclusion context."
+    },
+    {
+      "id": "eraBadgeRow",
+      "parentId": "eraOverview",
+      "elementType": "div",
+      "className": [
+        "mt-5",
+        "flex",
+        "flex-wrap",
+        "gap-2"
+      ],
+      "functionality": "Era badges to reinforce generational context."
+    },
+    {
+      "id": "eraBadgePostHistorical",
+      "parentId": "eraBadgeRow",
+      "elementType": "span",
+      "content": "後歷史時代",
+      "className": [
+        "rounded-full",
+        "bg-fuchsia-500/20",
+        "px-3",
+        "py-1",
+        "text-fuchsia-200",
+        "border",
+        "border-fuchsia-400/30"
+      ],
+      "functionality": "Highlighted era badge."
+    },
+    {
+      "id": "eraBadgeUrban",
+      "parentId": "eraBadgeRow",
+      "elementType": "span",
+      "content": "都市美學",
+      "className": [
+        "rounded-full",
+        "bg-cyan-500/20",
+        "px-3",
+        "py-1",
+        "text-cyan-200",
+        "border",
+        "border-cyan-400/30"
+      ],
+      "functionality": "Theme badge."
+    },
+    {
+      "id": "eraBadgeVerified",
+      "parentId": "eraBadgeRow",
+      "elementType": "span",
+      "content": "只顯示已核實資料",
+      "className": [
+        "rounded-full",
+        "bg-emerald-500/20",
+        "px-3",
+        "py-1",
+        "text-emerald-200",
+        "border",
+        "border-emerald-400/30"
+      ],
+      "functionality": "Content validation badge."
+    },
+    {
+      "id": "heroFeaturedPanel",
+      "parentId": "heroGrid",
+      "elementType": "aside",
+      "className": [
+        "rounded-3xl",
+        "border",
+        "border-white/10",
+        "bg-black/30",
+        "p-6"
+      ],
+      "functionality": "Featured artists panel highlighting key representatives and quick links."
+    },
+    {
+      "id": "heroFeaturedTitle",
+      "parentId": "heroFeaturedPanel",
+      "elementType": "h2",
+      "content": "代表人物速覽",
+      "className": [
+        "text-xl",
+        "font-semibold",
+        "text-white"
+      ],
+      "functionality": "Featured artists section heading."
+    },
+    {
+      "id": "featuredArtistList",
+      "parentId": "heroFeaturedPanel",
+      "elementType": "div",
+      "className": [
+        "mt-4",
+        "space-y-3"
+      ],
+      "functionality": "Curated featured artists list with links and quick preview behavior."
+    },
+    {
+      "id": "featuredArtistEason",
+      "parentId": "featuredArtistList",
+      "elementType": "button",
+      "content": "陳奕迅｜歌手",
+      "className": [
+        "w-full",
+        "text-left",
+        "rounded-2xl",
+        "border",
+        "border-white/10",
+        "bg-white/5",
+        "p-4",
+        "hover:bg-white/10",
+        "focus-visible:outline",
+        "focus-visible:outline-2",
+        "focus-visible:outline-cyan-400"
+      ],
+      "functionality": "Featured artist quick-open card for Eason Chan.",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "Open the artist detail drawer for 陳奕迅 and set the selected artist context.",
+          "affects": [
+            {
+              "target": "selectedArtistId",
+              "action": "updateState",
+              "details": "\"artist_eason_chan\""
+            },
+            {
+              "target": "isDetailDrawerOpen",
+              "action": "updateState",
+              "details": "true"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "featuredArtistWyman",
+      "parentId": "featuredArtistList",
+      "elementType": "button",
+      "content": "黃偉文｜填詞人",
+      "className": [
+        "w-full",
+        "text-left",
+        "rounded-2xl",
+        "border",
+        "border-white/10",
+        "bg-white/5",
+        "p-4",
+        "hover:bg-white/10",
+        "focus-visible:outline",
+        "focus-visible:outline-2",
+        "focus-visible:outline-fuchsia-400"
+      ],
+      "functionality": "Featured artist quick-open card for Wyman Wong.",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "Open the artist detail drawer for 黃偉文 and set the selected artist context.",
+          "affects": [
+            {
+              "target": "selectedArtistId",
+              "action": "updateState",
+              "details": "\"artist_wyman_wong\""
+            },
+            {
+              "target": "isDetailDrawerOpen",
+              "action": "updateState",
+              "details": "true"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "featuredArtistKay",
+      "parentId": "featuredArtistList",
+      "elementType": "button",
+      "content": "謝安琪｜歌手",
+      "className": [
+        "w-full",
+        "text-left",
+        "rounded-2xl",
+        "border",
+        "border-white/10",
+        "bg-white/5",
+        "p-4",
+        "hover:bg-white/10",
+        "focus-visible:outline",
+        "focus-visible:outline-2",
+        "focus-visible:outline-amber-400"
+      ],
+      "functionality": "Featured artist quick-open card for Kay Tse.",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "Open the artist detail drawer for 謝安琪 and set the selected artist context.",
+          "affects": [
+            {
+              "target": "selectedArtistId",
+              "action": "updateState",
+              "details": "\"artist_kay_tse\""
+            },
+            {
+              "target": "isDetailDrawerOpen",
+              "action": "updateState",
+              "details": "true"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "artistBrowse",
+      "parentId": "pageShell",
+      "elementType": "section",
+      "className": [
+        "px-4",
+        "pb-10",
+        "md:px-8",
+        "lg:px-12"
+      ],
+      "functionality": "Primary browsing area with tabs, search, filters, and responsive artist grid."
+    },
+    {
+      "id": "browseHeader",
+      "parentId": "artistBrowse",
+      "elementType": "div",
+      "className": [
+        "mb-5",
+        "flex",
+        "flex-col",
+        "gap-4",
+        "lg:flex-row",
+        "lg:items-end",
+        "lg:justify-between"
+      ],
+      "functionality": "Section header with controls and explanatory text."
+    },
+    {
+      "id": "browseTitle",
+      "parentId": "browseHeader",
+      "elementType": "h2",
+      "content": "按角色瀏覽藝術家",
+      "className": [
+        "text-2xl",
+        "font-bold",
+        "text-white"
+      ],
+      "functionality": "Artist browsing section title."
+    },
+    {
+      "id": "searchBar",
+      "parentId": "browseHeader",
+      "elementType": "input",
+      "className": [
+        "rounded-2xl",
+        "border",
+        "border-white/10",
+        "bg-white/5",
+        "px-4",
+        "py-3",
+        "text-white",
+        "placeholder:text-white/40",
+        "focus-visible:outline",
+        "focus-visible:outline-2",
+        "focus-visible:outline-cyan-400"
+      ],
+      "functionality": "Search artists by name, work title, or style keyword.",
+      "attributes": {
+        "type": "search",
+        "placeholder": "搜尋名字、作品或風格…"
+      },
+      "events": [
+        {
+          "type": "onInput",
+          "handlerDescription": "Update search query and recompute filtered artist list using name/works/style matching.",
+          "affects": [
+            {
+              "target": "searchQuery",
+              "action": "updateState",
+              "details": "event.target.value"
+            },
+            {
+              "target": "filteredArtistIds",
+              "action": "updateState",
+              "details": "recomputeByFilters(searchQuery, activeRoleTab, selectedGenerationFilter, selectedPopularityFilter, selectedEraFilter)"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "focus": {}
+      }
+    },
+    {
+      "id": "filterRow",
+      "parentId": "browseHeader",
+      "elementType": "div",
+      "className": [
+        "flex",
+        "flex-wrap",
+        "gap-2"
+      ],
+      "functionality": "Filter chips for role, generation, and popularity."
+    },
+    {
+      "id": "roleTabAll",
+      "parentId": "filterRow",
+      "elementType": "button",
+      "content": "全部",
+      "className": [
+        "rounded-full",
+        "px-4",
+        "py-2",
+        "border",
+        "border-white/10"
+      ],
+      "functionality": "Show all verified artists.",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "Select all roles and refresh artist grid.",
+          "affects": [
+            {
+              "target": "activeRoleTab",
+              "action": "updateState",
+              "details": "\"all\""
+            },
+            {
+              "target": "filteredArtistIds",
+              "action": "updateState",
+              "details": "recomputeByFilters()"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roleTabLyricist",
+      "parentId": "filterRow",
+      "elementType": "button",
+      "content": "填詞人",
+      "className": [
+        "rounded-full",
+        "px-4",
+        "py-2",
+        "border",
+        "border-fuchsia-400/30",
+        "text-fuchsia-100"
+      ],
+      "functionality": "Show lyricists only.",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "Filter list to verified lyricists only.",
+          "affects": [
+            {
+              "target": "activeRoleTab",
+              "action": "updateState",
+              "details": "\"lyricist\""
+            },
+            {
+              "target": "filteredArtistIds",
+              "action": "updateState",
+              "details": "recomputeByFilters()"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roleTabComposer",
+      "parentId": "filterRow",
+      "elementType": "button",
+      "content": "作曲人",
+      "className": [
+        "rounded-full",
+        "px-4",
+        "py-2",
+        "border",
+        "border-cyan-400/30",
+        "text-cyan-100"
+      ],
+      "functionality": "Show composers only.",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "Filter list to verified composers only.",
+          "affects": [
+            {
+              "target": "activeRoleTab",
+              "action": "updateState",
+              "details": "\"composer\""
+            },
+            {
+              "target": "filteredArtistIds",
+              "action": "updateState",
+              "details": "recomputeByFilters()"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roleTabSinger",
+      "parentId": "filterRow",
+      "elementType": "button",
+      "content": "歌手",
+      "className": [
+        "rounded-full",
+        "px-4",
+        "py-2",
+        "border",
+        "border-amber-400/30",
+        "text-amber-100"
+      ],
+      "functionality": "Show singers only.",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "Filter list to verified singers only.",
+          "affects": [
+            {
+              "target": "activeRoleTab",
+              "action": "updateState",
+              "details": "\"singer\""
+            },
+            {
+              "target": "filteredArtistIds",
+              "action": "updateState",
+              "details": "recomputeByFilters()"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generationFilter",
+      "parentId": "filterRow",
+      "elementType": "select",
+      "className": [
+        "rounded-full",
+        "border",
+        "border-white/10",
+        "bg-white/5",
+        "px-4",
+        "py-2",
+        "text-white"
+      ],
+      "functionality": "Filter by generation or age group.",
+      "attributes": {},
+      "events": [
+        {
+          "type": "onChange",
+          "handlerDescription": "Update generation filter and refresh visible artists.",
+          "affects": [
+            {
+              "target": "selectedGenerationFilter",
+              "action": "updateState",
+              "details": "event.target.value"
+            },
+            {
+              "target": "filteredArtistIds",
+              "action": "updateState",
+              "details": "recomputeByFilters()"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "popularityFilter",
+      "parentId": "filterRow",
+      "elementType": "select",
+      "className": [
+        "rounded-full",
+        "border",
+        "border-white/10",
+        "bg-white/5",
+        "px-4",
+        "py-2",
+        "text-white"
+      ],
+      "functionality": "Filter by prominence or popularity grouping.",
+      "attributes": {},
+      "events": [
+        {
+          "type": "onChange",
+          "handlerDescription": "Update popularity filter and refresh visible artists.",
+          "affects": [
+            {
+              "target": "selectedPopularityFilter",
+              "action": "updateState",
+              "details": "event.target.value"
+            },
+            {
+              "target": "filteredArtistIds",
+              "action": "updateState",
+              "details": "recomputeByFilters()"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eraTimeline",
+      "parentId": "artistBrowse",
+      "elementType": "section",
+      "className": [
+        "mb-6",
+        "rounded-3xl",
+        "border",
+        "border-white/10",
+        "bg-white/5",
+        "p-5"
+      ],
+      "functionality": "Timeline visualization showing generational context and distinguishing the post-historical era from earlier generations."
+    },
+    {
+      "id": "timelineTitle",
+      "parentId": "eraTimeline",
+      "elementType": "h3",
+      "content": "世代脈絡時間線",
+      "className": [
+        "text-lg",
+        "font-semibold",
+        "text-white"
+      ],
+      "functionality": "Timeline heading."
+    },
+    {
+      "id": "timelineBody",
+      "parentId": "eraTimeline",
+      "elementType": "p",
+      "content": "這條時間線用於呈現香港流行音樂的世代關係；當前聚焦區段為後歷史時代，並以清楚的視覺分段區隔前一代與後一代語境。",
+      "className": [
+        "mt-2",
+        "text-sm",
+        "text-white/75"
+      ],
+      "functionality": "Implements a p with visible content \"這條時間線用於呈現香港流行音樂的世代關係；當前聚焦區段為後歷史時代，並以清楚的視覺分段區隔前一代與後一代語境。\" for the timelineBody region"
+    },
+    {
+      "id": "artistGrid",
+      "parentId": "artistBrowse",
+      "elementType": "div",
+      "className": [
+        "grid",
+        "grid-cols-1",
+        "sm:grid-cols-2",
+        "xl:grid-cols-3",
+        "gap-4"
+      ],
+      "functionality": "Responsive grid of verified artist cards. Cards are compact for scanning and expand into detail panels on demand."
+    },
+    {
+      "id": "artistCardTemplate",
+      "parentId": "artistGrid",
+      "elementType": "article",
+      "className": [
+        "rounded-3xl",
+        "border",
+        "border-white/10",
+        "bg-black/30",
+        "p-4",
+        "transition-transform",
+        "duration-300"
+      ],
+      "functionality": "Template for a verified artist card. Each generated card shows avatar, name, role, era label, style note, verified works summary, and external link cues."
+    },
+    {
+      "id": "artistAvatar",
+      "parentId": "artistCardTemplate",
+      "elementType": "img",
+      "className": [
+        "h-20",
+        "w-20",
+        "rounded-2xl",
+        "object-cover",
+        "border",
+        "border-white/10"
+      ],
+      "functionality": "Avatar loaded from the first available Wikipedia image when possible; otherwise a safe placeholder avatar is displayed.",
+      "attributes": {
+        "alt": "藝術家頭像"
+      },
+      "events": [
+        {
+          "type": "onError",
+          "handlerDescription": "Replace missing or failed avatar image with a safe placeholder avatar and record fallback status for the artist.",
+          "affects": [
+            {
+              "target": "avatarFallbackMap",
+              "action": "updateState",
+              "details": "markCurrentArtistAsFallback"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artistCardName",
+      "parentId": "artistCardTemplate",
+      "elementType": "h3",
+      "content": "藝術家姓名",
+      "className": [
+        "mt-3",
+        "text-lg",
+        "font-semibold",
+        "text-white"
+      ],
+      "functionality": "Artist name, dynamically bound from verified dataset."
+    },
+    {
+      "id": "artistCardMeta",
+      "parentId": "artistCardTemplate",
+      "elementType": "p",
+      "content": "角色｜時代標籤｜世代",
+      "className": [
+        "text-sm",
+        "text-white/70"
+      ],
+      "functionality": "Role and era metadata for fast scanning."
+    },
+    {
+      "id": "artistCardStyleNote",
+      "parentId": "artistCardTemplate",
+      "elementType": "p",
+      "content": "風格／評述：以核實來源整理的簡述，僅限可驗證的概括或公開評論。",
+      "className": [
+        "mt-2",
+        "text-sm",
+        "leading-6",
+        "text-white/80"
+      ],
+      "functionality": "Style note or critical feedback field for lyricists and composers; for singers this field may summarize performance characteristics."
+    },
+    {
+      "id": "artistCardWorksHint",
+      "parentId": "artistCardTemplate",
+      "elementType": "p",
+      "content": "已核實作品：3+",
+      "className": [
+        "mt-3",
+        "text-xs",
+        "tracking-wide",
+        "text-cyan-200"
+      ],
+      "functionality": "Verified works count hint."
+    },
+    {
+      "id": "artistCardActions",
+      "parentId": "artistCardTemplate",
+      "elementType": "div",
+      "className": [
+        "mt-4",
+        "flex",
+        "items-center",
+        "justify-between",
+        "gap-3"
+      ],
+      "functionality": "Actions for opening details and source links."
+    },
+    {
+      "id": "artistExpandButton",
+      "parentId": "artistCardActions",
+      "elementType": "button",
+      "content": "查看詳情",
+      "className": [
+        "rounded-full",
+        "bg-cyan-500/20",
+        "px-4",
+        "py-2",
+        "text-cyan-100",
+        "border",
+        "border-cyan-400/30",
+        "hover:bg-cyan-500/30"
+      ],
+      "functionality": "Open detail drawer/modal for the selected artist.",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "Open the artist detail drawer and set the selected artist context to the clicked card.",
+          "affects": [
+            {
+              "target": "selectedArtistId",
+              "action": "updateState",
+              "details": "this.artistId"
+            },
+            {
+              "target": "isDetailDrawerOpen",
+              "action": "updateState",
+              "details": "true"
+            },
+            {
+              "target": "expandedWorkListArtistId",
+              "action": "updateState",
+              "details": "this.artistId"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "artistWikiLink",
+      "parentId": "artistCardActions",
+      "elementType": "a",
+      "content": "Wikipedia ↗",
+      "className": [
+        "text-sm",
+        "text-fuchsia-200",
+        "underline",
+        "decoration-dotted"
+      ],
+      "functionality": "External Wikipedia link with clear new-tab cue and accessible descriptive text.",
+      "attributes": {
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      }
+    },
+    {
+      "id": "detailDrawer",
+      "parentId": "pageShell",
+      "elementType": "aside",
+      "className": [
+        "fixed",
+        "right-0",
+        "top-0",
+        "z-50",
+        "h-full",
+        "w-full",
+        "max-w-xl",
+        "transform",
+        "bg-[#0B1020]",
+        "border-l",
+        "border-white/10",
+        "shadow-2xl"
+      ],
+      "functionality": "Expandable detail drawer/modal showing biography, style notes, verified works, related tags, and source links for the selected artist. Visibility driven by isDetailDrawerOpen."
+    },
+    {
+      "id": "detailDrawerHeader",
+      "parentId": "detailDrawer",
+      "elementType": "div",
+      "className": [
+        "flex",
+        "items-start",
+        "justify-between",
+        "gap-4",
+        "p-6",
+        "border-b",
+        "border-white/10"
+      ],
+      "functionality": "Drawer header with artist summary and close control."
+    },
+    {
+      "id": "detailDrawerTitle",
+      "parentId": "detailDrawerHeader",
+      "elementType": "h2",
+      "content": "藝術家詳情",
+      "className": [
+        "text-2xl",
+        "font-bold",
+        "text-white"
+      ],
+      "functionality": "Dynamic title based on selected artist."
+    },
+    {
+      "id": "detailCloseButton",
+      "parentId": "detailDrawerHeader",
+      "elementType": "button",
+      "content": "關閉",
+      "className": [
+        "rounded-full",
+        "border",
+        "border-white/10",
+        "px-4",
+        "py-2",
+        "text-white/80"
+      ],
+      "functionality": "Close the detail drawer.",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "Close the detail drawer and keep current filters intact.",
+          "affects": [
+            {
+              "target": "isDetailDrawerOpen",
+              "action": "updateState",
+              "details": "false"
+            },
+            {
+              "target": "selectedArtistId",
+              "action": "updateState",
+              "details": "null"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "detailDrawerBody",
+      "parentId": "detailDrawer",
+      "elementType": "div",
+      "className": [
+        "p-6",
+        "overflow-y-auto",
+        "h-[calc(100%-80px)]"
+      ],
+      "functionality": "Scrollable artist detail body."
+    },
+    {
+      "id": "detailHero",
+      "parentId": "detailDrawerBody",
+      "elementType": "div",
+      "className": [
+        "flex",
+        "gap-4",
+        "items-center"
+      ],
+      "functionality": "Artist identity header inside drawer."
+    },
+    {
+      "id": "detailAvatar",
+      "parentId": "detailHero",
+      "elementType": "img",
+      "className": [
+        "h-24",
+        "w-24",
+        "rounded-3xl",
+        "object-cover",
+        "border",
+        "border-white/10"
+      ],
+      "functionality": "Large avatar or safe placeholder for the selected artist.",
+      "attributes": {
+        "alt": "藝術家頭像"
+      }
+    },
+    {
+      "id": "detailName",
+      "parentId": "detailHero",
+      "elementType": "h3",
+      "content": "藝術家姓名",
+      "className": [
+        "text-2xl",
+        "font-bold",
+        "text-white"
+      ],
+      "functionality": "Selected artist name."
+    },
+    {
+      "id": "detailMeta",
+      "parentId": "detailHero",
+      "elementType": "p",
+      "content": "角色、世代、時代標籤",
+      "className": [
+        "text-sm",
+        "text-white/70"
+      ],
+      "functionality": "Selected artist metadata."
+    },
+    {
+      "id": "detailBio",
+      "parentId": "detailDrawerBody",
+      "elementType": "section",
+      "className": [
+        "mt-6",
+        "rounded-3xl",
+        "border",
+        "border-white/10",
+        "bg-white/5",
+        "p-5"
+      ],
+      "functionality": "Biography and contextual summary using only verified information."
+    },
+    {
+      "id": "detailBioTitle",
+      "parentId": "detailBio",
+      "elementType": "h4",
+      "content": "簡介",
+      "className": [
+        "text-lg",
+        "font-semibold",
+        "text-white"
+      ],
+      "functionality": "Implements a h4 with visible content \"簡介\" for the detailBioTitle region"
+    },
+    {
+      "id": "detailBioText",
+      "parentId": "detailBio",
+      "elementType": "p",
+      "content": "僅展示可核實的生平概述，不補寫未確認內容。",
+      "className": [
+        "mt-2",
+        "text-sm",
+        "leading-7",
+        "text-white/80"
+      ],
+      "functionality": "Implements a p with visible content \"僅展示可核實的生平概述，不補寫未確認內容。\" for the detailBioText region"
+    },
+    {
+      "id": "detailStyleNotes",
+      "parentId": "detailDrawerBody",
+      "elementType": "section",
+      "className": [
+        "mt-4",
+        "rounded-3xl",
+        "border",
+        "border-fuchsia-400/20",
+        "bg-fuchsia-500/5",
+        "p-5"
+      ],
+      "functionality": "Style notes or critical feedback section for lyricists and composers; for singers it can include vocal traits or performance reputation."
+    },
+    {
+      "id": "detailStyleNotesTitle",
+      "parentId": "detailStyleNotes",
+      "elementType": "h4",
+      "content": "風格／評述",
+      "className": [
+        "text-lg",
+        "font-semibold",
+        "text-fuchsia-100"
+      ],
+      "functionality": "Implements a h4 with visible content \"風格／評述\" for the detailStyleNotesTitle region"
+    },
+    {
+      "id": "detailStyleNotesText",
+      "parentId": "detailStyleNotes",
+      "elementType": "p",
+      "content": "整理公開評論、詞風特點或作曲手法，不添加未核實判斷。",
+      "className": [
+        "mt-2",
+        "text-sm",
+        "leading-7",
+        "text-white/80"
+      ],
+      "functionality": "Implements a p with visible content \"整理公開評論、詞風特點或作曲手法，不添加未核實判斷。\" for the detailStyleNotesText region"
+    },
+    {
+      "id": "detailWorksSection",
+      "parentId": "detailDrawerBody",
+      "elementType": "section",
+      "className": [
+        "mt-4",
+        "rounded-3xl",
+        "border",
+        "border-cyan-400/20",
+        "bg-cyan-500/5",
+        "p-5"
+      ],
+      "functionality": "Expandable verified works list with source-linked references."
+    },
+    {
+      "id": "detailWorksHeader",
+      "parentId": "detailWorksSection",
+      "elementType": "div",
+      "className": [
+        "flex",
+        "items-center",
+        "justify-between",
+        "gap-4"
+      ],
+      "functionality": "Works section header with expand/collapse state."
+    },
+    {
+      "id": "detailWorksTitle",
+      "parentId": "detailWorksHeader",
+      "elementType": "h4",
+      "content": "已核實作品",
+      "className": [
+        "text-lg",
+        "font-semibold",
+        "text-cyan-100"
+      ],
+      "functionality": "Implements a h4 with visible content \"已核實作品\" for the detailWorksTitle region"
+    },
+    {
+      "id": "detailWorksToggle",
+      "parentId": "detailWorksHeader",
+      "elementType": "button",
+      "content": "展開／收合",
+      "className": [
+        "rounded-full",
+        "border",
+        "border-cyan-400/30",
+        "px-4",
+        "py-2",
+        "text-cyan-100"
+      ],
+      "functionality": "Toggle the selected artist work list expansion.",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "Toggle expanded work list for the selected artist so verified songs become visible or hidden.",
+          "affects": [
+            {
+              "target": "expandedWorkListArtistId",
+              "action": "updateState",
+              "details": "toggleSelectedArtistId"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "detailWorksList",
+      "parentId": "detailWorksSection",
+      "elementType": "ul",
+      "className": [
+        "mt-4",
+        "space-y-3"
+      ],
+      "functionality": "List of at least three verified works per artist, each with source-linked reference and optional cross-reference chips."
+    },
+    {
+      "id": "detailWorkItemTemplate",
+      "parentId": "detailWorksList",
+      "elementType": "li",
+      "className": [
+        "rounded-2xl",
+        "border",
+        "border-white/10",
+        "bg-black/20",
+        "p-4"
+      ],
+      "functionality": "Template for a verified work item showing title, role association, source link, and cross-reference relations."
+    },
+    {
+      "id": "detailWorkTitle",
+      "parentId": "detailWorkItemTemplate",
+      "elementType": "button",
+      "content": "作品名稱",
+      "className": [
+        "text-left",
+        "font-medium",
+        "text-white",
+        "hover:text-cyan-200"
+      ],
+      "functionality": "Highlight a work and sync it to the works showcase.",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "Select the clicked work and highlight corresponding cross-references in the works showcase.",
+          "affects": [
+            {
+              "target": "selectedWorkId",
+              "action": "updateState",
+              "details": "this.workId"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "detailWorkSource",
+      "parentId": "detailWorkItemTemplate",
+      "elementType": "a",
+      "content": "來源 ↗",
+      "className": [
+        "ml-3",
+        "text-sm",
+        "text-fuchsia-200",
+        "underline"
+      ],
+      "functionality": "Source link to Wikipedia or supporting reference in a new tab.",
+      "attributes": {
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      }
+    },
+    {
+      "id": "detailRelatedTags",
+      "parentId": "detailDrawerBody",
+      "elementType": "section",
+      "className": [
+        "mt-4",
+        "rounded-3xl",
+        "border",
+        "border-amber-400/20",
+        "bg-amber-500/5",
+        "p-5"
+      ],
+      "functionality": "Relationship chips connecting artists to collaborators, works, and era groups."
+    },
+    {
+      "id": "detailRelatedTagsTitle",
+      "parentId": "detailRelatedTags",
+      "elementType": "h4",
+      "content": "關聯標籤",
+      "className": [
+        "text-lg",
+        "font-semibold",
+        "text-amber-100"
+      ],
+      "functionality": "Implements a h4 with visible content \"關聯標籤\" for the detailRelatedTagsTitle region"
+    },
+    {
+      "id": "detailRelatedTagsChips",
+      "parentId": "detailRelatedTags",
+      "elementType": "div",
+      "className": [
+        "mt-3",
+        "flex",
+        "flex-wrap",
+        "gap-2"
+      ],
+      "functionality": "Interactive chips for cross-referencing artists, collaborators, or works."
+    },
+    {
+      "id": "worksShowcase",
+      "parentId": "pageShell",
+      "elementType": "section",
+      "className": [
+        "px-4",
+        "py-10",
+        "md:px-8",
+        "lg:px-12"
+      ],
+      "functionality": "Works showcase with grouped song lists and cross-references for quick comparison across artists."
+    },
+    {
+      "id": "worksTitle",
+      "parentId": "worksShowcase",
+      "elementType": "h2",
+      "content": "代表作品與交叉參照",
+      "className": [
+        "text-2xl",
+        "font-bold",
+        "text-white"
+      ],
+      "functionality": "Works showcase heading."
+    },
+    {
+      "id": "worksIntro",
+      "parentId": "worksShowcase",
+      "elementType": "p",
+      "content": "此區只收錄已核實作品；若作品資料不足，將明確標示而不補寫。",
+      "className": [
+        "mt-2",
+        "text-sm",
+        "text-white/70"
+      ],
+      "functionality": "Implements a p with visible content \"此區只收錄已核實作品；若作品資料不足，將明確標示而不補寫。\" for the worksIntro region"
+    },
+    {
+      "id": "worksList",
+      "parentId": "worksShowcase",
+      "elementType": "div",
+      "className": [
+        "mt-6",
+        "grid",
+        "grid-cols-1",
+        "lg:grid-cols-2",
+        "gap-4"
+      ],
+      "functionality": "List/grid of works grouped by artist, showing at least three verified works each."
+    },
+    {
+      "id": "sourcePanel",
+      "parentId": "pageShell",
+      "elementType": "section",
+      "className": [
+        "px-4",
+        "py-10",
+        "md:px-8",
+        "lg:px-12"
+      ],
+      "functionality": "Source and references panel with Wikipedia and supporting links, emphasizing reliability and verification."
+    },
+    {
+      "id": "referencesPanel",
+      "parentId": "sourcePanel",
+      "elementType": "article",
+      "className": [
+        "rounded-3xl",
+        "border",
+        "border-white/10",
+        "bg-white/5",
+        "p-6"
+      ],
+      "functionality": "Reference panel listing artist Wikipedia links and supporting sources used to validate profiles and works."
+    },
+    {
+      "id": "referencesTitle",
+      "parentId": "referencesPanel",
+      "elementType": "h2",
+      "content": "參考資料與外部連結",
+      "className": [
+        "text-2xl",
+        "font-bold",
+        "text-white"
+      ],
+      "functionality": "Implements a h2 with visible content \"參考資料與外部連結\" for the referencesTitle region"
+    },
+    {
+      "id": "validationNotice",
+      "parentId": "referencesPanel",
+      "elementType": "p",
+      "content": "提示：本頁採用內容驗證層；若無法確認頭像、作品或生平資訊，會顯示安全佔位內容而非推測。",
+      "className": [
+        "mt-2",
+        "text-sm",
+        "text-emerald-200"
+      ],
+      "functionality": "Implements a p with visible content \"提示：本頁採用內容驗證層；若無法確認頭像、作品或生平資訊，會顯示安全佔位內容而非推測。\" for the validationNotice region"
+    },
+    {
+      "id": "referenceList",
+      "parentId": "referencesPanel",
+      "elementType": "ul",
+      "className": [
+        "mt-4",
+        "space-y-3"
+      ],
+      "functionality": "List of source references for all notable figures."
+    },
+    {
+      "id": "referenceItemTemplate",
+      "parentId": "referenceList",
+      "elementType": "li",
+      "className": [
+        "flex",
+        "items-center",
+        "justify-between",
+        "gap-4",
+        "rounded-2xl",
+        "border",
+        "border-white/10",
+        "bg-black/20",
+        "p-4"
+      ],
+      "functionality": "Template reference item showing source label and external link."
+    },
+    {
+      "id": "referenceLink",
+      "parentId": "referenceItemTemplate",
+      "elementType": "a",
+      "content": "Wikipedia ↗",
+      "className": [
+        "text-fuchsia-200",
+        "underline",
+        "decoration-dotted"
+      ],
+      "functionality": "External Wikipedia link with new-tab cue.",
+      "attributes": {
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      }
+    },
+    {
+      "id": "accessibilityNotes",
+      "parentId": "sourcePanel",
+      "elementType": "div",
+      "className": [
+        "mt-6",
+        "rounded-3xl",
+        "border",
+        "border-cyan-400/20",
+        "bg-cyan-500/5",
+        "p-5"
+      ],
+      "functionality": "Accessibility notes summarizing keyboard navigation, contrast, and fallback behavior."
+    },
+    {
+      "id": "accessibilityNotesTitle",
+      "parentId": "accessibilityNotes",
+      "elementType": "h3",
+      "content": "可及性說明",
+      "className": [
+        "text-lg",
+        "font-semibold",
+        "text-cyan-100"
+      ],
+      "functionality": "Implements a h3 with visible content \"可及性說明\" for the accessibilityNotesTitle region"
+    },
+    {
+      "id": "accessibilityNotesText",
+      "parentId": "accessibilityNotes",
+      "elementType": "p",
+      "content": "所有按鈕、標籤、卡片與外部連結都支持鍵盤操作與焦點可見；圖片均具備替代文字或佔位標籤。",
+      "className": [
+        "mt-2",
+        "text-sm",
+        "leading-7",
+        "text-white/80"
+      ],
+      "functionality": "Implements a p with visible content \"所有按鈕、標籤、卡片與外部連結都支持鍵盤操作與焦點可見；圖片均具備替代文字或佔位標籤。\" for the accessibilityNotesText region"
+    }
+  ],
+  "flows": [
+    {
+      "name": "首次進入頁面閱讀時代概覽",
+      "description": "用戶打開頁面後先理解香港後歷史音樂的定義與時代脈絡，再進入藝術家瀏覽。",
+      "steps": [
+        "頁面載入，顯示 hero 區與時代概覽。",
+        "使用者閱讀香港後歷史音樂的定義、包含人物與排除範圍。",
+        "代表人物速覽顯示陳奕迅、黃偉文、謝安琪等關鍵人物。",
+        "用戶可直接點擊代表人物打開詳情抽屜。"
+      ]
+    },
+    {
+      "name": "按角色與條件篩選藝術家",
+      "description": "用戶透過角色標籤、世代與知名度篩選藝術家並即時更新卡片網格。",
+      "steps": [
+        "用戶點選填詞人、作曲人或歌手標籤。",
+        "activeRoleTab 更新，filteredArtistIds 重新計算。",
+        "用戶可再用搜尋框輸入名字或作品關鍵字。",
+        "searchQuery 更新後，網格只顯示符合條件的已核實藝術家。",
+        "用戶可切換世代與知名度篩選，使卡片結果更精準。"
+      ]
+    },
+    {
+      "name": "開啟藝術家詳情與已核實作品",
+      "description": "用戶點擊藝術家卡片後查看詳情、風格評述與至少三首已核實作品。",
+      "steps": [
+        "用戶點擊某張藝術家卡片的查看詳情按鈕。",
+        "selectedArtistId 更新，detailDrawer 顯示。",
+        "詳情抽屜載入該藝術家的簡介、風格／評述與關聯標籤。",
+        "用戶展開已核實作品列表。",
+        "作品標題與來源連結同步顯示，且可點擊新開分頁前往 Wikipedia。"
+      ]
+    },
+    {
+      "name": "查看外部來源與圖片備援",
+      "description": "用戶在參考資料面板查看來源，系統對圖片缺失提供安全替代方案。",
+      "steps": [
+        "若 Wikipedia 圖片可用，頭像以 lazy-loading 載入。",
+        "若圖片失敗或不存在，系統以 placeholder avatar 替代並標記 fallback。",
+        "用戶在參考資料區查看各藝術家的 Wikipedia 連結與支持性來源。",
+        "點擊外部連結時以新分頁開啟並顯示清楚的外部連結提示。"
+      ]
+    }
+  ]
+}

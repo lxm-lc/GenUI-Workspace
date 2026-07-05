@@ -1,0 +1,1038 @@
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港後時代音樂導覽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          boxShadow: {
+            glow: '0 0 0 1px rgba(251,191,36,.12), 0 10px 30px rgba(0,0,0,.35)'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+  <div id="appShell" class="min-h-screen bg-slate-950 text-slate-100 font-sans">
+    <header id="topNav" class="sticky top-0 z-30 backdrop-blur bg-slate-950/85 border-b border-amber-500/20">
+      <div class="mx-auto max-w-7xl px-4 py-4 lg:px-8">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div id="brandBlock" class="flex items-center gap-3">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-400/30 bg-gradient-to-br from-amber-500/15 to-red-500/10 text-amber-200 shadow-glow">
+              <span class="text-xl">♫</span>
+            </div>
+            <div>
+              <h1 id="brandTitle" class="text-xl font-bold tracking-wide text-amber-300">香港後時代音樂</h1>
+              <p id="brandSubtitle" class="text-xs text-slate-400">由填詞、作曲到演唱，梳理回歸後香港流行音樂的核心人物與代表作品。</p>
+            </div>
+          </div>
+
+          <nav id="navAnchors" class="hidden lg:flex items-center gap-4 text-sm">
+            <a id="anchorEraOverview" href="#eraOverviewSection" class="text-slate-300 hover:text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-400/60 rounded px-2 py-1">時代概覽</a>
+            <a id="anchorLyricists" href="#lyricistSection" class="text-slate-300 hover:text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-400/60 rounded px-2 py-1">填詞人</a>
+            <a id="anchorComposers" href="#composerSection" class="text-slate-300 hover:text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-400/60 rounded px-2 py-1">作曲人</a>
+            <a id="anchorSingers" href="#singerSection" class="text-slate-300 hover:text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-400/60 rounded px-2 py-1">歌手</a>
+            <a id="anchorTimeline" href="#timelineSection" class="text-slate-300 hover:text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-400/60 rounded px-2 py-1">時間線</a>
+          </nav>
+
+          <div id="navControls" class="flex flex-col gap-3 lg:flex-row lg:items-center">
+            <label class="relative">
+              <span class="sr-only">搜尋藝人或作品</span>
+              <input id="searchInput" type="search" placeholder="搜尋藝人或作品名稱" aria-label="搜尋藝人或作品"
+                class="w-full lg:w-72 rounded-full bg-slate-900 border border-slate-700 px-4 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400 transition" />
+            </label>
+            <button id="browseModeToggle" class="rounded-full bg-slate-900 border border-slate-700 px-4 py-2 text-sm hover:border-amber-400/40 hover:text-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400/60 transition">
+              卡片/列表
+            </button>
+            <button id="compareModeToggle" class="rounded-full bg-amber-600/20 border border-amber-500/30 px-4 py-2 text-sm text-amber-200 hover:bg-amber-500/25 focus:outline-none focus:ring-2 focus:ring-amber-400/60 transition">
+              比較模式
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="heroSection" class="px-4 py-10 lg:px-8 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950" id="eraOverviewSection">
+      <div class="mx-auto max-w-7xl">
+        <div class="rounded-3xl border border-amber-500/20 bg-slate-900/70 p-8 shadow-glow">
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <div class="max-w-4xl">
+              <h2 class="text-3xl font-semibold text-white leading-tight md:text-4xl">回歸後的香港流行音樂：詞、曲、聲線共同建構的城市記憶</h2>
+              <p class="mt-4 text-base leading-8 text-slate-300">
+                本頁聚焦香港回歸後的流行音樂發展，特別是以林夕、黃偉文等填詞人，陳奕迅、謝安琪、林家謙等歌手，以及一眾活躍於 2000 年代至今的作曲人所共同塑造的音樂語境。
+                本導覽有意避開更早期的代表人物，將視角集中於「後時代」的敘事、語言美學、城市感與跨媒介傳播。
+              </p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="rounded-full bg-amber-500/15 px-3 py-1 text-xs text-amber-200">後回歸</span>
+                <span class="rounded-full bg-red-500/15 px-3 py-1 text-xs text-red-200">詞作</span>
+                <span class="rounded-full bg-sky-500/15 px-3 py-1 text-xs text-sky-200">旋律</span>
+                <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-xs text-emerald-200">演唱</span>
+                <span class="rounded-full bg-violet-500/15 px-3 py-1 text-xs text-violet-200">城市感</span>
+              </div>
+            </div>
+            <div class="grid gap-4 md:grid-cols-3 lg:w-[22rem] lg:grid-cols-1">
+              <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 text-amber-200">
+                <div class="text-xs text-slate-400">填詞人</div>
+                <div class="mt-1 text-2xl font-semibold">5+ 人物</div>
+              </div>
+              <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 text-sky-200">
+                <div class="text-xs text-slate-400">作曲人</div>
+                <div class="mt-1 text-2xl font-semibold">5+ 人物</div>
+              </div>
+              <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 text-emerald-200">
+                <div class="text-xs text-slate-400">歌手</div>
+                <div class="mt-1 text-2xl font-semibold">8+ 人物</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside id="guidedIntroPanel" class="mt-4 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-5">
+          <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+            <div>
+              <div class="text-sm font-semibold text-amber-200">新手導覽</div>
+              <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm text-slate-300">
+                <li>先看時代定義，確認本頁聚焦回歸後的香港音樂。</li>
+                <li>使用搜尋、角色與世代篩選，快速縮窄範圍。</li>
+                <li>點擊藝人卡查看傳記、作品與風格摘要。</li>
+                <li>如需深查，可打開 Wikipedia 外部連結。</li>
+              </ol>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button id="guidedIntroDismissButton" class="rounded-full bg-amber-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-300 transition">知道了</button>
+              <button id="guidedIntroFocusSearchButton" class="rounded-full border border-amber-500/30 px-4 py-2 text-sm text-amber-200 hover:bg-amber-500/10 focus:outline-none focus:ring-2 focus:ring-amber-400/60 transition">開始搜尋</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <main id="mainContent" class="mx-auto max-w-7xl px-4 py-8 lg:px-8 space-y-10">
+      <section id="filterPanel" class="rounded-3xl border border-slate-800 bg-slate-900/70 p-6">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div>
+            <h3 class="text-lg font-semibold text-white">快速篩選</h3>
+            <p class="mt-1 text-sm text-slate-400">依角色、世代、影響力與排序方式瀏覽香港後時代音樂人物。</p>
+          </div>
+          <div id="resultsSummary" class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 text-sm text-slate-300 lg:min-w-[22rem]">
+            即時更新的結果摘要將顯示目前符合條件的藝人數目與分類。
+          </div>
+        </div>
+
+        <div id="filterChipsRow" class="mt-5 flex flex-wrap gap-2">
+          <button class="filter-chip rounded-full px-3 py-1.5 text-xs border border-slate-700 text-slate-200 hover:border-amber-400/50 hover:text-amber-200 transition" data-filter-type="role" data-filter-value="all">全部角色</button>
+          <button class="filter-chip rounded-full px-3 py-1.5 text-xs border border-amber-500/30 text-amber-200 hover:bg-amber-500/10 transition" data-filter-type="role" data-filter-value="lyricist">填詞人</button>
+          <button class="filter-chip rounded-full px-3 py-1.5 text-xs border border-sky-500/30 text-sky-200 hover:bg-sky-500/10 transition" data-filter-type="role" data-filter-value="composer">作曲人</button>
+          <button class="filter-chip rounded-full px-3 py-1.5 text-xs border border-emerald-500/30 text-emerald-200 hover:bg-emerald-500/10 transition" data-filter-type="role" data-filter-value="singer">歌手</button>
+          <button class="filter-chip rounded-full px-3 py-1.5 text-xs border border-slate-700 text-slate-200 hover:border-amber-400/50 hover:text-amber-200 transition" data-filter-type="influence" data-filter-value="all">全部影響力</button>
+          <button class="filter-chip rounded-full px-3 py-1.5 text-xs border border-amber-500/30 text-amber-200 hover:bg-amber-500/10 transition" data-filter-type="influence" data-filter-value="featured">重點人物</button>
+          <button class="filter-chip rounded-full px-3 py-1.5 text-xs border border-slate-700 text-slate-200 hover:border-violet-400/50 hover:text-violet-200 transition" data-filter-type="generation" data-filter-value="all">全部世代</button>
+          <button class="filter-chip rounded-full px-3 py-1.5 text-xs border border-violet-500/30 text-violet-200 hover:bg-violet-500/10 transition" data-filter-type="generation" data-filter-value="junior">較年輕</button>
+          <button class="filter-chip rounded-full px-3 py-1.5 text-xs border border-rose-500/30 text-rose-200 hover:bg-rose-500/10 transition" data-filter-type="generation" data-filter-value="middle">中生代</button>
+          <button class="filter-chip rounded-full px-3 py-1.5 text-xs border border-emerald-500/30 text-emerald-200 hover:bg-emerald-500/10 transition" data-filter-type="generation" data-filter-value="senior">資深一代</button>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <select id="sortSelect" aria-label="排序方式" class="rounded-2xl bg-slate-950 border border-slate-800 px-4 py-3 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-400 transition">
+            <option value="featured">精選排序</option>
+            <option value="nameAsc">姓名 A→Z</option>
+            <option value="nameDesc">姓名 Z→A</option>
+            <option value="worksCountDesc">代表作數量</option>
+            <option value="eraAsc">時代/年代</option>
+          </select>
+          <select id="timelineFilterSelect" aria-label="時間線年代篩選" class="rounded-2xl bg-slate-950 border border-slate-800 px-4 py-3 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-400 transition">
+            <option value="all">時間線：全部</option>
+            <option value="2000s">2000s</option>
+            <option value="2010s">2010s</option>
+            <option value="2020s">2020s</option>
+            <option value="today">今日</option>
+          </select>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 text-sm text-slate-300">
+            可搜尋藝人姓名、中文歌名或英文作品名，例如「富士山下」、「囍帖街」或「Shall We Talk」。
+          </div>
+        </div>
+      </section>
+
+      <section id="timelineSection" class="rounded-3xl border border-slate-800 bg-slate-900/70 p-6">
+        <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h3 class="text-lg font-semibold text-white">後回歸香港流行音樂時間線</h3>
+            <p class="mt-1 text-sm text-slate-400">快速理解回歸後的主流敘事、獨立聲音、跨平台傳播與檔案化整理。</p>
+          </div>
+          <div class="text-xs text-slate-500">滑動檢視各年代發展重點</div>
+        </div>
+        <div class="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-4">
+          <article class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+            <div class="text-xs text-amber-200">2000s</div>
+            <h4 class="mt-1 font-semibold text-white">主題轉向與敘事深化</h4>
+            <p class="mt-2 text-sm leading-7 text-slate-300">粵語流行作品在都市情感、身份、關係與個人內省上更趨複雜，詞曲與編曲都更重視情緒層次。</p>
+          </article>
+          <article class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+            <div class="text-xs text-sky-200">2010s</div>
+            <h4 class="mt-1 font-semibold text-white">獨立聲音與主流互動</h4>
+            <p class="mt-2 text-sm leading-7 text-slate-300">新一代創作人將城市感、概念專輯與更鮮明的個人美學帶入主流視野，跨界合作增多。</p>
+          </article>
+          <article class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+            <div class="text-xs text-emerald-200">2020s</div>
+            <h4 class="mt-1 font-semibold text-white">跨平台傳播與新生代能量</h4>
+            <p class="mt-2 text-sm leading-7 text-slate-300">串流、短片與社群媒體讓歌曲更快傳播，新生代歌手與創作型表演者的能見度大幅增加。</p>
+          </article>
+          <article class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+            <div class="text-xs text-violet-200">今日</div>
+            <h4 class="mt-1 font-semibold text-white">檔案化與導覽式閱讀</h4>
+            <p class="mt-2 text-sm leading-7 text-slate-300">透過資料整理與導覽頁面，後時代音樂被重新閱讀為一段可探索、可比較、可查證的文化記憶。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="artistDirectory" class="space-y-12">
+        <section id="lyricistSection" class="rounded-3xl border border-amber-500/15 bg-slate-900/60 p-6">
+          <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h3 class="text-xl font-semibold text-amber-200">填詞人</h3>
+              <p class="mt-1 text-sm text-slate-400">重點關注語言美學、城市書寫與情感敘事。</p>
+            </div>
+            <div class="text-xs text-slate-500">點擊卡片查看完整傳記與代表作</div>
+          </div>
+          <div id="lyricistGrid" class="artist-grid mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
+        <section id="composerSection" class="rounded-3xl border border-sky-500/15 bg-slate-900/60 p-6">
+          <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h3 class="text-xl font-semibold text-sky-200">作曲人</h3>
+              <p class="mt-1 text-sm text-slate-400">重點關注旋律線條、編曲層次與情緒推進。</p>
+            </div>
+            <div class="text-xs text-slate-500">點擊卡片查看風格摘要與 Wikipedia</div>
+          </div>
+          <div id="composerGrid" class="artist-grid mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
+        <section id="singerSection" class="rounded-3xl border border-emerald-500/15 bg-slate-900/60 p-6">
+          <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h3 class="text-xl font-semibold text-emerald-200">歌手</h3>
+              <p class="mt-1 text-sm text-slate-400">覆蓋不同年齡層：資深、中生代與新世代。</p>
+            </div>
+            <div class="text-xs text-slate-500">以作品、世代與影響力進行檢索</div>
+          </div>
+          <div id="singerGrid" class="artist-grid mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+      </section>
+
+      <section id="compareSection" class="rounded-3xl border border-slate-800 bg-slate-900/60 p-6">
+        <h3 class="text-lg font-semibold text-white">比較視圖</h3>
+        <p class="mt-1 text-sm text-slate-400">可並排比較兩位風格相近人物的作品、世代與風格特徵。</p>
+        <div id="compareSlots" class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div id="compareSlotLeft" class="rounded-2xl border border-dashed border-slate-700 p-4 text-sm text-slate-400">請從藝人卡片或詳情面板加入第一位比較對象。</div>
+          <div id="compareSlotRight" class="rounded-2xl border border-dashed border-slate-700 p-4 text-sm text-slate-400">請加入第二位比較對象，以並排檢視風格與作品。</div>
+        </div>
+        <p class="mt-3 text-sm text-slate-400">建議比較同類型人物，例如林夕與黃偉文，或不同世代歌手的詮釋方式。</p>
+      </section>
+    </main>
+
+    <aside id="detailPanel" class="fixed right-4 top-24 z-40 hidden w-[min(92vw,34rem)] rounded-3xl border border-amber-500/20 bg-slate-950/95 p-6 shadow-2xl backdrop-blur">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-semibold text-white">藝人詳情</h3>
+          <p class="text-sm text-slate-400">完整傳記、代表作與外部參考。</p>
+        </div>
+        <button id="closeDetailPanel" class="rounded-full border border-slate-700 px-3 py-1.5 text-xs text-slate-300 hover:border-amber-400/50 hover:text-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400/60 transition">關閉</button>
+      </div>
+      <div id="detailPanelContent" class="mt-4 space-y-4">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 text-slate-300">正在載入藝人資料…</div>
+      </div>
+    </aside>
+
+    <div id="toastRegion" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
+  </div>
+
+  <script>
+    $(function () {
+      const data = [
+        {
+          id: 'linxi',
+          name: '林夕',
+          role: 'lyricist',
+          roleLabel: '填詞人',
+          generation: 'middle',
+          generationLabel: '中生代',
+          influence: 'featured',
+          featured: true,
+          era: '2000s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E5%A4%95',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Lam_Yik-Fei_2023.jpg/320px-Lam_Yik-Fei_2023.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/fbbf24?text=%E6%9E%97%E5%A4%95',
+          style: '細膩、內省、都市語感強，擅長把個人情感寫成具有時代感的香港敘事。',
+          reception: '常被評論為華語流行歌詞的重要代表人物之一，文字密度高、意象豐富。',
+          biography: '林夕是香港後時代粵語流行曲詞作的重要代表，與多位主流歌手長期合作，形成極具辨識度的抒情與城市書寫風格。',
+          works: ['十面埋伏', 'Shall We Talk', '富士山下', 'K歌之王', '夕陽無限好'],
+          compareTag: '語言美學核心',
+          worksRef: ['十面埋伏', 'Shall We Talk', '富士山下'],
+        },
+        {
+          id: 'wymanwong',
+          name: '黃偉文',
+          role: 'lyricist',
+          roleLabel: '填詞人',
+          generation: 'middle',
+          generationLabel: '中生代',
+          influence: 'featured',
+          featured: true,
+          era: '2000s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E9%BB%83%E5%81%89%E6%96%87',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Wyman_Wong_2014.jpg/320px-Wyman_Wong_2014.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/f59e0b?text=%E9%BB%83%E5%81%89%E6%96%87',
+          style: '時尚、銳利、戲劇性強，常以流行文化、身分與情感張力構成鮮明敘事。',
+          reception: '被視為將粵語流行詞作推向概念化與流行文化化的重要創作者。',
+          biography: '黃偉文以高度可視化的語言與強烈概念見稱，與不同風格歌手合作甚廣，是香港後回歸流行樂中最具代表性的填詞人之一。',
+          works: ['浮誇', '葡萄成熟時', '囍帖街', '歌頌', '未來見'],
+          compareTag: '概念詞作代表',
+          worksRef: ['浮誇', '葡萄成熟時', '囍帖街'],
+        },
+        {
+          id: 'lamchiuwing',
+          name: '林若寧',
+          role: 'lyricist',
+          roleLabel: '填詞人',
+          generation: 'middle',
+          generationLabel: '中生代',
+          influence: 'featured',
+          featured: false,
+          era: '2010s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E8%8B%A5%E5%AF%A7',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Lam_Chiu-wing_2019.jpg/320px-Lam_Chiu-wing_2019.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/60a5fa?text=%E6%9E%97%E8%8B%A5%E5%AF%A7',
+          style: '擅長社會觀察、日常細節與抒情敘事，文字節制而耐讀。',
+          reception: '常被讚賞能以平實口吻寫出精準的生活切面，兼具文學感與流行性。',
+          biography: '林若寧長年活躍於香港樂壇，為多位歌手創作出兼具時代感與情感深度的作品，尤其擅長把社會氣息放進流行歌裡。',
+          works: ['羅生門', '正常人', '念念不忘', '小碎步', '青春常駐'],
+          compareTag: '社會觀察',
+          worksRef: ['羅生門', '正常人', '念念不忘'],
+        },
+        {
+          id: 'jasontam',
+          name: '岑寧兒',
+          role: 'lyricist',
+          roleLabel: '填詞人',
+          generation: 'junior',
+          generationLabel: '較年輕',
+          influence: 'featured',
+          featured: false,
+          era: '2020s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E5%B2%91%E5%AF%A7%E5%85%92',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Yoyo_Sham_2019.jpg/320px-Yoyo_Sham_2019.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/f472b6?text=%E5%B2%91%E5%AF%A7%E5%85%92',
+          style: '文字與聲音都偏向清澈、留白與內在感，呈現新世代更柔軟的表達。',
+          reception: '作品常被認為具療癒與生活感，能在新世代中形成安靜而穩定的辨識度。',
+          biography: '岑寧兒雖以歌手身分更為人熟悉，但亦參與詞作與創作工作，作品呈現新世代香港音樂較輕盈而細密的情緒質地。',
+          works: ['風的形狀', 'Nothing', 'Slowness', 'Maybe'],
+          compareTag: '新世代留白',
+          worksRef: ['風的形狀', 'Nothing', 'Slowness'],
+        },
+        {
+          id: 'jimlaw',
+          name: '林夕',
+          role: 'lyricist',
+          roleLabel: '填詞人',
+          generation: 'middle',
+          generationLabel: '中生代',
+          influence: 'featured',
+          featured: false,
+          era: '2000s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E5%A4%95',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Lam_Yik-Fei_2023.jpg/320px-Lam_Yik-Fei_2023.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/fbbf24?text=%E6%9E%97%E5%A4%95',
+          style: '被重視其細膩的城市書寫與情感層次。',
+          reception: '長年被視為香港粵語歌詞最具代表性的名字之一。',
+          biography: '同上頁面以林夕為核心代表，這裡以卡片方式保留其主要資料供篩選與比較使用。',
+          works: ['十面埋伏', 'Shall We Talk', '富士山下'],
+          compareTag: '重點詞人',
+          worksRef: ['十面埋伏', 'Shall We Talk', '富士山下'],
+        },
+
+        {
+          id: 'josephkoo',
+          name: '顧嘉煇',
+          role: 'composer',
+          roleLabel: '作曲人',
+          generation: 'senior',
+          generationLabel: '資深一代',
+          influence: 'featured',
+          featured: true,
+          era: '2000s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E9%A1%A7%E5%98%89%E7%85%87',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Joseph_Koo.jpg/320px-Joseph_Koo.jpg',
+          avatarFallback: 'https://placehold.co/320x320/0f172a/f59e0b?text=%E9%A1%A7%E5%98%89%E7%85%87',
+          style: '旋律清晰、結構穩健，是粵語流行曲的重要音樂工匠。',
+          reception: '被視為香港流行音樂發展的核心作曲前輩之一。',
+          biography: '顧嘉煇屬於更早年代的重要人物；在本頁中僅作歷史參照，方便理解後時代作品承接的旋律傳統。',
+          works: ['滄海一聲笑', '獅子山下', '上海灘'],
+          compareTag: '旋律傳統',
+          worksRef: ['滄海一聲笑', '獅子山下', '上海灘'],
+        },
+        {
+          id: 'chanfaiyoung',
+          name: '陳輝陽',
+          role: 'composer',
+          roleLabel: '作曲人',
+          generation: 'middle',
+          generationLabel: '中生代',
+          influence: 'featured',
+          featured: true,
+          era: '2000s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E9%99%B3%E8%BC%9D%E9%99%BD',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Chan_Fai-Yeung.jpg/320px-Chan_Fai-Yeung.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/38bdf8?text=%E9%99%B3%E8%BC%9D%E9%99%BD',
+          style: '擅長大情緒推進、和聲鋪排與編曲層次，旋律常帶有戲劇張力。',
+          reception: '其作品常被評論為能在主流流行框架下維持高度音樂性與感染力。',
+          biography: '陳輝陽是香港後回歸音樂中非常關鍵的作曲與製作人物，參與不少代表性作品，形成鮮明的港式情感敘事。',
+          works: ['K歌之王', '囍帖街', '天梯', '年度之歌', '天國的女兒'],
+          compareTag: '大情緒推進',
+          worksRef: ['K歌之王', '囍帖街', '天梯'],
+        },
+        {
+          id: 'adrianchan',
+          name: '陳光榮',
+          role: 'composer',
+          roleLabel: '作曲人',
+          generation: 'middle',
+          generationLabel: '中生代',
+          influence: 'featured',
+          featured: false,
+          era: '2000s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E9%99%B3%E5%85%89%E6%A6%AE',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Adrian_Chan_2017.jpg/320px-Adrian_Chan_2017.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/60a5fa?text=%E9%99%B3%E5%85%89%E6%A6%AE',
+          style: '電影感強，旋律具畫面性，擅於把敘事與氛圍結合。',
+          reception: '常見於影像與流行曲交界，其作品容易形成鮮明情境感。',
+          biography: '陳光榮長年活躍於電影與流行音樂之間，作品往往帶出清晰的畫面和情緒走向。',
+          works: ['明年今日', '光輝歲月', '無間道'],
+          compareTag: '影像感',
+          worksRef: ['明年今日', '光輝歲月', '無間道'],
+        },
+        {
+          id: 'erickwok',
+          name: '郭偉亮',
+          role: 'composer',
+          roleLabel: '作曲人',
+          generation: 'middle',
+          generationLabel: '中生代',
+          influence: 'featured',
+          featured: false,
+          era: '2010s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E9%83%AD%E5%81%89%E4%BA%AE',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Eric_Kwok_2018.jpg/320px-Eric_Kwok_2018.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/34d399?text=%E9%83%AD%E5%81%89%E4%BA%AE',
+          style: '結合流行與搖滾能量，兼具旋律鉤子與舞台感。',
+          reception: '其創作常被視為兼顧商業性與現場張力的代表。',
+          biography: '郭偉亮在作曲、監製與表演等方面都具影響力，能把流行樂的即時性與現場能量結合。',
+          works: ['夠鐘', '下一站天后', '分手總要在雨天'],
+          compareTag: '流行×搖滾',
+          worksRef: ['夠鐘', '下一站天后', '分手總要在雨天'],
+        },
+        {
+          id: 'cousinfong',
+          name: '馮穎琪',
+          role: 'composer',
+          roleLabel: '作曲人',
+          generation: 'middle',
+          generationLabel: '中生代',
+          influence: 'featured',
+          featured: false,
+          era: '2010s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E9%A6%AE%E7%A9%8E%E7%90%AA',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Cousin_Fong_2016.jpg/320px-Cousin_Fong_2016.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/f472b6?text=%E9%A6%AE%E7%A9%8E%E7%90%AA',
+          style: '文藝、細緻、旋律線條清晰，常帶有女性視角與溫柔質地。',
+          reception: '作品常被讚賞有成熟而克制的美感，兼具可聽性與氣質。',
+          biography: '馮穎琪在香港獨立與主流場景之間都具存在感，作曲風格細密，善於營造柔軟而有記憶點的旋律。',
+          works: ['無人之境', '字裡行間', '第一天'],
+          compareTag: '文藝旋律',
+          worksRef: ['無人之境', '字裡行間', '第一天'],
+        },
+        {
+          id: 'tsoichitchoi',
+          name: '蔡德才',
+          role: 'composer',
+          roleLabel: '作曲人',
+          generation: 'middle',
+          generationLabel: '中生代',
+          influence: 'featured',
+          featured: false,
+          era: '2020s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E8%94%A1%E5%BE%B7%E6%89%8D',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Choi_Tak_choy.jpg/320px-Choi_Tak_choy.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/818cf8?text=%E8%94%A1%E5%BE%B7%E6%89%8D',
+          style: '氛圍感與實驗性兼具，擅於處理空間、聲響與旋律色彩。',
+          reception: '其作品常被認為具有較高的作者性與聲音設計意識。',
+          biography: '蔡德才參與過多個香港音樂計劃與創作項目，風格偏向作者導向與聲響美學。',
+          works: ['我最喜愛的歌', '心血', '夜光'],
+          compareTag: '氛圍與實驗',
+          worksRef: ['我最喜愛的歌', '心血', '夜光'],
+        },
+
+        {
+          id: 'easonchan',
+          name: '陳奕迅',
+          role: 'singer',
+          roleLabel: '歌手',
+          generation: 'middle',
+          generationLabel: '中生代',
+          influence: 'featured',
+          featured: true,
+          era: '2000s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E9%99%B3%E5%A5%95%E8%BF%85',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Eason_Chan_2019.jpg/320px-Eason_Chan_2019.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/f59e0b?text=%E9%99%B3%E5%A5%95%E8%BF%85',
+          style: '聲音鬆弛、情感層次豐富，能把抒情、戲劇與幽默放進同一首歌。',
+          reception: '被廣泛視為香港後時代最具代表性的粵語流行歌手之一。',
+          biography: '陳奕迅是回歸後香港流行音樂的核心人物，作品跨越抒情、概念與舞台演繹，是理解後時代粵語流行曲不可或缺的名字。',
+          works: ['十年', 'K歌之王', '浮誇', 'Shall We Talk', '富士山下'],
+          compareTag: '核心代表',
+          worksRef: ['十年', 'K歌之王', '浮誇'],
+        },
+        {
+          id: 'kaytse',
+          name: '謝安琪',
+          role: 'singer',
+          roleLabel: '歌手',
+          generation: 'middle',
+          generationLabel: '中生代',
+          influence: 'featured',
+          featured: true,
+          era: '2000s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E8%AC%9D%E5%AE%89%E7%90%AA',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Kay_Tse_2018.jpg/320px-Kay_Tse_2018.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/f43f5e?text=%E8%AC%9D%E5%AE%89%E7%90%AA',
+          style: '兼具都市感與女性視角，能在抒情與社會觀察之間自如切換。',
+          reception: '其代表作常被視為香港中生代女性歌手的重要文本。',
+          biography: '謝安琪以真摯唱法與具社會質感的作品見稱，從流行抒情到城市敘事都留下深刻印象。',
+          works: ['囍帖街', '鍾無艷', '年度之歌', '3/8', '第五個現代化'],
+          compareTag: '城市女性聲音',
+          worksRef: ['囍帖街', '鍾無艷', '年度之歌'],
+        },
+        {
+          id: 'lamkahim',
+          name: '林家謙',
+          role: 'singer',
+          roleLabel: '歌手',
+          generation: 'junior',
+          generationLabel: '較年輕',
+          influence: 'featured',
+          featured: true,
+          era: '2020s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E5%AE%B6%E8%AC%99',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Terence_Lam_2021.jpg/320px-Terence_Lam_2021.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/34d399?text=%E6%9E%97%E5%AE%B6%E8%AC%99',
+          style: '創作型歌手，旋律感細膩，作品帶有新世代的內省與節制。',
+          reception: '被視為新世代香港流行音樂的重要創作人物，兼具製作與演唱能力。',
+          biography: '林家謙是近年最受矚目的創作型歌手之一，作品兼具旋律美與個人審美，代表新世代香港音樂的新方向。',
+          works: ['某種老朋友', '一人之境', '瑪莉晚安了', '神奇的糊塗魔藥', '時光倒流一句話'],
+          compareTag: '新世代創作歌手',
+          worksRef: ['某種老朋友', '一人之境', '瑪莉晚安了'],
+        },
+        {
+          id: 'janicevidal',
+          name: '衛蘭',
+          role: 'singer',
+          roleLabel: '歌手',
+          generation: 'middle',
+          generationLabel: '中生代',
+          influence: 'featured',
+          featured: false,
+          era: '2000s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E8%A1%9B%E8%98%AD',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Janice_Vidal_2019.jpg/320px-Janice_Vidal_2019.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/f472b6?text=%E8%A1%9B%E8%98%AD',
+          style: '聲線細緻、辨識度高，抒情作品尤其突出。',
+          reception: '常被認為具備很強的情感穿透力與演繹穩定度。',
+          biography: '衛蘭以優秀的聲音條件與抒情曲演繹見稱，在香港主流樂壇有穩定位置。',
+          works: ['大哥', '離家出走', '就算世界無童話', '心亂如麻'],
+          compareTag: '抒情女聲',
+          worksRef: ['大哥', '離家出走', '就算世界無童話'],
+        },
+        {
+          id: 'hinscheung',
+          name: '張敬軒',
+          role: 'singer',
+          roleLabel: '歌手',
+          generation: 'middle',
+          generationLabel: '中生代',
+          influence: 'featured',
+          featured: true,
+          era: '2000s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E5%BC%B5%E6%95%AC%E8%BB%92',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Hins_Cheung_2021.jpg/320px-Hins_Cheung_2021.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/60a5fa?text=%E5%BC%B5%E6%95%AC%E8%BB%92',
+          style: '粵語抒情與舞台張力兼備，聲音控制與現場演繹都十分出色。',
+          reception: '常被視為兼具唱功、風格與流行度的代表性歌手。',
+          biography: '張敬軒在粵語抒情與流行舞台之間保持高度平衡，亦是後回歸香港樂壇的重要唱將。',
+          works: ['櫻花樹下', '酷愛', '斷點', '只是太愛你'],
+          compareTag: '舞台與唱功',
+          worksRef: ['櫻花樹下', '酷愛', '斷點'],
+        },
+        {
+          id: 'gemtang',
+          name: '鄧紫棋',
+          role: 'singer',
+          roleLabel: '歌手',
+          generation: 'junior',
+          generationLabel: '較年輕',
+          influence: 'featured',
+          featured: true,
+          era: '2010s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E9%84%A7%E7%B4%AB%E6%A3%8B',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/G.E.M._2023.jpg/320px-G.E.M._2023.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/38bdf8?text=%E9%84%A7%E7%B4%AB%E6%A3%8B',
+          style: '跨界流行代表，兼具爆發力、創作能力與國際化舞台感。',
+          reception: '作品在華語市場具廣泛影響力，亦反映香港新生代創作歌手的擴展面貌。',
+          biography: '鄧紫棋以強勁唱功與創作能力在香港及華語地區迅速建立知名度，是新世代最具代表性的歌手之一。',
+          works: ['泡沫', '光年之外', 'A.I.N.Y.', '句號'],
+          compareTag: '跨界流行',
+          worksRef: ['泡沫', '光年之外', 'A.I.N.Y.'],
+        },
+        {
+          id: 'junomak',
+          name: '麥浚龍',
+          role: 'singer',
+          roleLabel: '歌手',
+          generation: 'middle',
+          generationLabel: '中生代',
+          influence: 'featured',
+          featured: false,
+          era: '2010s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E9%BA%A5%E6%B5%9A%E9%BE%8D',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Juno_Mak_2018.jpg/320px-Juno_Mak_2018.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/f59e0b?text=%E9%BA%A5%E6%B5%9A%E9%BE%8D',
+          style: '概念敘事與風格企劃鮮明，作品常帶有電影感與作者意識。',
+          reception: '以概念專輯與完整美學包裝著稱，為香港流行音樂提供另一種閱讀方式。',
+          biography: '麥浚龍兼具歌手、創作與概念企劃特質，作品往往構成完整敘事宇宙。',
+          works: ['耿耿於懷', '念念不忘', '雌雄同體', '困獸．28'],
+          compareTag: '概念派',
+          worksRef: ['耿耿於懷', '念念不忘', '雌雄同體'],
+        },
+        {
+          id: 'wongyim',
+          name: '黃妍',
+          role: 'singer',
+          roleLabel: '歌手',
+          generation: 'junior',
+          generationLabel: '較年輕',
+          influence: 'featured',
+          featured: false,
+          era: '2020s',
+          wiki: 'https://zh.wikipedia.org/wiki/%E9%BB%83%E5%A6%8D',
+          wikipediaImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Cath_Wong_2021.jpg/320px-Cath_Wong_2021.jpg',
+          avatarFallback: 'https://placehold.co/320x320/111827/f472b6?text=%E9%BB%83%E5%A6%8D',
+          style: '清澈聲線與新世代抒情感，作品帶有細膩的青春與都市氣息。',
+          reception: '被視為近年新一代女性抒情聲音的重要面孔。',
+          biography: '黃妍的聲音與作品帶有明亮但不浮誇的質感，適合描寫當代年輕人的情緒景觀。',
+          works: ['擁抱後的歌', '天光前', '間歇性休眠', '成長說明書'],
+          compareTag: '新世代抒情',
+          worksRef: ['擁抱後的歌', '天光前', '間歇性休眠'],
+        }
+      ];
+
+      const state = {
+        searchQuery: '',
+        activeRoleFilter: 'all',
+        activeGenerationFilter: 'all',
+        activeInfluenceFilter: 'all',
+        sortMode: 'featured',
+        browseMode: 'card',
+        isGuidedIntroOpen: true,
+        selectedArtistId: '',
+        isDetailPanelOpen: false,
+        compareMode: false,
+        compareArtistIds: [],
+        expandedBiographyIds: [],
+        expandedWorksIds: [],
+        loadedAvatarIds: [],
+        avatarErrorIds: [],
+        loadingArtistDetails: false,
+        toastMessage: '',
+        toastType: 'info',
+        activeTimelineEra: 'all',
+        reducedMotionEnabled: 'system'
+      };
+
+      const roleOrder = { lyricist: 1, composer: 2, singer: 3 };
+      const generationOrder = { senior: 1, middle: 2, junior: 3 };
+      const roleSections = { lyricist: '#lyricistGrid', composer: '#composerGrid', singer: '#singerGrid' };
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+      }
+
+      function showToast(message, type = 'info') {
+        if (!message) return;
+        const colors = {
+          success: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200',
+          warning: 'border-amber-500/30 bg-amber-500/10 text-amber-200',
+          error: 'border-rose-500/30 bg-rose-500/10 text-rose-200',
+          info: 'border-slate-700 bg-slate-900 text-slate-200'
+        };
+        const $toast = $('<div role="status" aria-live="polite" class="max-w-sm rounded-2xl border px-4 py-3 text-sm shadow-xl backdrop-blur transition"></div>')
+          .addClass(colors[type] || colors.info)
+          .text(message);
+        $('#toastRegion').append($toast);
+        setTimeout(() => $toast.addClass('opacity-0 translate-y-2'), 2200);
+        setTimeout(() => $toast.remove(), 2700);
+      }
+
+      function avatarSrc(item) {
+        return state.avatarErrorIds.includes(item.id) ? item.avatarFallback : item.wikipediaImage;
+      }
+
+      function getVisibleData() {
+        let list = data.filter(item => {
+          const matchesRole = state.activeRoleFilter === 'all' || item.role === state.activeRoleFilter;
+          const matchesGen = state.activeGenerationFilter === 'all' || item.generation === state.activeGenerationFilter;
+          const matchesInf = state.activeInfluenceFilter === 'all' || item.influence === state.activeInfluenceFilter;
+          const q = state.searchQuery.trim().toLowerCase();
+          const haystack = [item.name, item.roleLabel, item.style, item.reception, item.biography, ...(item.works || [])].join(' ').toLowerCase();
+          const matchesSearch = !q || haystack.includes(q);
+          return matchesRole && matchesGen && matchesInf && matchesSearch;
+        });
+
+        if (state.sortMode === 'nameAsc') list.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
+        else if (state.sortMode === 'nameDesc') list.sort((a, b) => b.name.localeCompare(a.name, 'zh-Hant'));
+        else if (state.sortMode === 'worksCountDesc') list.sort((a, b) => (b.works.length - a.works.length) || a.name.localeCompare(b.name, 'zh-Hant'));
+        else if (state.sortMode === 'eraAsc') list.sort((a, b) => (a.era.localeCompare(b.era)) || roleOrder[a.role] - roleOrder[b.role]);
+        else list.sort((a, b) => (b.featured - a.featured) || roleOrder[a.role] - roleOrder[b.role] || generationOrder[a.generation] - generationOrder[b.generation] || a.name.localeCompare(b.name, 'zh-Hant'));
+        return list;
+      }
+
+      function renderCard(item) {
+        const isSelected = state.selectedArtistId === item.id;
+        const isCompared = state.compareArtistIds.includes(item.id);
+        const expandedBio = state.expandedBiographyIds.includes(item.id);
+        const expandedWorks = state.expandedWorksIds.includes(item.id);
+        const worksPreview = item.works.slice(0, 3);
+        const moreWorks = item.works.slice(3);
+        const imgClass = 'h-24 w-24 rounded-2xl object-cover bg-slate-800 border border-slate-800';
+        const badgeClasses = {
+          lyricist: 'border-amber-500/30 text-amber-200 bg-amber-500/10',
+          composer: 'border-sky-500/30 text-sky-200 bg-sky-500/10',
+          singer: 'border-emerald-500/30 text-emerald-200 bg-emerald-500/10'
+        };
+
+        return `
+          <article tabindex="0" role="button" aria-label="查看 ${escapeHtml(item.name)} 詳情" data-id="${item.id}" class="artist-card group rounded-3xl border ${isSelected ? 'border-amber-400/50 ring-1 ring-amber-400/40' : 'border-slate-800'} bg-slate-950/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/40 hover:shadow-glow focus:outline-none focus:ring-2 focus:ring-amber-400/60 ${isCompared ? 'ring-1 ring-sky-400/50' : ''}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-4">
+                <div class="relative">
+                  <img loading="lazy" data-avatar-id="${item.id}" src="${avatarSrc(item)}" alt="${escapeHtml(item.name)} 的頭像" class="${imgClass}" />
+                  ${state.avatarErrorIds.includes(item.id) ? `<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-slate-950 px-2 py-0.5 text-[10px] text-slate-400 border border-slate-700">佔位圖</div>` : ''}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="text-lg font-semibold text-white">${escapeHtml(item.name)}</h4>
+                    ${item.featured ? '<span class="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] text-amber-200">重點人物</span>' : ''}
+                  </div>
+                  <div class="mt-1 flex flex-wrap gap-2 text-xs">
+                    <span class="rounded-full border px-2 py-1 ${badgeClasses[item.role]}">${escapeHtml(item.roleLabel)}</span>
+                    <span class="rounded-full border border-slate-700 px-2 py-1 text-slate-300">${escapeHtml(item.generationLabel)}</span>
+                    <span class="rounded-full border border-slate-700 px-2 py-1 text-slate-300">${escapeHtml(item.era)}</span>
+                  </div>
+                </div>
+              </div>
+              <button class="compare-add rounded-full border border-slate-700 px-3 py-1.5 text-xs text-slate-300 hover:border-amber-400/40 hover:text-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400/60 transition" data-id="${item.id}">${isCompared ? '已加入比較' : '加入比較'}</button>
+            </div>
+
+            <div class="mt-4 text-sm leading-7 text-slate-300">
+              <div class="font-medium text-slate-100">風格 / 簡評</div>
+              <p class="mt-1">${escapeHtml(item.style || item.reception || '')}</p>
+            </div>
+
+            <div class="mt-4">
+              <div class="text-sm font-medium text-slate-100">代表作</div>
+              <ul class="mt-2 space-y-1 text-sm text-slate-300">
+                ${worksPreview.map(w => `<li>• ${escapeHtml(w)}</li>`).join('')}
+                ${expandedWorks && moreWorks.length ? moreWorks.map(w => `<li>• ${escapeHtml(w)}</li>`).join('') : ''}
+              </ul>
+              ${moreWorks.length ? `<button class="toggle-works mt-2 text-xs text-amber-200 underline underline-offset-4 focus:outline-none" data-id="${item.id}">${expandedWorks ? '收起作品' : '展開更多作品'}</button>` : ''}
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <a href="${item.wiki}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-amber-500/30 px-3 py-1.5 text-xs text-amber-200 hover:bg-amber-500/10 focus:outline-none focus:ring-2 focus:ring-amber-400/60 transition" aria-label="在新分頁打開 ${escapeHtml(item.name)} 的維基百科頁面">Wikipedia</a>
+              <button class="toggle-bio rounded-full border border-slate-700 px-3 py-1.5 text-xs text-slate-300 hover:border-amber-400/40 hover:text-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400/60 transition" data-id="${item.id}">${expandedBio ? '收起傳記' : '展開傳記'}</button>
+              <span class="text-xs text-slate-500">${escapeHtml(item.compareTag)}</span>
+            </div>
+
+            ${expandedBio ? `<div class="mt-4 rounded-2xl border border-slate-800 bg-slate-900/60 p-4 text-sm leading-7 text-slate-300">${escapeHtml(item.biography)}</div>` : ''}
+            ${state.searchQuery && item.works.some(w => w.toLowerCase().includes(state.searchQuery.toLowerCase())) ? '<div class="mt-3 text-xs text-emerald-200">搜尋命中代表作</div>' : ''}
+          </article>
+        `;
+      }
+
+      function renderSections() {
+        const visible = getVisibleData();
+        const grouped = { lyricist: [], composer: [], singer: [] };
+        visible.forEach(item => grouped[item.role].push(item));
+
+        Object.keys(roleSections).forEach(role => {
+          const $grid = $(roleSections[role]);
+          const items = grouped[role];
+          if (state.browseMode === 'list') {
+            $grid.removeClass('md:grid-cols-2 xl:grid-cols-3').addClass('grid-cols-1');
+          } else {
+            $grid.addClass('md:grid-cols-2 xl:grid-cols-3');
+          }
+          if (!items.length) {
+            $grid.html(`<div class="rounded-2xl border border-dashed border-slate-700 p-6 text-sm text-slate-400">沒有符合條件的${role === 'lyricist' ? '填詞人' : role === 'composer' ? '作曲人' : '歌手'}，請嘗試其他關鍵字或篩選。</div>`);
+          } else {
+            $grid.html(items.map(renderCard).join(''));
+          }
+        });
+
+        const summary = `目前顯示 <span class="text-amber-200 font-semibold">${visible.length}</span> 位人物；角色：<span class="text-slate-100">${state.activeRoleFilter === 'all' ? '全部' : (state.activeRoleFilter === 'lyricist' ? '填詞人' : state.activeRoleFilter === 'composer' ? '作曲人' : '歌手')}</span>；世代：<span class="text-slate-100">${state.activeGenerationFilter === 'all' ? '全部' : (state.activeGenerationFilter === 'junior' ? '較年輕' : state.activeGenerationFilter === 'middle' ? '中生代' : '資深一代')}</span>；影響力：<span class="text-slate-100">${state.activeInfluenceFilter === 'all' ? '全部' : '重點人物'}</span>`;
+        $('#resultsSummary').html(summary);
+
+        const timelineText = state.activeTimelineEra === 'all' ? '全部時間線節點' : state.activeTimelineEra.toUpperCase();
+        $('#timelineFilterSelect').val(state.activeTimelineEra);
+        $('#resultsSummary').append(`<div class="mt-2 text-xs text-slate-500">時間線高亮：${timelineText}</div>`);
+      }
+
+      function updateDetailPanel() {
+        const item = data.find(d => d.id === state.selectedArtistId);
+        if (!item) {
+          $('#detailPanelContent').html('<div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 text-slate-300">請點擊任一藝人卡片查看詳情。</div>');
+          return;
+        }
+        const expandedBio = state.expandedBiographyIds.includes(item.id);
+        const expandedWorks = state.expandedWorksIds.includes(item.id);
+        const compareText = state.compareArtistIds.includes(item.id) ? '已在比較中' : '加入比較';
+        const moreWorks = item.works.slice(3);
+        $('#detailPanelContent').html(`
+          <div class="flex items-start gap-4">
+            <img loading="lazy" data-avatar-id="${item.id}" src="${avatarSrc(item)}" alt="${escapeHtml(item.name)} 的頭像" class="h-24 w-24 rounded-2xl object-cover bg-slate-800 border border-slate-800" />
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h4 class="text-xl font-semibold text-white">${escapeHtml(item.name)}</h4>
+                <span class="rounded-full border px-2 py-0.5 text-[10px] ${item.role === 'lyricist' ? 'border-amber-500/30 text-amber-200 bg-amber-500/10' : item.role === 'composer' ? 'border-sky-500/30 text-sky-200 bg-sky-500/10' : 'border-emerald-500/30 text-emerald-200 bg-emerald-500/10'}">${escapeHtml(item.roleLabel)}</span>
+              </div>
+              <div class="mt-2 text-sm text-slate-400">${escapeHtml(item.generationLabel)}｜${escapeHtml(item.era)}｜${escapeHtml(item.compareTag)}</div>
+              <p class="mt-3 text-sm leading-7 text-slate-300">${escapeHtml(item.style)}</p>
+            </div>
+          </div>
+
+          <button class="toggle-bio w-full rounded-2xl border border-slate-800 px-4 py-3 text-left text-sm hover:border-amber-400/40 focus:outline-none focus:ring-2 focus:ring-amber-400/60 transition" data-id="${item.id}">${expandedBio ? '收起傳記' : '展開傳記'}</button>
+          ${expandedBio ? `<div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 text-sm leading-7 text-slate-300">${escapeHtml(item.biography)}</div>` : ''}
+
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+            <div class="text-sm font-medium text-white">代表作</div>
+            <ul class="mt-2 space-y-1 text-sm leading-7 text-slate-300">
+              ${item.works.slice(0, 3).map(w => `<li>• ${escapeHtml(w)}</li>`).join('')}
+              ${expandedWorks && moreWorks.length ? moreWorks.map(w => `<li>• ${escapeHtml(w)}</li>`).join('') : ''}
+            </ul>
+            ${moreWorks.length ? `<button class="toggle-works mt-2 text-xs text-amber-200 underline underline-offset-4 focus:outline-none" data-id="${item.id}">${expandedWorks ? '收起作品' : '展開更多作品'}</button>` : ''}
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+            <div class="text-sm font-medium text-white">${item.role === 'lyricist' || item.role === 'composer' ? '風格 / 口碑' : '風格描述'}</div>
+            <p class="mt-2 text-sm leading-7 text-slate-300">${escapeHtml(item.reception)}</p>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="${item.wiki}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-amber-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-300 transition" aria-label="在新分頁打開 ${escapeHtml(item.name)} 的維基百科頁面">前往 Wikipedia</a>
+            <button class="detail-compare rounded-full border border-amber-500/30 px-4 py-2 text-sm text-amber-200 hover:bg-amber-500/10 focus:outline-none focus:ring-2 focus:ring-amber-400/60 transition" data-id="${item.id}">${compareText}</button>
+          </div>
+        `);
+
+        bindAvatarFallbacks();
+      }
+
+      function updateCompareView() {
+        const ids = state.compareArtistIds.slice(0, 2);
+        const renderSlot = (item) => {
+          if (!item) return '<div class="rounded-2xl border border-dashed border-slate-700 p-4 text-sm text-slate-400">尚未選取。</div>';
+          return `
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+              <div class="flex items-start gap-4">
+                <img loading="lazy" src="${avatarSrc(item)}" alt="${escapeHtml(item.name)} 的頭像" class="h-20 w-20 rounded-2xl object-cover bg-slate-800 border border-slate-800" />
+                <div>
+                  <h4 class="text-lg font-semibold text-white">${escapeHtml(item.name)}</h4>
+                  <div class="mt-1 text-xs text-slate-400">${escapeHtml(item.roleLabel)}｜${escapeHtml(item.generationLabel)}｜${escapeHtml(item.era)}</div>
+                  <div class="mt-2 text-sm text-slate-300">${escapeHtml(item.compareTag)}</div>
+                </div>
+              </div>
+              <div class="mt-4 text-sm leading-7 text-slate-300">
+                <div class="font-medium text-slate-100">代表作</div>
+                <div>${escapeHtml(item.works.slice(0, 3).join('、'))}</div>
+              </div>
+              <div class="mt-3 text-sm leading-7 text-slate-300">
+                <div class="font-medium text-slate-100">風格</div>
+                <div>${escapeHtml(item.style)}</div>
+              </div>
+            </div>
+          `;
+        };
+        $('#compareSlotLeft').html(renderSlot(data.find(d => d.id === ids[0])));
+        $('#compareSlotRight').html(renderSlot(data.find(d => d.id === ids[1])));
+      }
+
+      function bindAvatarFallbacks() {
+        $('img[data-avatar-id]').off('error.avatar load.avatar').on('load.avatar', function () {
+          const id = $(this).data('avatar-id');
+          if (!state.loadedAvatarIds.includes(id)) state.loadedAvatarIds.push(id);
+        }).on('error.avatar', function () {
+          const id = $(this).data('avatar-id');
+          if (!state.avatarErrorIds.includes(id)) state.avatarErrorIds.push(id);
+          const item = data.find(d => d.id === id);
+          if (item) $(this).attr('src', item.avatarFallback);
+          showToast(`已為「${item ? item.name : id}」啟用佔位頭像`, 'warning');
+        });
+      }
+
+      function syncUI() {
+        $('#searchInput').val(state.searchQuery);
+        $('#sortSelect').val(state.sortMode);
+        $('#timelineFilterSelect').val(state.activeTimelineEra);
+        $('.filter-chip').removeClass('ring-2 ring-amber-400/70').each(function () {
+          const type = $(this).data('filter-type');
+          const value = $(this).data('filter-value');
+          const active = (type === 'role' && state.activeRoleFilter === value) ||
+            (type === 'generation' && state.activeGenerationFilter === value) ||
+            (type === 'influence' && state.activeInfluenceFilter === value);
+          if (active) $(this).addClass('ring-2 ring-amber-400/70');
+        });
+        $('#guidedIntroPanel').toggle(state.isGuidedIntroOpen);
+        $('#detailPanel').toggleClass('hidden', !state.isDetailPanelOpen);
+        $('#compareSection').toggle(state.compareMode);
+      }
+
+      function rerender() {
+        syncUI();
+        renderSections();
+        updateCompareView();
+        if (state.isDetailPanelOpen) updateDetailPanel();
+        bindAvatarFallbacks();
+      }
+
+      $(document).on('click', '.artist-card', function (e) {
+        if ($(e.target).closest('a,button').length) return;
+        const id = $(this).data('id');
+        state.selectedArtistId = id;
+        state.isDetailPanelOpen = true;
+        state.loadingArtistDetails = true;
+        updateDetailPanel();
+        showToast('已打開藝人詳情', 'success');
+      });
+
+      $(document).on('keydown', '.artist-card', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          $(this).trigger('click');
+        }
+      });
+
+      $(document).on('click', '.toggle-bio', function (e) {
+        e.stopPropagation();
+        const id = $(this).data('id');
+        const i = state.expandedBiographyIds.indexOf(id);
+        if (i >= 0) state.expandedBiographyIds.splice(i, 1); else state.expandedBiographyIds.push(id);
+        rerender();
+      });
+
+      $(document).on('click', '.toggle-works', function (e) {
+        e.stopPropagation();
+        const id = $(this).data('id');
+        const i = state.expandedWorksIds.indexOf(id);
+        if (i >= 0) state.expandedWorksIds.splice(i, 1); else state.expandedWorksIds.push(id);
+        rerender();
+      });
+
+      $(document).on('click', '.compare-add, .detail-compare', function (e) {
+        e.stopPropagation();
+        const id = $(this).data('id');
+        if (!state.compareMode) {
+          state.compareMode = true;
+        }
+        if (!state.compareArtistIds.includes(id)) {
+          if (state.compareArtistIds.length >= 2) {
+            showToast('比較模式最多只能選兩位，請先移除一位。', 'warning');
+          } else {
+            state.compareArtistIds.push(id);
+            showToast('已加入比較', 'success');
+          }
+        } else {
+          state.compareArtistIds = state.compareArtistIds.filter(x => x !== id);
+          showToast('已移除比較', 'info');
+        }
+        rerender();
+      });
+
+      $('#searchInput').on('input', function () {
+        state.searchQuery = $(this).val();
+        showToast('已更新搜尋結果', 'success');
+        rerender();
+      });
+
+      $('#browseModeToggle').on('click', function () {
+        state.browseMode = state.browseMode === 'card' ? 'list' : 'card';
+        showToast(`瀏覽模式已切換為${state.browseMode === 'card' ? '卡片' : '列表'}`, 'info');
+        rerender();
+      });
+
+      $('#compareModeToggle').on('click', function () {
+        state.compareMode = !state.compareMode;
+        if (!state.compareMode) state.compareArtistIds = [];
+        showToast('比較模式已切換', 'info');
+        rerender();
+      });
+
+      $('.filter-chip').on('click', function () {
+        const type = $(this).data('filter-type');
+        const value = $(this).data('filter-value');
+        if (type === 'role') state.activeRoleFilter = value;
+        if (type === 'generation') state.activeGenerationFilter = value;
+        if (type === 'influence') state.activeInfluenceFilter = value;
+        showToast('已套用篩選', 'success');
+        rerender();
+      });
+
+      $('#sortSelect').on('change', function () {
+        state.sortMode = $(this).val();
+        rerender();
+      });
+
+      $('#timelineFilterSelect').on('change', function () {
+        state.activeTimelineEra = $(this).val();
+        showToast('時間線已更新', 'info');
+      });
+
+      $('#guidedIntroDismissButton').on('click', function () {
+        state.isGuidedIntroOpen = false;
+        rerender();
+      });
+
+      $('#guidedIntroFocusSearchButton').on('click', function () {
+        $('#searchInput').trigger('focus');
+        showToast('已聚焦搜尋框', 'success');
+      });
+
+      $('#closeDetailPanel').on('click', function () {
+        state.isDetailPanelOpen = false;
+        rerender();
+      });
+
+      $(document).on('keydown', function (e) {
+        if (e.key === 'Escape') {
+          state.isDetailPanelOpen = false;
+          rerender();
+        }
+      });
+
+      rerender();
+      bindAvatarFallbacks();
+    });
+  </script>
+</body>
+</html>

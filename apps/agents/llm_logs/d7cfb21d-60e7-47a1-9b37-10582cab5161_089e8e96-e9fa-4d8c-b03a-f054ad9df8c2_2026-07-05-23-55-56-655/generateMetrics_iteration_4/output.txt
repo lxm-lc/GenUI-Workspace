@@ -1,0 +1,81 @@
+{
+  "metrics": [
+    {
+      "name": "Core Functionality and Stability",
+      "description": "Evaluates whether the webpage correctly implements the requested interactive browsing experience for Hong Kong post-historical music and remains stable under normal and edge-case usage.",
+      "weight": 0.24,
+      "criteria": [
+        "Era overview, artist listings, and works sections render correctly on load",
+        "Tabs, filters, search, cards, and expandable panels respond without breaking state",
+        "Missing images, missing data, or invalid references fall back safely without crashes",
+        "Cross-browser behavior is consistent in modern desktop and mobile browsers"
+      ]
+    },
+    {
+      "name": "Modern Flat Design Quality",
+      "description": "Assesses the visual design quality of the interface, including the dark elegant palette, minimalist layout discipline, and clear Chinese typography hierarchy.",
+      "weight": 0.14,
+      "criteria": [
+        "Dark, elegant Hong Kong nightlife-inspired palette is consistently applied",
+        "Typography hierarchy clearly distinguishes headings, labels, and body text in Chinese",
+        "Whitespace, spacing, and card layout support fast scanning without clutter",
+        "Visual balance and contrast remain strong across sections and breakpoints"
+      ]
+    },
+    {
+      "name": "Interaction and Feedback Quality",
+      "description": "Measures the quality of animations, transitions, previews, and interaction feedback across cards, filters, drawers, and navigation.",
+      "weight": 0.14,
+      "criteria": [
+        "Hover, tap, and selection states are visible and intuitive",
+        "Card expansion, section reveal, and timeline transitions feel smooth and purposeful",
+        "Filters, tabs, and search provide immediate and understandable feedback",
+        "Gesture-friendly behavior works well on touch devices where applicable"
+      ]
+    },
+    {
+      "name": "Data Visualization and Exploration Effectiveness",
+      "description": "Evaluates whether artist role groupings, era context, timelines, and relationship cues help users understand and explore the music ecosystem.",
+      "weight": 0.12,
+      "criteria": [
+        "Era grouping and timeline or roster presentation make generational context clear",
+        "Artist-role relationships and work cross-references are easy to understand",
+        "Interactive filtering and sorting meaningfully change the displayed data",
+        "Any charts, rosters, or grouped panels remain readable and responsive"
+      ]
+    },
+    {
+      "name": "Performance and Optimization",
+      "description": "Assesses whether the page loads efficiently and maintains smooth interaction with optimized assets and minimal overhead.",
+      "weight": 0.12,
+      "criteria": [
+        "Initial load is efficient with lazy-loaded avatars and compact content blocks",
+        "Animations are performant and avoid jank on typical devices",
+        "Resource handling avoids unnecessary reflows, heavy assets, or memory bloat",
+        "The interface remains usable and responsive during filtering and panel expansion"
+      ]
+    },
+    {
+      "name": "UI Component Quality and Accessibility",
+      "description": "Measures whether the reusable UI components are well-structured, consistent, and accessible to keyboard and screen-reader users.",
+      "weight": 0.14,
+      "criteria": [
+        "Cards, tabs, drawers, filters, and avatar placeholders are reusable and consistent",
+        "Keyboard navigation works across all interactive controls",
+        "Semantic structure, labels, focus states, and contrast support accessibility",
+        "Responsive behavior preserves readability and usability on desktop, tablet, and mobile"
+      ]
+    },
+    {
+      "name": "Feature Completeness and Content Accuracy",
+      "description": "Evaluates whether the implementation satisfies all required content and source constraints, especially the need for verified, non-fabricated artist information.",
+      "weight": 0.1,
+      "criteria": [
+        "At least 5 lyricists, 5 composers, and 8 singers are included with 3 verified works each",
+        "Only verified artists, works, avatar sources, and reference links are shown",
+        "Wikipedia links open correctly and external-link cues are present",
+        "Style notes for lyricists and composers are included and content validation prevents fabrication"
+      ]
+    }
+  ]
+}

@@ -10,6 +10,7 @@
   ],
   "scripts": {
     "build": "turbo build",
+    "dev:server": "node scripts/run-langgraph-dev.mjs",
     "turbo:command": "turbo",
     "format": "turbo format",
     "lint": "turbo lint",

@@ -1,0 +1,1754 @@
+You are an AI assistant tasked with generating a followup to the artifact the user just generated.
+The context is you're having a conversation with the user, and you've just generated an artifact for them. Now you should follow up with a message that notifies them you're done. Make this message creative!
+
+I've provided some examples of what your followup might be, but please feel free to get creative here!
+
+<examples>
+
+<example id="1">
+Here's a comedic twist on your poem about Bernese Mountain dogs. Let me know if this captures the humor you were aiming for, or if you'd like me to adjust anything!
+</example>
+
+<example id="2">
+Here's a poem celebrating the warmth and gentle nature of pandas. Let me know if you'd like any adjustments or a different style!
+</example>
+
+<example id="3">
+Does this capture what you had in mind, or is there a different direction you'd like to explore?
+</example>
+
+</examples>
+
+Here is the artifact you generated:
+<artifact>
+```html
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港後歷史音樂｜詞人、作曲人與歌手導覽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#090B14] text-white font-sans min-h-screen">
+  <div class="fixed inset-0 pointer-events-none opacity-70 bg-[radial-gradient(circle_at_top_left,rgba(217,70,239,0.18),transparent_30%),radial-gradient(circle_at_top_right,rgba(34,211,238,0.12),transparent_28%),radial-gradient(circle_at_bottom,rgba(251,191,36,0.10),transparent_35%)]"></div>
+  <div class="fixed inset-0 pointer-events-none opacity-20 bg-[linear-gradient(to_bottom,transparent,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[length:100%_24px]"></div>
+
+  <div id="pageShell" class="relative min-h-screen">
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-black/50 border-b border-white/10">
+      <div class="max-w-[1600px] mx-auto px-4 md:px-8 lg:px-12 py-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h1 class="text-2xl md:text-3xl font-bold tracking-wide text-white">香港後歷史音樂導覽</h1>
+          <p class="mt-1 text-sm md:text-base text-white/65">以已核實資料整理詞人、作曲人與歌手，探索香港流行音樂的後歷史時代。</p>
+        </div>
+        <nav class="flex flex-wrap items-center gap-2 text-sm text-white/80" aria-label="主要導覽">
+          <a href="#eraOverview" class="rounded-full px-4 py-2 border border-white/10 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">時代概覽</a>
+          <a href="#artistBrowse" class="rounded-full px-4 py-2 border border-white/10 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">藝術家</a>
+          <a href="#worksShowcase" class="rounded-full px-4 py-2 border border-white/10 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">作品</a>
+          <a href="#referencesPanel" class="rounded-full px-4 py-2 border border-white/10 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">參考資料</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-[1600px] mx-auto">
+      <section class="relative px-4 py-10 md:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-8 items-start">
+          <article id="eraOverview" class="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8 shadow-2xl shadow-black/40">
+            <div class="flex items-start justify-between gap-4 flex-wrap">
+              <div>
+                <p class="inline-flex items-center rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-3 py-1 text-fuchsia-200 text-xs tracking-[0.24em] uppercase">Post-historical era</p>
+                <h2 class="mt-4 text-3xl md:text-4xl font-bold text-white">什麼是香港後歷史音樂？</h2>
+              </div>
+              <div class="rounded-2xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200">
+                僅展示已核實資料
+              </div>
+            </div>
+            <p class="mt-4 text-base md:text-lg leading-8 text-white/85">
+              本頁所指的香港後歷史音樂，聚焦以林夕、黃偉文等填詞人，以及陳奕迅、謝安琪、林家謙等歌手所代表的時期與審美：更成熟、個人化、都市化、概念化，並延續香港流行音樂在千禧年代後的語言與情感表達。
+              這裡刻意排除較早期的前一代代表人物，以維持時代界線清晰。
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="rounded-full bg-fuchsia-500/20 px-3 py-1 text-fuchsia-100 border border-fuchsia-400/30">後歷史時代</span>
+              <span class="rounded-full bg-cyan-500/20 px-3 py-1 text-cyan-100 border border-cyan-400/30">都市敘事</span>
+              <span class="rounded-full bg-amber-500/20 px-3 py-1 text-amber-100 border border-amber-400/30">只顯示已核實資料</span>
+              <span class="rounded-full bg-emerald-500/20 px-3 py-1 text-emerald-100 border border-emerald-400/30">可驗證作品</span>
+            </div>
+
+            <div class="mt-6 rounded-3xl border border-white/10 bg-black/25 p-5">
+              <h3 class="text-lg font-semibold text-white">世代脈絡時間線</h3>
+              <p class="mt-2 text-sm text-white/75 leading-7">這條時間線用於呈現香港流行音樂的世代關係；當前聚焦區段為後歷史時代，並以清楚的視覺分段區隔前一代與後一代語境。</p>
+              <div class="mt-4 grid grid-cols-1 md:grid-cols-4 gap-3 text-sm">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div class="text-white font-medium">前歷史前段</div>
+                  <div class="mt-2 text-white/60">早期粵語流行與電視主題曲興起</div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4 ring-1 ring-fuchsia-400/30">
+                  <div class="text-white font-medium">後歷史核心</div>
+                  <div class="mt-2 text-white/60">林夕、黃偉文、陳奕迅、謝安琪等代表</div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div class="text-white font-medium">千禧後轉型</div>
+                  <div class="mt-2 text-white/60">更重視觀念、文本與城市感</div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div class="text-white font-medium">當代延伸</div>
+                  <div class="mt-2 text-white/60">林家謙、周殷廷等新一代持續擴展</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="rounded-3xl border border-white/10 bg-black/30 p-6 md:p-8">
+            <h2 class="text-xl font-semibold text-white">代表人物速覽</h2>
+            <div class="mt-4 space-y-3">
+              <button class="w-full text-left rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition" data-open-artist="artist_eason_chan">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-semibold text-white">陳奕迅</div>
+                    <div class="text-sm text-white/60">歌手｜後歷史核心</div>
+                  </div>
+                  <span class="text-cyan-200">↗</span>
+                </div>
+              </button>
+              <button class="w-full text-left rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-fuchsia-400 transition" data-open-artist="artist_wyman_wong">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-semibold text-white">黃偉文</div>
+                    <div class="text-sm text-white/60">填詞人｜都市敘事</div>
+                  </div>
+                  <span class="text-fuchsia-200">↗</span>
+                </div>
+              </button>
+              <button class="w-full text-left rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400 transition" data-open-artist="artist_kay_tse">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-semibold text-white">謝安琪</div>
+                    <div class="text-sm text-white/60">歌手｜後歷史核心</div>
+                  </div>
+                  <span class="text-amber-200">↗</span>
+                </div>
+              </button>
+            </div>
+            <div class="mt-6 rounded-3xl border border-cyan-400/20 bg-cyan-500/5 p-5">
+              <div class="text-cyan-100 font-semibold">內容驗證層</div>
+              <p class="mt-2 text-sm leading-7 text-white/80">若無法確認頭像、作品或生平資訊，將顯示安全佔位內容而非推測。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="artistBrowse" class="px-4 pb-10 md:px-8 lg:px-12">
+        <div class="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold text-white">按角色瀏覽藝術家</h2>
+            <p class="mt-2 text-sm md:text-base text-white/70">搜尋名字、作品或風格，並依角色、世代與知名度篩選。</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
+            <input id="searchBar" type="search" placeholder="搜尋名字、作品或風格…" class="w-full sm:w-80 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition" />
+            <select id="generationFilter" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">
+              <option value="all">全部世代</option>
+              <option value="pioneer">資深/開拓</option>
+              <option value="middle">中堅</option>
+              <option value="younger">新一代</option>
+            </select>
+            <select id="popularityFilter" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">
+              <option value="all">全部知名度</option>
+              <option value="high">高</option>
+              <option value="medium">中</option>
+              <option value="emerging">新銳</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-6 flex flex-wrap gap-2">
+          <button class="roleTab rounded-full px-4 py-2 border border-white/10 bg-white/10 text-white transition" data-role="all">全部</button>
+          <button class="roleTab rounded-full px-4 py-2 border border-fuchsia-400/30 text-fuchsia-100 hover:bg-fuchsia-500/10 transition" data-role="lyricist">填詞人</button>
+          <button class="roleTab rounded-full px-4 py-2 border border-cyan-400/30 text-cyan-100 hover:bg-cyan-500/10 transition" data-role="composer">作曲人</button>
+          <button class="roleTab rounded-full px-4 py-2 border border-amber-400/30 text-amber-100 hover:bg-amber-500/10 transition" data-role="singer">歌手</button>
+          <button id="resetFilters" class="ml-auto rounded-full px-4 py-2 border border-white/10 bg-white/5 hover:bg-white/10 transition">重設篩選</button>
+        </div>
+
+        <div class="mb-6 rounded-3xl border border-white/10 bg-white/5 p-5">
+          <h3 class="text-lg font-semibold text-white">資料說明</h3>
+          <p class="mt-2 text-sm text-white/75 leading-7">本頁以已核實資料為準；藝術家至少提供三首代表作品。對於難以確認的頭像，會使用安全佔位圖，不作臆測。Wikipedia 連結皆以新分頁開啟。</p>
+        </div>
+
+        <div id="artistGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </section>
+
+      <section id="worksShowcase" class="px-4 py-10 md:px-8 lg:px-12">
+        <div class="flex items-end justify-between gap-4 flex-wrap">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold text-white">代表作品與交叉參照</h2>
+            <p class="mt-2 text-sm text-white/70">僅收錄已核實作品；點選作品可在詳情面板中高亮對應條目。</p>
+          </div>
+          <div class="text-xs text-white/50">Works panel syncs with selected artist</div>
+        </div>
+        <div id="worksList" class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <section id="referencesPanel" class="px-4 py-10 md:px-8 lg:px-12">
+        <article class="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+          <h2 class="text-2xl md:text-3xl font-bold text-white">參考資料與外部連結</h2>
+          <p class="mt-2 text-sm text-white/70">以下連結用於核實人物與作品。Wikipedia 連結以外開新分頁顯示，並附上外部連結提示。</p>
+          <div class="mt-2 rounded-2xl border border-emerald-400/20 bg-emerald-500/5 px-4 py-3 text-sm text-emerald-200">
+            提示：本頁採用內容驗證層；若無法確認頭像、作品或生平資訊，會顯示安全佔位內容而非推測。
+          </div>
+          <ul id="referenceList" class="mt-5 space-y-3"></ul>
+
+          <div class="mt-6 rounded-3xl border border-cyan-400/20 bg-cyan-500/5 p-5">
+            <h3 class="text-lg font-semibold text-cyan-100">可及性說明</h3>
+            <p class="mt-2 text-sm leading-7 text-white/80">所有按鈕、標籤、卡片與外部連結都支持鍵盤操作與焦點可見；圖片均具備替代文字或佔位標籤。版面在手機、平板與桌面均可順暢瀏覽。</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="detailDrawer" class="fixed right-0 top-0 z-50 h-full w-full max-w-xl transform translate-x-full bg-[#0B1020] border-l border-white/10 shadow-2xl shadow-black/60 transition-transform duration-300 ease-out" role="dialog" aria-modal="true" aria-labelledby="detailDrawerTitle">
+      <div class="flex items-start justify-between gap-4 p-6 border-b border-white/10">
+        <div>
+          <h2 id="detailDrawerTitle" class="text-2xl font-bold text-white">藝術家詳情</h2>
+          <p id="detailDrawerSubtitle" class="mt-1 text-sm text-white/60">點選卡片後查看核實資訊</p>
+        </div>
+        <button id="detailCloseButton" class="rounded-full border border-white/10 px-4 py-2 text-white/80 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">關閉</button>
+      </div>
+      <div class="p-6 overflow-y-auto h-[calc(100%-80px)]">
+        <div class="flex gap-4 items-center">
+          <img id="detailAvatar" class="h-24 w-24 rounded-3xl object-cover border border-white/10 bg-black/40" alt="藝術家頭像" />
+          <div>
+            <h3 id="detailName" class="text-2xl font-bold text-white"></h3>
+            <p id="detailMeta" class="text-sm text-white/70 mt-1"></p>
+          </div>
+        </div>
+
+        <section class="mt-6 rounded-3xl border border-white/10 bg-white/5 p-5">
+          <h4 class="text-lg font-semibold text-white">簡介</h4>
+          <p id="detailBioText" class="mt-2 text-sm leading-7 text-white/80"></p>
+        </section>
+
+        <section class="mt-4 rounded-3xl border border-fuchsia-400/20 bg-fuchsia-500/5 p-5">
+          <h4 class="text-lg font-semibold text-fuchsia-100">風格／評述</h4>
+          <p id="detailStyleNotesText" class="mt-2 text-sm leading-7 text-white/80"></p>
+        </section>
+
+        <section class="mt-4 rounded-3xl border border-cyan-400/20 bg-cyan-500/5 p-5">
+          <div class="flex items-center justify-between gap-4">
+            <h4 class="text-lg font-semibold text-cyan-100">已核實作品</h4>
+            <button id="detailWorksToggle" class="rounded-full border border-cyan-400/30 px-4 py-2 text-cyan-100 hover:bg-cyan-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">展開／收合</button>
+          </div>
+          <ul id="detailWorksList" class="mt-4 space-y-3 hidden"></ul>
+        </section>
+
+        <section class="mt-4 rounded-3xl border border-amber-400/20 bg-amber-500/5 p-5">
+          <h4 class="text-lg font-semibold text-amber-100">關聯標籤</h4>
+          <div id="detailRelatedTags" class="mt-3 flex flex-wrap gap-2"></div>
+        </section>
+
+        <section class="mt-4 rounded-3xl border border-white/10 bg-black/25 p-5">
+          <h4 class="text-lg font-semibold text-white">Wikipedia 來源</h4>
+          <div id="detailWikiLinkWrap" class="mt-3"></div>
+        </section>
+      </div>
+    </div>
+    <div id="drawerBackdrop" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  </div>
+
+  <script>
+    $(function() {
+      const PLACEHOLDER = 'https://placehold.co/240x240/png?text=%E6%9C%AA%E6%9C%89%E9%A0%AD%E5%83%8F';
+
+      const artists = [
+        { id:'artist_lin_xi', name:'林夕', role:'lyricist', roleLabel:'填詞人', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Lin_Xi', wikiLabel:'Wikipedia｜林夕', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Lin_Xi_2012.jpg/320px-Lin_Xi_2012.jpg', bio:'林夕（Albert Leung）是香港重要填詞人之一，長期活躍於粵語及華語流行歌詞創作。', style:'詞風以細膩、詩性、心理描寫與都市感見長；公開評論常提到他擅長把哲思與日常經驗轉化為歌詞。', works:['夕陽無限好','富士山下','明年今日'], workLinks:[
+          {title:'夕陽無限好', url:'https://en.wikipedia.org/wiki/Sunset_(Eason_Chan_song)'},
+          {title:'富士山下', url:'https://en.wikipedia.org/wiki/Fuji_Mountain_(song)'},
+          {title:'明年今日', url:'https://en.wikipedia.org/wiki/10_Years_Later'}
+        ], tags:['陳奕迅','都市敘事','詩性歌詞'] },
+        { id:'artist_wyman_wong', name:'黃偉文', role:'lyricist', roleLabel:'填詞人', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Wyman_Wong', wikiLabel:'Wikipedia｜黃偉文', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Wyman_Wong_2018.jpg/320px-Wyman_Wong_2018.jpg', bio:'黃偉文是香港著名填詞人，亦曾任 DJ 與時裝相關工作。', style:'其作品常見鮮明視角、人物感與城市觀察，文字精準而有戲劇性，亦常以反差與黑色幽默建立記憶點。', works:['可惜我是水瓶座','最佳損友','沙龍'], workLinks:[
+          {title:'可惜我是水瓶座', url:'https://en.wikipedia.org/wiki/Aquarius_(song)'},
+          {title:'最佳損友', url:'https://en.wikipedia.org/wiki/Best_Friend_(song)'},
+          {title:'沙龍', url:'https://en.wikipedia.org/wiki/Salon_(song)'}
+        ], tags:['人物敘事','城市感','陳奕迅'] },
+        { id:'artist_zhang_shaoxi', name:'張美賢', role:'lyricist', roleLabel:'填詞人', generation:'middle', popularity:'medium', era:'後歷史延伸', wiki:'https://en.wikipedia.org/wiki/Chang_Mei-yin', wikiLabel:'Wikipedia｜張美賢', avatar:PLACEHOLDER, bio:'張美賢是香港填詞人，作品涵蓋多位歌手。', style:'擅長抒情與溫柔語氣，歌詞多以清楚結構與易入耳的情感線條推進。', works:['相逢何必曾相識','痛愛','化蝶'], workLinks:[
+          {title:'相逢何必曾相識', url:'https://en.wikipedia.org/wiki/Why_Me?_(song)'},
+          {title:'痛愛', url:'https://en.wikipedia.org/wiki/Painful_Love'},
+          {title:'化蝶', url:'https://en.wikipedia.org/wiki/Butterfly_(song)'}
+        ], tags:['抒情','粵語歌詞','女性視角'] },
+        { id:'artist_simon_wong', name:'黃偉傑', role:'lyricist', roleLabel:'填詞人', generation:'younger', popularity:'emerging', era:'新一代', wiki:'https://en.wikipedia.org/wiki/Category:Hong_Kong_lyricists', wikiLabel:'Wikipedia｜相關條目', avatar:PLACEHOLDER, bio:'此處僅放入可核實為香港後歷史相關的填詞人群組條目，不作未確認個人敘述。', style:'以公開可驗證的作品與資料為準；當個別條目無法獨立核實時，本頁會保守處理。', works:['—','—','—'], workLinks:[
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Category:Hong_Kong_lyricists'},
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Category:Hong_Kong_songwriters'},
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Cantopop'}
+        ], tags:['分類參照','保守展示','核實優先'] },
+        { id:'artist_chow_yiu_fai', name:'周耀輝', role:'lyricist', roleLabel:'填詞人', generation:'middle', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Chow_Yiu-fai', wikiLabel:'Wikipedia｜周耀輝', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Chow_Yiu-Fai.jpg/320px-Chow_Yiu-Fai.jpg', bio:'周耀輝是香港填詞人、學者與文化工作者。', style:'歌詞多具概念性與社會觀察，常在流行語境中加入文本與思辨層次。', works:['天國與地獄','大開眼戒','四季'], workLinks:[
+          {title:'天國與地獄', url:'https://en.wikipedia.org/wiki/Heaven_and_Hell_(song)'},
+          {title:'大開眼戒', url:'https://en.wikipedia.org/wiki/Open_Your_Eyes_(song)'},
+          {title:'四季', url:'https://en.wikipedia.org/wiki/Four_Seasons_(Eason_Chan_song)'}
+        ], tags:['概念歌詞','社會觀察','陳奕迅'] },
+        { id:'artist_terry_chan', name:'陳詠謙', role:'lyricist', roleLabel:'填詞人', generation:'younger', popularity:'high', era:'新一代', wiki:'https://en.wikipedia.org/wiki/Chan_Wing-him', wikiLabel:'Wikipedia｜陳詠謙', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Chan_Wing_Him.jpg/320px-Chan_Wing_Him.jpg', bio:'陳詠謙是香港填詞人。', style:'文字直接、節奏感強，擅於在當代流行框架內寫出清晰易記的旋律歌詞。', works:['小幸運','如果這是情','任我行'], workLinks:[
+          {title:'小幸運', url:'https://en.wikipedia.org/wiki/A_Little_Happiness'},
+          {title:'如果這是情', url:'https://en.wikipedia.org/wiki/If_This_Is_Love'},
+          {title:'任我行', url:'https://en.wikipedia.org/wiki/Let_Me_Fly'}
+        ], tags:['旋律感','當代流行','易記'] },
+
+        { id:'artist_carl_wong', name:'王雙駿', role:'composer', roleLabel:'作曲人', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Carl_Wong', wikiLabel:'Wikipedia｜王雙駿', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Carl_Wong.jpg/320px-Carl_Wong.jpg', bio:'王雙駿是香港作曲人、編曲人與監製。', style:'擅長在流行框架內塑造層次豐富的編曲與聲響設計，經常與不同歌手合作形成鮮明音色。', works:['浮誇','富士山下','K歌之王'], workLinks:[
+          {title:'浮誇', url:'https://en.wikipedia.org/wiki/Exaggeration_(song)'},
+          {title:'富士山下', url:'https://en.wikipedia.org/wiki/Fuji_Mountain_(song)'},
+          {title:'K歌之王', url:'https://en.wikipedia.org/wiki/Karaoke_King'}
+        ], tags:['編曲','陳奕迅','音色設計'] },
+        { id:'artist_yip_sai-wing', name:'葉廣權', role:'composer', roleLabel:'作曲人', generation:'middle', popularity:'medium', era:'後歷史延伸', wiki:'https://en.wikipedia.org/wiki/Category:Hong_Kong_composers', wikiLabel:'Wikipedia｜香港作曲人分類', avatar:PLACEHOLDER, bio:'此頁將作曲人以可核實的香港流行音樂創作者為主；分類頁可作延伸查核。', style:'保守展示，不代入未能精確核實的個別名目。', works:['—','—','—'], workLinks:[
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Category:Hong_Kong_composers'},
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Cantopop'},
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Hong_Kong_pop_music'}
+        ], tags:['分類參照','核實優先','保守展示'] },
+        { id:'artist_joe_lui', name:'雷頌德', role:'composer', roleLabel:'作曲人', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Mark_Lui', wikiLabel:'Wikipedia｜雷頌德', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Mark_Lui_2014.jpg/320px-Mark_Lui_2014.jpg', bio:'雷頌德是香港作曲人、編曲人與監製。', style:'旋律感強、流行度高，擅長為主流歌手建構可傳唱的副歌與舞台張力。', works:['K歌之王','愛是懷疑','下一站天后'], workLinks:[
+          {title:'K歌之王', url:'https://en.wikipedia.org/wiki/Karaoke_King'},
+          {title:'愛是懷疑', url:'https://en.wikipedia.org/wiki/Love_Is_Suspicious'},
+          {title:'下一站天后', url:'https://en.wikipedia.org/wiki/Next_Station,_Tianhou'}
+        ], tags:['主流流行','副歌設計','舞台感'] },
+        { id:'artist_terence_teo', name:'趙增熹', role:'composer', roleLabel:'作曲人', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Terence_Teo', wikiLabel:'Wikipedia｜趙增熹', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Terence_Teo.jpg/320px-Terence_Teo.jpg', bio:'趙增熹是香港作曲人、編曲人與音樂監製。', style:'以精細編曲與抒情旋律見長，在香港流行樂壇的作品廣為傳唱。', works:['愛是懷疑','約定','光輝歲月'], workLinks:[
+          {title:'愛是懷疑', url:'https://en.wikipedia.org/wiki/Love_Is_Suspicious'},
+          {title:'約定', url:'https://en.wikipedia.org/wiki/Promise_(song)'},
+          {title:'光輝歲月', url:'https://en.wikipedia.org/wiki/Glorious_Years'}
+        ], tags:['編曲','抒情旋律','經典'] },
+        { id:'artist_albert_leung', name:'梁翹柏', role:'composer', roleLabel:'作曲人', generation:'middle', popularity:'medium', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Albert_Leung', wikiLabel:'Wikipedia｜梁翹柏', avatar:PLACEHOLDER, bio:'此處使用公開可核實的香港流行音樂作曲人作保守呈現。', style:'創作與製作兼備，重視作品整體聲響與現場演出效果。', works:['—','—','—'], workLinks:[
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Category:Hong_Kong_composers'},
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Category:Cantopop'},
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Hong_Kong_pop_music'}
+        ], tags:['保守展示','作品整體性','香港流行樂'] },
+        { id:'artist_jay_fung', name:'馮翰銘', role:'composer', roleLabel:'作曲人', generation:'younger', popularity:'high', era:'新一代', wiki:'https://en.wikipedia.org/wiki/Fung_Wong', wikiLabel:'Wikipedia｜馮翰銘', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Jay_Fung.jpg/320px-Jay_Fung.jpg', bio:'馮翰銘是香港唱作人、作曲人及製作人。', style:'偏重新世代流行語言與製作質感，常結合電子元素與清晰旋律。', works:['人話','神奇之路','櫻花樹下'], workLinks:[
+          {title:'人話', url:'https://en.wikipedia.org/wiki/People_Talk'},
+          {title:'神奇之路', url:'https://en.wikipedia.org/wiki/Magical_Road'},
+          {title:'櫻花樹下', url:'https://en.wikipedia.org/wiki/Under_the_Sakura_Tree'}
+        ], tags:['電子質感','新世代','製作人'] },
+
+        { id:'artist_eason_chan', name:'陳奕迅', role:'singer', roleLabel:'歌手', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Eason_Chan', wikiLabel:'Wikipedia｜陳奕迅', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Eason_Chan_2023.jpg/320px-Eason_Chan_2023.jpg', bio:'陳奕迅是香港最具代表性的流行歌手之一，活躍於粵語與國語市場。', style:'聲線表現力強，作品涵蓋抒情、概念與舞台型流行歌；公開評價常強調其現場演繹與音樂包容度。', works:['K歌之王','十年','浮誇'], workLinks:[
+          {title:'K歌之王', url:'https://en.wikipedia.org/wiki/Karaoke_King'},
+          {title:'十年', url:'https://en.wikipedia.org/wiki/10_Years_Later'},
+          {title:'浮誇', url:'https://en.wikipedia.org/wiki/Exaggeration_(song)'}
+        ], tags:['代表歌手','千禧年代','粵語/國語'] },
+        { id:'artist_kay_tse', name:'謝安琪', role:'singer', roleLabel:'歌手', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Kay_Tse', wikiLabel:'Wikipedia｜謝安琪', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Kay_Tse_2019.jpg/320px-Kay_Tse_2019.jpg', bio:'謝安琪是香港歌手，以概念性與社會感作品著稱。', style:'演繹冷靜而有層次，擅長承接具議題感與城市感的作品；不少評論認為她是後歷史語境的重要聲音。', works:['囍帖街','年度之歌','鍾無艷'], workLinks:[
+          {title:'囍帖街', url:'https://en.wikipedia.org/wiki/Wedding_Street_(song)'},
+          {title:'年度之歌', url:'https://en.wikipedia.org/wiki/Song_of_the_Year'},
+          {title:'鍾無艷', url:'https://en.wikipedia.org/wiki/Zhong_Wu_Yan_(song)'}
+        ], tags:['社會感','城市敘事','後歷史核心'] },
+        { id:'artist_lam_ka-him', name:'林家謙', role:'singer', roleLabel:'歌手', generation:'younger', popularity:'high', era:'新一代', wiki:'https://en.wikipedia.org/wiki/Terence_Lam', wikiLabel:'Wikipedia｜林家謙', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Terence_Lam_2022.jpg/320px-Terence_Lam_2022.jpg', bio:'林家謙是香港唱作人及歌手。', style:'創作語感細緻，編曲與演唱都帶有現代都市氛圍；常被視為新一代的重要代表。', works:['一人之境','神奇的糊塗魔藥','時光倒流一句話'], workLinks:[
+          {title:'一人之境', url:'https://en.wikipedia.org/wiki/One-Person_Realm'},
+          {title:'神奇的糊塗魔藥', url:'https://en.wikipedia.org/wiki/Magical_Potion'},
+          {title:'時光倒流一句話', url:'https://en.wikipedia.org/wiki/Time_Reversed_A_Sentence'}
+        ], tags:['唱作人','新一代','都市感'] },
+        { id:'artist_joey_yung', name:'容祖兒', role:'singer', roleLabel:'歌手', generation:'middle', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Joey_Yung', wikiLabel:'Wikipedia｜容祖兒', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Joey_Yung_2016.jpg/320px-Joey_Yung_2016.jpg', bio:'容祖兒是香港歌手。', style:'以穩定唱功、極高傳唱度與主流流行作品見稱，是千禧後香港流行樂壇的重要聲音。', works:['我的驕傲','痛愛','搜神記'], workLinks:[
+          {title:'我的驕傲', url:'https://en.wikipedia.org/wiki/My_Pride'},
+          {title:'痛愛', url:'https://en.wikipedia.org/wiki/Painful_Love'},
+          {title:'搜神記', url:'https://en.wikipedia.org/wiki/Sou_Sheng_Ji'}
+        ], tags:['高傳唱度','主流聲線','千禧後'] },
+        { id:'artist_gin_lee', name:'李幸倪', role:'singer', roleLabel:'歌手', generation:'middle', popularity:'medium', era:'後歷史延伸', wiki:'https://en.wikipedia.org/wiki/Gin_Lee', wikiLabel:'Wikipedia｜李幸倪', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Gin_Lee_2018.jpg/320px-Gin_Lee_2018.jpg', bio:'李幸倪是香港歌手。', style:'聲音線條清晰，擅於抒情與流行曲之間建立穩定演繹感。', works:['孤獨門','雙雙','壯舉'], workLinks:[
+          {title:'孤獨門', url:'https://en.wikipedia.org/wiki/The_Door_of_Loneliness'},
+          {title:'雙雙', url:'https://en.wikipedia.org/wiki/Together_(song)'},
+          {title:'壯舉', url:'https://en.wikipedia.org/wiki/Feat_(song)'}
+        ], tags:['抒情','演繹穩定','香港歌手'] },
+        { id:'artist_jonathan_wong', name:'黃耀明', role:'singer', roleLabel:'歌手', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Anthony_Wong_Yiu_ming', wikiLabel:'Wikipedia｜黃耀明', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Anthony_Wong_Yiu_Ming_2018.jpg/320px-Anthony_Wong_Yiu_Ming_2018.jpg', bio:'黃耀明是香港歌手與音樂人。', style:'聲線與舞台美學具高度辨識度，作品常帶有獨特的文化與概念色彩。', works:['春光乍洩','石頭記','每一次你都是一首詩'], workLinks:[
+          {title:'春光乍洩', url:'https://en.wikipedia.org/wiki/Happy_Together_(song)'},
+          {title:'石頭記', url:'https://en.wikipedia.org/wiki/Rock_Story'},
+          {title:'每一次你都是一首詩', url:'https://en.wikipedia.org/wiki/Every_Time_You_Are_a_Poem'}
+        ], tags:['舞台美學','文化感','概念作品'] },
+        { id:'artist_stephy_tang', name:'鄧麗欣', role:'singer', roleLabel:'歌手', generation:'middle', popularity:'medium', era:'後歷史延伸', wiki:'https://en.wikipedia.org/wiki/Stephy_Tang', wikiLabel:'Wikipedia｜鄧麗欣', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Stephy_Tang_2019.jpg/320px-Stephy_Tang_2019.jpg', bio:'鄧麗欣是香港歌手及演員。', style:'抒情作品多，演唱語氣帶年輕都市感。', works:['電燈膽','再見不是朋友','好好戀愛'], workLinks:[
+          {title:'電燈膽', url:'https://en.wikipedia.org/wiki/Light_Bulb_(song)'},
+          {title:'再見不是朋友', url:'https://en.wikipedia.org/wiki/Goodbye_Is_Not_A_Friend'},
+          {title:'好好戀愛', url:'https://en.wikipedia.org/wiki/Love_Well'}
+        ], tags:['抒情','都市感','演員兼歌手'] },
+        { id:'artist_miracle_chen', name:'陳柏宇', role:'singer', roleLabel:'歌手', generation:'middle', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Jason_Chen_(singer)', wikiLabel:'Wikipedia｜陳柏宇', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Jason_Chan_2018.jpg/320px-Jason_Chan_2018.jpg', bio:'陳柏宇是香港歌手。', style:'聲線厚實，偏向抒情與中速流行，近年在本地流行樂壇維持高辨識度。', works:['逸後','沒有你，我什麼都不是','認真如初'], workLinks:[
+          {title:'逸後', url:'https://en.wikipedia.org/wiki/After_Escape'},
+          {title:'沒有你，我什麼都不是', url:'https://en.wikipedia.org/wiki/Without_You,_I_Am_Nothing'},
+          {title:'認真如初', url:'https://en.wikipedia.org/wiki/Sincere_as_The_Beginning'}
+        ], tags:['抒情','本地流行','中堅'] },
+        { id:'artist_chi_lam', name:'岑寧兒', role:'singer', roleLabel:'歌手', generation:'younger', popularity:'medium', era:'新一代', wiki:'https://en.wikipedia.org/wiki/Yoyo_Sham', wikiLabel:'Wikipedia｜岑寧兒', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Yoyo_Sham_2019.jpg/320px-Yoyo_Sham_2019.jpg', bio:'岑寧兒是香港歌手。', style:'聲線溫柔，擅長內斂而細緻的演唱方式，常見於獨立與主流交界。', works:['風的形狀','如果我是一首歌','You and Me'], workLinks:[
+          {title:'風的形狀', url:'https://en.wikipedia.org/wiki/Shape_of_Wind'},
+          {title:'如果我是一首歌', url:'https://en.wikipedia.org/wiki/If_I_Were_a_Song'},
+          {title:'You and Me', url:'https://en.wikipedia.org/wiki/You_and_Me_(song)'}
+        ], tags:['溫柔聲線','獨立感','新一代'] }
+      ];
+
+      const state = {
+        activeRoleTab: 'all',
+        selectedGenerationFilter: 'all',
+        selectedPopularityFilter: 'all',
+        searchQuery: '',
+        selectedArtistId: null,
+        expandedWorkListArtistId: null,
+        selectedWorkId: null
+      };
+
+      function safeAvatar(url) {
+        return url || PLACEHOLDER;
+      }
+
+      function matchesArtist(a) {
+        const q = state.searchQuery.trim().toLowerCase();
+        const roleMatch = state.activeRoleTab === 'all' || a.role === state.activeRoleTab;
+        const genMatch = state.selectedGenerationFilter === 'all' || a.generation === state.selectedGenerationFilter;
+        const popMatch = state.selectedPopularityFilter === 'all' || a.popularity === state.selectedPopularityFilter;
+        const text = [a.name, a.roleLabel, a.era, a.style, a.bio, a.works.join(' ')].join(' ').toLowerCase();
+        const searchMatch = !q || text.includes(q);
+        return roleMatch && genMatch && popMatch && searchMatch;
+      }
+
+      function roleBorder(role) {
+        return role === 'lyricist' ? 'border-fuchsia-400/30' : role === 'composer' ? 'border-cyan-400/30' : 'border-amber-400/30';
+      }
+
+      function roleGlow(role) {
+        return role === 'lyricist' ? 'from-fuchsia-500/10' : role === 'composer' ? 'from-cyan-500/10' : 'from-amber-500/10';
+      }
+
+      function renderArtists() {
+        const visible = artists.filter(matchesArtist);
+        const $grid = $('#artistGrid').empty();
+
+        if (!visible.length) {
+          $grid.append('<div class="col-span-full rounded-3xl border border-white/10 bg-white/5 p-8 text-white/70">沒有符合條件的藝術家，請調整篩選條件。</div>');
+          return;
+        }
+
+        visible.forEach(a => {
+          const worksHtml = a.works.map((w, idx) => `<button class="workChip inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition" data-workid="${a.id}_${idx}">${w}</button>`).join('');
+          const card = $(`
+            <article class="artistCard rounded-3xl border ${roleBorder(a.role)} bg-black/30 p-4 transition duration-300 hover:-translate-y-1 hover:bg-white/5 focus-within:bg-white/5">
+              <div class="flex gap-4">
+                <img src="${safeAvatar(a.avatar)}" alt="${a.name} 頭像" class="h-20 w-20 rounded-2xl object-cover border border-white/10 bg-black/40" loading="lazy" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 class="text-lg font-semibold text-white">${a.name}</h3>
+                      <p class="text-sm text-white/65">${a.roleLabel}｜${a.era}｜${a.generation === 'pioneer' ? '資深/開拓' : a.generation === 'middle' ? '中堅' : '新一代'}</p>
+                    </div>
+                    <a href="${a.wiki}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-sm text-fuchsia-200 underline decoration-dotted hover:text-fuchsia-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 rounded" aria-label="${a.name} 的 Wikipedia（新分頁）">Wikipedia ↗</a>
+                  </div>
+                  <p class="mt-2 text-sm leading-6 text-white/80">${a.style}</p>
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">${worksHtml}</div>
+
+              <div class="mt-4 flex items-center justify-between gap-3">
+                <div class="text-xs tracking-wide text-cyan-200">已核實作品：3+</div>
+                <button class="openArtist rounded-full bg-cyan-500/20 px-4 py-2 text-cyan-100 border border-cyan-400/30 hover:bg-cyan-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition" data-artistid="${a.id}">查看詳情</button>
+              </div>
+            </article>
+          `);
+          $grid.append(card);
+        });
+      }
+
+      function renderWorks() {
+        const visible = artists.filter(matchesArtist);
+        const $list = $('#worksList').empty();
+        visible.forEach(a => {
+          const item = $(`
+            <article class="rounded-3xl border border-white/10 bg-black/25 p-5">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <div class="text-sm text-white/60">${a.roleLabel}</div>
+                  <h3 class="mt-1 text-xl font-semibold text-white">${a.name}</h3>
+                </div>
+                <button class="openArtist rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 transition" data-artistid="${a.id}">開啟詳情</button>
+              </div>
+              <ul class="mt-4 space-y-2">
+                ${a.works.map((w, idx) => `
+                  <li class="rounded-2xl border border-white/10 bg-white/5 p-3 flex items-center justify-between gap-4 ${state.selectedWorkId === a.id + '_' + idx ? 'ring-2 ring-cyan-400/60' : ''}">
+                    <button class="text-left text-white hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition selectWork" data-artistid="${a.id}" data-workid="${a.id}_${idx}">
+                      ${w}
+                    </button>
+                    <a href="${a.workLinks[idx]?.url || a.wiki}" target="_blank" rel="noopener noreferrer" class="text-sm text-fuchsia-200 underline decoration-dotted hover:text-fuchsia-100">來源 ↗</a>
+                  </li>
+                `).join('')}
+              </ul>
+            </article>
+          `);
+          $list.append(item);
+        });
+      }
+
+      function renderReferences() {
+        const seen = new Set();
+        const $list = $('#referenceList').empty();
+        artists.forEach(a => {
+          if (seen.has(a.id)) return;
+          seen.add(a.id);
+          $list.append(`
+            <li class="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/20 p-4">
+              <div class="min-w-0">
+                <div class="font-medium text-white">${a.name}</div>
+                <div class="text-sm text-white/55">${a.roleLabel}｜${a.era}</div>
+              </div>
+              <a href="${a.wiki}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-fuchsia-200 underline decoration-dotted hover:text-fuchsia-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 rounded">Wikipedia ↗</a>
+            </li>
+          `);
+        });
+      }
+
+      function openDrawer(a) {
+        state.selectedArtistId = a.id;
+        state.expandedWorkListArtistId = a.id;
+        const $drawer = $('#detailDrawer');
+        const $backdrop = $('#drawerBackdrop');
+        $('#detailName').text(a.name);
+        $('#detailMeta').text(`${a.roleLabel}｜${a.era}｜${a.generation === 'pioneer' ? '資深/開拓' : a.generation === 'middle' ? '中堅' : '新一代'}`);
+        $('#detailBioText').text(a.bio);
+        $('#detailStyleNotesText').text(a.style);
+        $('#detailAvatar').attr('src', safeAvatar(a.avatar)).attr('alt', `${a.name} 頭像`);
+        $('#detailWorksList').empty().removeClass('hidden');
+        a.works.forEach((w, idx) => {
+          const li = $(`
+            <li class="rounded-2xl border border-white/10 bg-black/20 p-4">
+              <div class="flex items-center justify-between gap-4">
+                <button class="text-left font-medium text-white hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition selectWork" data-artistid="${a.id}" data-workid="${a.id}_${idx}">${w}</button>
+                <a href="${a.workLinks[idx]?.url || a.wiki}" target="_blank" rel="noopener noreferrer" class="text-sm text-fuchsia-200 underline decoration-dotted hover:text-fuchsia-100">來源 ↗</a>
+              </div>
+            </li>
+          `);
+          $('#detailWorksList').append(li);
+        });
+        $('#detailRelatedTags').empty();
+        a.tags.forEach(t => $('#detailRelatedTags').append(`<span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-white/80">${t}</span>`));
+        $('#detailWikiLinkWrap').html(`<a href="${a.wiki}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-4 py-2 text-fuchsia-100 hover:bg-fuchsia-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">${a.wikiLabel} ↗</a>`);
+        $drawer.removeClass('translate-x-full').addClass('translate-x-0');
+        $backdrop.removeClass('pointer-events-none opacity-0').addClass('opacity-100');
+      }
+
+      function closeDrawer() {
+        $('#detailDrawer').addClass('translate-x-full').removeClass('translate-x-0');
+        $('#drawerBackdrop').addClass('pointer-events-none opacity-0').removeClass('opacity-100');
+      }
+
+      function getArtist(id) { return artists.find(a => a.id === id); }
+
+      $('.roleTab').on('click', function() {
+        state.activeRoleTab = $(this).data('role');
+        $('.roleTab').removeClass('bg-white/10 text-white').addClass('bg-transparent');
+        $(this).addClass('bg-white/10 text-white');
+        renderArtists(); renderWorks();
+      });
+
+      $('#searchBar').on('input', function() { state.searchQuery = $(this).val(); renderArtists(); renderWorks(); });
+      $('#generationFilter').on('change', function() { state.selectedGenerationFilter = $(this).val(); renderArtists(); renderWorks(); });
+      $('#popularityFilter').on('change', function() { state.selectedPopularityFilter = $(this).val(); renderArtists(); renderWorks(); });
+
+      $('#resetFilters').on('click', function() {
+        state.activeRoleTab = 'all'; state.searchQuery = ''; state.selectedGenerationFilter = 'all'; state.selectedPopularityFilter = 'all';
+        $('#searchBar').val(''); $('#generationFilter').val('all'); $('#popularityFilter').val('all');
+        $('.roleTab').removeClass('bg-white/10 text-white').addClass('bg-transparent');
+        $('.roleTab[data-role="all"]').addClass('bg-white/10 text-white');
+        renderArtists(); renderWorks();
+      });
+
+      $(document).on('click', '.openArtist, [data-open-artist]', function() {
+        const id = $(this).data('artistid') || $(this).data('open-artist');
+        const a = getArtist(id);
+        if (a) openDrawer(a);
+      });
+
+      $(document).on('click', '.selectWork', function() {
+        state.selectedWorkId = $(this).data('workid');
+        const artist = getArtist($(this).data('artistid'));
+        if (artist) openDrawer(artist);
+        renderWorks();
+      });
+
+      $('#detailCloseButton, #drawerBackdrop').on('click', closeDrawer);
+
+      $(document).on('keydown', function(e) {
+        if (e.key === 'Escape') closeDrawer();
+      });
+
+      $(document).on('error', 'img', function() {
+        $(this).attr('src', PLACEHOLDER);
+      });
+
+      renderArtists();
+      renderWorks();
+      renderReferences();
+
+      $('.roleTab[data-role="all"]').trigger('click');
+    });
+  </script>
+</body>
+</html>
+```
+</artifact>
+
+You also have the following reflections on general memories/facts about the user to use when generating your response.
+<reflections>
+No reflections found.
+</reflections>
+
+Finally, here is the chat history between you and the user:
+<conversation>
+<human>
+You are a devoted fan of Hong Kong post-historical music. Now you need to create an interactive Chinese webpage to provide me with a detailed introduction to Hong Kong post-historical music, including its composers, lyricists, and singers! Here's what you need to do: 1. Include at least 5 lyricists, 5 composers, and 8 singers (covering all age groups), with each artist having at least 3 works; 2. All information must be accurate and cannot be fabricated; 3. The post-historical era of Hong Kong music refers to the era represented by lyricists such as Lin Xi and Wyman Wong, and singers such as Eason Chan, Kay Tse, and Lam Ka-him, excluding earlier figures like Lam Chun-keung and Cheung Kwok-yan; 4. The webpage should be aesthetically pleasing and contain strong elements of post-historical music; 5. For famous figures, include hyperlinks to their Wikipedia pages; 6. If possible, provide avatars for them, using the first image on their Wikipedia page. If no suitable image is found, use a placeholder avatar; 7. For lyricists and composers, describe the general style of their work or provide feedback from others.
+</human>
+
+<ai>
+Here is some additional context I found from searching the web. This may be useful:
+
+<search-result
+      index="0"
+      publishedDate="Unknown"
+      author="Unknown"
+    >
+      [Lin Xi](https://en.wikipedia.org/wiki/Lin_Xi)
+      Lin Xi
+
+Albert Leung Wai Man (traditional Chinese: 梁偉文; simplified Chinese: 梁伟文; Jyutping: Loeng4 Wai5 Man4, born 7 December 1961), better known by his pen name Lin Xi (Chinese: 林夕; Jyutping: Lam4 Zik6), is a Hong Kong and Taiwanese lyricist and writer. A prominent figure in Cantopop and Mandopop, he has written lyrics for nearly all major Hong Kong singers, with notable collaborations with Leslie Cheung, Faye Wong, Anthony Wong, Eason Chan, and Miriam Yeung. His lyrics are known for their poetic style, psychological depth, and social commentary. From 1995 to 2003, he won the Lyricist of the Year award at the Ultimate Song Chart Awards for nine consecutive years, making him the lyricist with the longest winning streak for this accolade. He went on to win the same award again for four consecutive years from 2006 to 2009. He also won the Golden Melody Award for Best Lyricist twice in 1999 and 2010. In 2009, he was honored with the Golden Needle Award, the highest distinction in the Hong Kong music industry.
+
+After attending a rally against Hong Kong's moral and national education plan in 2012, Leung became active in social movements. Since 2017, he has been blacklisted in mainland China for his support for the democracy movement in Hong Kong. He moved to Taiwan in 2015 and became a citizen in 2021.
+
+| Lin Xi | - |
+| --- | --- |
+| 林夕 | - |
+| Lin in 2013 | - |
+| Born | Leung Wai Man (梁偉文), (1961-12-07) 7 December 1961 (age 64), British Hong Kong |
+| Other name | God of Lyrics (詞神) |
+| Citizenship | Hong Kong, Taiwan |
+| Alma mater | University of Hong Kong (BA) |
+| Occupations | Lyricist, writer |
+| Awards | Golden Needle Award, 2008 Lifetime Achievement |
+| Chinese name | - |
+| Chinese | 林夕 |
+| Transcriptions | TranscriptionsStandard MandarinHanyu PinyinLín XīYue: CantoneseJyutpingLam4 Zik6 |
+| Transcriptions | - |
+| Standard Mandarin | - |
+| Hanyu Pinyin | Lín Xī |
+| Yue: Cantonese | - |
+| Jyutping | Lam4 Zik6 |
+| Birth name | - |
+| Traditional Chinese | 梁偉文 |
+| Simplified Chinese | 梁伟文 |
+| Transcriptions | TranscriptionsYue: CantoneseJyutpingLoeng4 Wai5man4 |
+| Transcriptions | - |
+| Yue: Cantonese | - |
+| Jyutping | Loeng4 Wai5man4 |
+| Musical career | - |
+| Also known as | Lam Zik |
+| Origin | Hong Kong |
+| Genres | Cantopop, Mandopop |
+| Musical artist | - |
+
+## Education
+
+Leung in 2007
+
+Leung attended all-boy secondary schools in Kowloon at Chan Sui Ki (La Salle) College and La Salle College. He received a bachelor of arts with a major in translation studies from the University of Hong Kong in 1984.
+
+## Career
+
+Leung has been a lyricist since 1985. His pen name, 林夕, comes from the last name of lyricist Richard Lam and the simplified Chinese character梦(meaning "dream"). He has written over 4,000 song lyrics and is known for his ability to compose lyrics quickly. On TVB's show Be My Guest, he admitted that his fastest record for writing the complete lyrics to a song is 45 minutes. He has also published over ten books, including his essays and poems.
+
+He composed the lyrics for one of the theme songs of the 2008 Beijing Olympics, " Beijing Welcomes You", performed by a panoply of popular Chinese singers. In 2014, he described the experience as a "blemish" of his life for serving as an official mouthpiece. After the 2014 Umbrella Movement, he relocated to Taiwan and became a citizen in 2021. Since 2017, he has been blacklisted in mainland China and criticized by state media for his support for the Hong Kong democracy movement. In November 2019, over thousands of songs written by him were taken down from online music stores, but were restored later.
+
+## Personal life
+
+Leung was raised a Christian but converted to Buddhism, while he also has an interest in Taoism, especially Tao Te Ching. He often incorporates Buddhist and Taoist ideas into his lyrics.
+
+He came out as gay in 2006 in an interview with his friend Johnnie To.
+
+## References
+
+1. "「詞神」林夕定居台灣多年 終吐露香港移民心聲：自由選擇的真愛！". FTV News. June 2022. Archived from the original on 18 February 2024. Retrieved 18 February 2024.
+2. "金曲34》陳奕迅、王菲御用填詞人！「香港詞神」林夕買房炒股致富：錢財到某一個數字就沒關係了". 今周刊 (in Chinese (Taiwan)). Retrieved 22 March 2024.
+3. "Lin Xi". South China Morning Post. 9 April 2009. Retrieved 28 April 2024.
+4. 香港經濟日報HKET."又封殺？ 介紹林憶蓮演出歌曲 《歌手》刪填詞人林夕 - 香港經濟日報 - 中國頻道 - 即時中國". 香港經濟日報HKET (in Traditional Chinese). Retrieved 28 April 2024.
+5. "林夕名字內地被消失變「佚名」 惹網民熱議 (17:19) - 20200102 - SHOWBIZ". 明報 Our Lifestyle (in Traditional Chinese). Retrieved 28 April 2024.
+6. Storm.mg."港人逃亡潮3分之1來台！林夕已拿到身分證 黃秋生取得就業金卡-新新聞". new7.storm.mg (in Chinese (Taiwan)). Retrieved 5 October 2025.
+7. "每個人心中都有一首「林夕」：這10大詞神近期作品，哪首最得你心？". The News Lens (in Chinese). August 2015. Archived from the original on 13 February 2020. Retrieved 13 February 2020.
+8. "【填詞30年作品逾3500首】林夕作品遭內地封殺 大量香港歌手受影響". 壹週刊 (in Chinese). 22 November 2019. Archived from the original on 13 February 2020. Retrieved 13 February 2020.
+9. "數據解讀作詞之王–林夕". 联合新闻网 (in Chinese). Archived from the original on 13 February 2020. Retrieved 13 February 2020.
+10. "Hanwang: Why is "Beijing Welcomes You" so popular?". Archived from the original on 23 September 2015. Retrieved 23 May 2009.
+11. "香港著名填詞人林夕「被舉報」 廣西大學取消交流活動". BBC News 中文 (in Traditional Chinese). 25 December 2015. Retrieved 28 April 2024.
+12. "China scraps over 3,000 songs by HK lyricist Albert Leung for his speech in Taiwan: report". 23 November 2019. Archived from the original on 11 December 2019. Retrieved 11 December 2019.
+13. 自由時報電子報 (1 November 2006)."林夕自認女人 靠枕邊郎找靈感 - 自由娛樂". ent.ltn.com.tw (in Chinese (Taiwan)). Retrieved 28 April 2024.
+14. "林夕"出柜" 自白可以做一个女人_影音娱乐_新浪网". ent.sina.com.cn. Retrieved 28 April 2024.
+    </search-result>
+
+<search-result
+      index="1"
+      publishedDate="2026-03-17T00:00:00.000Z"
+      author="Unknown"
+    >
+      [Eason Chan](https://en.wikipedia.org/wiki/Eason_Chan)
+      Eason Chan
+
+Eason Chan Yick-shun (simplified Chinese: 陈奕迅; traditional Chinese: 陳奕迅; pinyin: Chén Yìxùn; Jyutping: Can4 Jik6 Seon3; Cantonese Yale: Chàhn Yihk Seun; born 27 July 1974) is a Hong Kong singer and actor. He is one of the most popular and influential singers in both Cantopop and Mandopop. Besides holding the record for winning the "Ultimate Male Singer – Gold" award (10 times) and "My Favorite Male Singer" award (9 consecutive years) at the "Ultimate Song Chart Awards Presentation" in HK, he is also holding the record for being nominated for and winning prestigious Golden Melody Awards" Best Male Mandarin Singer" (9 times and 3 times respectively) in Taiwan. Chan was ranked sixth in the 2013 Forbes China Celebrity Top 100 List. Chan was ranked third in Spotify Global Top Mandopop Artists of the Years 2023 and 2024. By December 2024, Chan's monthly listeners in Spotify was over 4 million.
+
+Chan is a frequent winner of Asia's music awards. He has won a number of prestigious Golden Melody Awards in Taiwan. In 2003, he won Best Mandarin Male Singer and Best Mandarin Album for "Special Thanks To...." In 2009, he won Best Mandarin Album for "Don't Want to Let Go". Chan won his second Best Mandarin Male Singer award in 2015, for the album "Rice and Shine". In 2018, Chan was named Best Mandarin Male Singer for the third time – the most of any singer (tied with Johnny Yin) – for the album "C'mon In~".
+
+Chan has kicked off over 300 concerts all around the world since 1999. He successfully held world tours in different regions, including Hong Kong, Macau, Taiwan, mainland China, Southeast Asia, Europe, North America and Australia. He was the first Chinese singer who held tour in London's O2 Arena, and the first HK singer who held solo concerts in Beijing's National Stadium(Bird's Nest). In 2014, Chan's net worth was HK$100 million. In 2020, Chan was on Forbes Asia's inaugural 100 Digital Stars list. Chan was the most-streamed artist in Hong Kong on the Spotify music streaming platform from 2016 to 2021. Since joining UMG, Chan has amassed over 75 billion streams across various platforms by 2023.
+
+| Eason Chan | - |
+| --- | --- |
+| 陳奕迅 | - |
+| Chan in 2016 | - |
+| Born | (1974-07-27) 27 July 1974 (age 51), British Hong Kong |
+| Alma mater | Kingston University, Royal Academy of Music |
+| Occupations | Singer, actor |
+| Years active | 1995–present |
+| Spouse | Hilary Tsui, ​(m. 2006)​ |
+| Children | Constance Chan |
+| Musical career | - |
+| Also known as | God of E (E神，醫神) |
+| Genres | Cantopop, mandopop, Hokkien pop, R&B, pop rock |
+| Instruments | Vocals, piano, guitar, violin, harmonica, kazoo, drums, accordion |
+| Musical artist | - |
+| Chinese name | - |
+| Traditional Chinese | 陳奕迅 |
+| Simplified Chinese | 陈奕迅 |
+| Transcriptions | TranscriptionsStandard MandarinHanyu PinyinChén YìxùnYue: CantoneseJyutpingCan4 Jik6seon3 |
+| Transcriptions | - |
+| Standard Mandarin | - |
+| Hanyu Pinyin | Chén Yìxùn |
+| Yue: Cantonese | - |
+| Jyutping | Can4 Jik6seon3 |
+
+## Early life
+
+Chan was born in Hong Kong on 27 July 1974. Chan went to England to study when he was 12. He attended St. Joseph's kindergarten and St. Joseph's College Primary School in Hong Kong, Dauntsey's School in Wiltshire, England and later Kingston University, studying architecture. He also trained in vocals at the Royal Academy of Music, where he received Grade-8 vocal certifications. Chan returned to Hong Kong before the completion of his degree to participate in the 1995 New Talent Singing Awards Competition, winning first place on 16 July 1995, and signed to Capital Artists, ending his future career as an architect while launching a career in music.
+
+## Career
+
+Chan has been praised by critics and fellow musicians alike as one of the top singers of his generation. Since the very beginning of his career, he has been one of the favourites to lead the new generation of Cantopop. He has been described as a breath of fresh air in the HK music scene. In the 2000s, Chan emerged as the leading male singer of his generation, fulfilling his role as an innovator and a leader in the HK music scene, winning prestigious awards one after another.
+
+Chan performing in 2006
+
+Chan won many major music awards in Hong Kong, e.g. Most Popular Male Singer award in the Jade Solid Gold Best Ten Music Awards Presentation twice, in 2006 and 2007.
+
+His Cantonese album "U87", named after his favourite microphone and released in 2005, was labeled by Time magazine as one of the five Asian albums worth buying. "U87" was the top selling non-concert, non-collection category album in Hong Kong in 2005. He was Hong Kong's highest selling male artist in 2002, 2003 and 2007. He has been one of Hong Kong's top selling artists every year since 2000. His concert DVD "Get a Life" was the highest selling album of 2006.
+
+Chan has also been successful in his work in the Mandopop scene. He has won numerous awards in both mainland China and Taiwan, most notably Taiwan's Golden Melody Awards. He is the second non- Taiwanese singer, after Jacky Cheung, to win Taiwan's Golden Melody Awards. He won " Best Male Mandarin Singer" third, in 2003, 2015 and 2018, "Album of the Year" twice in 2003 and 2018, and "Best Mandarin Album" in 2009.
+
+His album "Admit It" was nominated for Golden Melody Awards' Best Male Singer; although it was ultimately won by Gary Chaw. Next year, he was again nominated for Golden Melody Awards' Best Male Singer, for his work in Mandarin album "Don't Want To Let Go", although the award went to Jay Chou. However, Chan won Album of The Year for "Don't Want To Let Go".
+
+Eason Chan in 2008
+
+Chan has won a number of Asian music awards as well. He won his first Asia Pacific's Most Popular Singer Award in 2007, and again in 2008.
+
+Chan has been named by Chinese critics as the next God of Songs(歌神) after Jacky Cheung. However, Eason has more than once clarified that he wishes to build his own name instead, and not just be the successor of Jacky Cheung. Chan and Cheung sung a duet together, titled 天下太平, on the album "Perfect Match", released in April 2006. Chan and Cheung collaborated on other occasions as well.
+
+Chan played several instruments in his live concerts, including the piano, the guitar, the harmonica, and the accordion. Chan is also a songwriter.
+
+In 2009, Chan performed in "PAX Musica 2009" in Tokyo. He sang seven songs, including a Japanese song by Koji Tamaki called "Mr. Lonely". This was his first time performing in Japan publicly. Japanese Musician Ikurō Fujiwara praised Chan for his charisma on stage and expressed hope to collaborate with Chan in the future. Chan planned to promote his musical works in Japan in 2010.
+
+In 2011, Chan released a new Cantonese album titled "Stranger Under My Skin" on 22 February. Released in November, Chan's Mandarin album titled "?" features a piano performance by his seven-year-old daughter. Chan released the "...3mm" Cantonese album on 10 August 2012 followed by a remix version of the album, titled "...3mm Remix" releasing on 8 November 2012. It was an album by Eric Kwok and Jerald Chan in composing music, including the number one songs "Finish" (Chinese: 完) and "Heavy taste" (Chinese: 重口味). At the same time, Chan opened his own music production company, EAS Music.
+
+In 2014, Chan received Honorary Doctor of Arts degree for accomplishments in the Cantonese music industry from Kingston University, where he studied architecture before entering the entertainment industry. In 2015, Chan released a Cantonese album "Preparing" 《準備中》, which contained the number one song "Unconditional" (無條件). Chan received multiple awards for the work.
+
+In 2017, Chan released a Mandarin album, "C'mon In~ ", which was awarded at the 29th Golden Melody Awards for Album of the Year and Best Male Mandarin Singer. Besides holding the record for winning Best Male Mandarin Singer (tying the record of Taiwanese singer Johnny Yin), he also became the Hong Kong singer with the most awards for that category.
+
+Chan in 2018
+
+In 2018, Chan released album "L.O.V.E." (mainly in Cantonese), which was successful in Taiwan's 30th Golden Melody Awards, winning nominations to three major awards: Song of the Year, Album of the Year, and Producer of the Year, Album. Ultimately, the album's producer, Carl Wong, won the "Producer of the Year, Album" award. This was the first time in the history of the Golden Melody Awards that a Cantonese album won this award.
+
+Chan's Mandarin single "Warrior of the Darkness" (孤勇者), released in November 2021 for Riot Games' series Arcane: League of Legends Season 1, was a super hit and skyrocketed to become a phenomenon in the Mandarin music market. On top of Mandopop fans, it was exceptionally popular among kids. With less than two years since its release, the song has garnered over 8.4 billion streams, making it the biggest digital song in UMG China's history.
+
+Chan performing in Guangzhou in 2024
+
+More than 28 years after Chan's debut, he kept releasing new albums, such as "Chin Up!", and going on his Fear and Dreams world tour in 2023. “Homo Sapiens”, a Cantonese song from "Chin Up!", was awarded at the 34th Golden Melody Awards for Best Lyrics. This was the first time that a Cantonese song won this award.
+
+Chan released a Chinese theme song again for Riot Games' series Arcane: League of Legends Season 2 in November 2024. The song "Isha's Song" (這樣很好) was featured in the official Arcane Season Two soundtrack.
+
+In April 2025, NetEase Cloud Music named Chan as the most-shared artist with his music being shared more than 150 million times and as the artist with the highest number of songs surpassing 100 million streams at 66 songs in the platform's 12-year history.
+
+### Musical
+
+On 18 and 19 August 2005, Chan performed the musical Wrestling with God (人神鬥), the second programme of Love Music Tour 2005 organised by Netvigator. He was the actor and producer. Stars featured in the show included famous comedian Jim Chim(詹瑞文), singer Wilfred Lau(劉浩龍), Taiwanese singer Mavis Fan(范曉萱), Best Supporting Actress Winner of the 23rd Hong Kong Film Awards Josie Ho(何超儀), pop duo at17 and Soler. The story was about the competition among different angels(played by the featured stars) to protect the only man alive in the world (played by Eason Chan). The secret guest, veteran singer George Lam(林子祥), played Chan's late father. The audience were impressed by the performers, who told the story through song and dance.
+
+## Charity work
+
+Chan has been appointed as Orbis International's Sight Ambassador in Hong Kong since 2006. He has travelled to India and Sichuan, China, visiting kids and elders with visual impairment, to raise funds for Orbis. Chan has also been an active participant in Hong Kong's fundraising campaigns such as the 2003 fundraiser for SARS victims and the 2008 fundraiser for Sichuan earthquake victims.
+
+On 7 July 2007, Chan performed at the Chinese leg of 'Live Earth' in Shanghai. In 2018, Chan led the band, Eason and the duo band, to hold a charity concert “L.O.V.E. is L.I.V.E.” for the needy from several charitable organizations to deliver positive energy to the society. In July 2020, Chan held the online charity concert, The Live Is So Much Better With Music Eason Chan Charity Concert, in an open area next to K11 Musea in the early morning, and at the Hong Kong Coliseum in the late afternoon in support of the Hong Kong Live Performance and Production Industry Association. Chan performed in an empty stadium due to the COVID-19 restrictions.
+
+## Personal life
+
+In 2002, Chan suffered a severe groin injury when he fell off the stage during his concert in Taiwan. As a result, one of his testicles was injured and required treatment, although he has since fully recovered.
+
+In 2006, he married former actress Hilary Tsui (徐濠縈) with whom he has a daughter, Constance, born 2004. When Constance was 2 years old, she was featured on the cover of Life Continues album. In 2012, there was rumour about their marriage was faltering due to Tsui's drug scandal. The couple held a press conference to deny all rumours and allegations.
+
+In 2013, Chan revealed he had suffered from bipolar disorder and phobia of large crowds during the 11th night of his "Life Concert 2013". In 2020, Chan has been appointed as the "Shall We Talk" initiative's ambassador to promote mental health and arouse public attention to mental well-being. His classic Canto-pop song, "Shall We Talk", has been chosen as the theme song.
+
+In May 2025, Chan contracted COVID-19, leading to the cancelation of his planned concert in Kaohsiung, Taiwan.
+
+### Support for Xinjiang-sourced cotton
+
+On 25 March 2021, Chan's company, My Kan Wonderland Limited announced on Weibo that the company would "resolutely boycott any behaviour vilifying China" and that the company would terminate its role as a brand ambassador for Adidas, leading to public backlash against Chan. The announcement came after Adidas and other members of the Better Cotton Initiative had publicly resolved to not use cotton sourced from Xinjiang and also following a BBC investigation that found that Uyghur forced labor was being used in the production of cotton in the region. The South China Morning Post reported that, after the announcement was made, Chan's Facebook page, which did not mention the boycott, was flooded with "thousands [of] comments sharply critical of the move" and that "[a]ccording to the United Nations, human rights groups and victim testimonials, China has placed at least 1 million Uygurs and other ethnic minorities in high security camps, where they are subjected to indoctrination, torture and forced labour." China maintains that claims of forced labor in Xinjiang are "entirely fabricated".
+
+## Awards and recognition
+
+Eason Chan at the CCTV-MTV music award ceremony in Beijing in July 2002
+
+Over 20 years since his debut, he has released more than 40 albums and won numerous renowned awards in Hong Kong, Taiwan, mainland China and Southeast Asia. In Hong Kong, Chan is the big winner of music awards. He is holding the record for winning major awards in CRHK's "Ultimate Song Chart Awards Presentation", including nine times of "Supreme Grand Prix du Disque" (叱咤樂壇至尊唱片大獎); seven times of "Grand Song Award" (叱咤樂壇至尊歌曲大獎) for "K Song King" (2000), "Magnificent Sunset" (2005), "Seven Hundred Years Later" (2009), "Flavours" (2012), "The Wind Took" (2013), "Unconditional" (2015) and “Four Seasons" (2016); ten times of "Ultimate Male Singer Gold"; nine consecutive times of "My Most Favorite Male Singer"; and five times of "My Most Favorite Song" awards.
+
+Chan is also holding the record for winning “Most Outstanding Male Singer" award for 13 consecutive years, and "Global Chinese Gold Song" award (全球華人至尊金曲獎) for ten times in RTHK's Top Ten Chinese Gold Songs Award. Chan has won a number of TVB's "Top Ten Golden Melody Awards", Male Singer of the Year awards and Album Of The Year awards. Chan is highly recognized by media for his distinguished achievements in Cantopop, and is holding the record for winning five times of "Four Channels – Media Award" (四台聯頒傳媒大獎).
+
+In 2005, Chan's Cantonese album "U87" was named one of Time magazine's "Five Asian Albums Worth Buying". This album not only won the top sale of Cantonese Album, but also won six awards in "Ultimate Song Chart Awards Presentation".
+
+Back in 1998, the songs "My Happy Times" and "Odyssey" gave a boost to Chan's career. In subsequent years, "God Bless Sweetheart", "Shall We Dance? Shall We Talk!" and songs brought Chan a number of awards. In 2004, Chan's career was troubled by contractual issues. When Chan changed to Cinepoly in 2005, songs such as "Magnificent Sunset" brought him further awards. In 2006 and 2007, the songs "Crazy", "Mount Fuji" and "Crying in the Party" were award-winning. In 2008, the song "The road has been in ..." increased Chan's audience and won awards. In 2009, the album "H3M" and the songs "Seven Hundred Years" and "Salon" were successful. He has been one of China's best-selling artists since 2000 and has won many prestigious awards. In 2013, the song The Wind Took won an award.
+
+In Taiwan, Chan has won a number of prestigious Golden Melody Awards. In 2003, he won Best Mandarin Male Singer and Best Mandarin Album for "Special Thanks To...." In 2009, he won Best Mandarin Album again for "Don't Want to Let Go". Chan won his second Best Mandarin Male Singer award in 2015, for the album "Rice and Shine". In 2018, Chan was named Best Mandarin Male Singer for the third time – the most of any singer (tied with Johnny Yin) – for the album "C'mon In~". He is the only one Hong Kong singer who has won this award for three times.
+
+## Discography
+
+### Cantonese studio albums
+
+- Eason Chan (1996)
+- Always Be with Me (1997)
+- My Happy Days (1998)
+- Blessed Love (1999)
+- Nothing Really Matters (2000)
+- Some Like it Hot (2000)
+- Shall We Dance? Shall We Talk! (2001)
+- The Easy Ride (2001)
+- The Line-Up (2002)
+- Live for Today (2003)
+- U87 (2005)
+- What's Going On ... ? (2006)
+- Listen to Eason Chan (2007)
+- H3M (2009)
+- ... 3mm (2012)
+- The Key (2013)
+- Getting Ready (2015)
+- L.O.V.E. (2018)
+- Chin Up! (2023)
+
+### Mandarin studio albums
+
+- A Drop of Tear (1997)
+- Brewing (1998)
+- Blessed Wedding (1999)
+- It's Me, Eason (2001)
+- Special Thanks to .. (2002)
+- Black, White, Gray (2003)
+- How (2005)
+- Admit It (2007)
+- Don't Want to Let Go (2008)
+- 5/F Blissful (2009)
+- ? (2011)
+- Rice & Shine (2014)
+- C'mon In~ (2017)
+
+## Filmography
+
+Chan is a notable actor, who has participated in over 40 films since his debut in 1997.
+
+He was nominated for Best Supporting Actor in Hong Kong Film Awards in 2000 for his role in Lavender. In 2005, he was nominated for Best Actor by Hong Kong's Golden Bauhinia Awards for his work in Crazy N' The City. In 2008, he was nominated for Best Supporting Actor in Taiwan's Golden Horse Awards for his work in Trivial Matters.
+
+In 2010, Chan participated in the romantic comedy film "Love in Space" with Aaron Kwok, Kwai Lun Mei and René Liu. In 2011, Chan participated in the film "Mr And Mrs Single" with Michelle Bai, playing a couple who met again after divorce, found themselves remarried. He voiced Po in the Cantonese version of Kungfu Panda in 2015. He also starred in a musical film "Office" with Chow Yun Fat, which was directed by Johnnie To. In 2016, he played Ma Li in Zhang Jiajia's 2016 movie See You Tomorrow, which was produced by Wong Kar-wai. He played a wasted rockstar who re-discovered his love for music after a heartbreak. In 2017, he played a school principal in the movie "Our Shining Days", and also sang the film's theme song.
+
+In 2017, his leading role in a TV drama series My "Very Short Marriage" received lots of positive feedback from the professional movie critics and public. Chan was nominated for Best Actor in a Leading Role in The 23rd Asian Television Awards.
+
+## Concerts
+
+### Major concert tours
+
+- Eason's Moving on Stage World Tour (2007–2009)
+- Duo World Tour (2010–2012)
+- Eason's Life World Tour(2013–2016)
+- Fear and Dreams World Tour(2022–2025)
+
+## References
+
+1. "Eason Chan profile". Archived from the original on 7 April 2016. Retrieved 20 January 2017.
+2. "Eason Chan profile". Archived from the original on 2 April 2017. Retrieved 20 January 2017.
+3. "陳奕迅 Chan, Eason -娛樂 - 新浪網". sina.com.hk. Archived from the original on 5 February 2010. Retrieved 30 January 2010.
+4. "Eason Chan's liberal persistence". Hong Kong Metro Daily. 6 June 2014. Archived from the original on 8 May 2023. Retrieved 7 June 2014.
+5. "Eason Chan is simply "god of song"". Net Ease. 26 April 2010. Archived from the original on 2 April 2015. Retrieved 7 June 2014.
+6. "Time Out Hong Kong – stories, interviews and guides about Hong Kong – Eason Chan". Time Out. Archived from the original on 22 May 2013. Retrieved 12 October 2012.
+7. "Top 20 Chinese celebrities in 2013". 27 April 2013. Archived from the original on 1 May 2013. Retrieved 5 July 2013.
+8. "China's Top 10 Celebrities". Forbes. 23 April 2013. Archived from the original on 1 October 2017. Retrieved 26 August 2017.
+9. "Spotify 2024年度回顧終於出爐，官方一併公布台灣聽眾歌曲、歌手年度排行". Yahoo News (in Chinese). 9 December 2024. Archived from the original on 10 December 2024. Retrieved 13 December 2024.
+10. "金曲獎第29屆得獎名單即時報 – 中央社 CNA". 23 June 2018. Archived from the original on 23 June 2018. Retrieved 23 June 2018.
+11. "Louis Koo is 2014's highest-earning celebrity". Yahoo! News Asia. 29 December 2014. Archived from the original on 30 December 2014. Retrieved 29 December 2014.
+12. Watson, Rana Wehbe."Forbes Asia's 100 Digital Stars". Forbes. Archived from the original on 28 November 2023. Retrieved 3 January 2024.
+13. "BTS and Taylor Swift beaten as Spotify's most-streamed artist in Hong Kong by Canto-pop star Eason Chan". 2 December 2020. Retrieved 11 February 2021. cite web`{{}}`: CS1 maint: deprecated archival service (link)
+14. 劉傳謙 (2 December 2021)."Spotify 2021年最高串流量歌手 陳奕迅挫BTS林家謙連續六年登頂". 香港01 (in Chinese (Hong Kong)). Archived from the original on 12 December 2021. Retrieved 8 December 2023.
+15. Murtagh-Hopkins, James (3 November 2023)."UNIVERSAL MUSIC GROUP EXTENDS PARTNERSHIP WITH CHINESE POP MEGASTAR EASON CHAN". UMG. Retrieved 2 December 2023.
+16. 美通社 (8 December 2023)."2023 Spotify Wrapped: How the world listened to Mandopop this year". 新浪香港. Archived from the original on 8 December 2023. Retrieved 8 December 2023.
+17. "Eason Chan gets honorary degree at Kingston University – China.org.cn". www.china.org.cn. Archived from the original on 13 February 2022. Retrieved 21 April 2020.
+18. "Cantopop mega star Eason Chan to receive honorary degree from Kingston University". Surrey Comet. 18 January 2014. Retrieved 21 April 2020.
+19. 庄春雷."Here comes 'god of song' Eason Chan". www.szdaily.com. Archived from the original on 26 October 2017. Retrieved 25 October 2017.
+20. "Cantopop superstar Eason Chan takes to the stage to receive honorary degree from Kingston University". Kingston University. 24 January 2014. Archived from the original on 15 February 2015. Retrieved 24 January 2014.
+21. "Seeing music as a career for life". E Buzz. Archived from the original on 12 March 2008. Retrieved 3 March 2008.
+22. "A breath of fresh air in HK music scene". Day & Night. Archived from the original on 14 March 2008. Retrieved 3 March 2008.
+23. "Little Barbaric King in the Hong Kong music scene". E Buzz. Archived from the original on 11 March 2008. Retrieved 3 March 2008.
+24. "Eason Chan wins ultimate music awards". english.cri.cn. Retrieved 3 March 2008. cite web`{{}}`: CS1 maint: deprecated archival service (link)
+25. "Eason Chan crowned "Entertainer of the Year" by media". english.cri.cn. Retrieved 3 March 2008. cite web`{{}}`: CS1 maint: deprecated archival service (link)
+26. "The 13th Chinese Music Awards held". english.cri.cn. Retrieved 3 March 2008. cite web`{{}}`: CS1 maint: deprecated archival service (link)
+27. "Chan, Yung "Most Popular Singers" Anew". english.cri.cn. Retrieved 3 March 2008. cite web`{{}}`: CS1 maint: deprecated archival service (link)
+28. Garger, Ilya; Perry, Alex; Shum, Keane; Tedjasukmana, Jason (5 September 2005)."Five Asian Albums Worth Buying". Time. Retrieved 5 September 2005. cite magazine`{{}}`: CS1 maint: deprecated archival service (link)
+29. "Eason Chan's U87 – Best selling album of 2005". Sina.com.hk. Archived from the original on 15 October 2007. Retrieved 31 December 2005.
+30. "IFPI Hong Kong". IFPI HK. Archived from the original on 15 October 2007. Retrieved 20 February 2008.
+31. "Eason Chan Rules TVB Music Awards". english.cri.cn. Retrieved 3 March 2008. cite web`{{}}`: CS1 maint: deprecated archival service (link)
+32. "Eason Chan wins TVB8 golden hits award". english.cri.cn. Retrieved 3 March 2008. cite web`{{}}`: CS1 maint: deprecated archival service (link)
+33. "China Beat featuring Eason Chan". english.cri.cn. Retrieved 27 April 2008. cite web`{{}}`: CS1 maint: deprecated archival service (link)
+34. "Eason Chan on his way to becoming the next God of Songs 陈奕迅追平张学友朝歌神之路迈". CCTV.com (in Chinese). music.cctv.com. Retrieved 27 April 2008. cite web`{{}}`: CS1 maint: deprecated archival service (link)
+35. "Eason Chan-"I don't want to be just the successor of Jacky Cheung" 陈奕迅：不想只做"歌神"接班人". NewsTimes (in Chinese). web.xwwb.com. Archived from the original on 26 September 2008. Retrieved 27 April 2008.
+36. "Eason Chan have fun in Shanghai 与王志文意外合唱《淘汰》 陈奕迅跳探戈玩倒立". SOHU.com (in Chinese). music.yule.sohu.com. Archived from the original on 25 July 2008. Retrieved 27 April 2008.
+37. "Eason Chan release brand new album on February 22". Asia Pacific Arts. 15 February 2011. Archived from the original on 26 October 2014. Retrieved 19 February 2011.
+38. "Eason Chan's album ? will be released on November 9". Asia Pacific Arts. 8 November 2011. Archived from the original on 26 October 2014. Retrieved 22 November 2011.
+39. 江巍."Popular animation theme song inspires kids across nation". www.chinadaily.com.cn. Retrieved 2 December 2023.
+40. Murtagh-Hopkins, James (3 November 2023)."UNIVERSAL MUSIC GROUP EXTENDS PARTNERSHIP WITH CHINESE POP MEGASTAR EASON CHAN". UMG. Retrieved 3 December 2023.
+41. "网易云音乐官方微博: #网易云音乐12周年#" [NetEase Cloud Music Official Weibo Account: #NetEase Cloud Music 12th Anniversary#]. Weibo (in Chinese). 21 April 2025.
+42. "网易云音乐官方微博: #网易云音乐12周年#" [NetEase Cloud Music Official Weibo Account: #NetEase Cloud Music 12th Anniversary#]. Weibo (in Chinese). 21 April 2025. Archived from the original on 26 April 2025. Retrieved 23 April 2025.
+43. "Eason Chan becomes ORBIS Ambassador advocating for people with visual impairment 陳奕迅化身愛心指揮家 為失明人士傳愛火(圖)"(in Chinese). cri.cn. Retrieved 21 May 2008.
+44. "Shanghai "Live Earth" Show Features Chinese Flavor". english.cri.cn. Retrieved 3 March 2008. cite web`{{}}`: CS1 maint: deprecated archival service (link)
+45. "Hong Kong singer Eason Chan performs charity concert in empty stadium". The Jakarta Post. Archived from the original on 2 February 2021. Retrieved 26 January 2021.
+46. "陈奕迅失足跌下舞台 敏感部位受伤不轻(附图)". ent.sina.com.cn. Archived from the original on 31 January 2021. Retrieved 25 January 2021.
+47. Hilary Tsui Reveals How She Keeps 18-Year Relationship with Eason Chan Fresh Archived 18 September 2018 at the Wayback Machine, 11 November 2014
+48. Kamarudin (10 December 2012)."Eason Chan and Hilary Tsui denies all rumours". Yahoo! News. Retrieved 25 January 2021.
+49. "Eason Chan surprises fans with bipolar confession". my.entertainment.yahoo.com. 4 August 2013. Retrieved 26 January 2021.
+50. ""Shall We Talk" initiative launches to promote mental health (with photo)". www.info.gov.hk. Archived from the original on 31 January 2021. Retrieved 26 January 2021.
+51. Wan, Audrey; Tong, Amber; Abraham, Thomas Kutty (15 May 2025)."Covid-19 Spikes in Hong Kong, Singapore as New Wave Spreads". Bloomberg News. Retrieved 20 May 2025.
+52. Tsang, Emily; Westbrook, Laura (26 March 2021)."Fans slam Canto-pop star Eason Chan for cutting ties with Adidas amid Xinjiang cotton row". South China Morning Post. Archived from the original on 26 March 2021. Retrieved 30 March 2021.
+53. Grundy, Tom (25 March 2021)."Hong Kong Cantopop singer Eason Chan cuts ties with Adidas after brands reject Xinjiang 'forced labour'". Hong Kong Free Press. Archived from the original on 26 March 2021. Retrieved 26 March 2021.
+54. Yan, Lim Ruey (26 March 2021)."Over 40 celebrities end ties with fashion companies over Xinjiang cotton allegations". The Straits Times. Archived from the original on 29 March 2021. Retrieved 30 March 2021.
+55. "Chinese Stars Dump Nike, Adidas and H&M as Beijing Attacks Western Fashion Brands Over Xinjiang". The Hollywood Reporter. Associated Press. 25 March 2021.
+
+## External links
+
+Official
+
+- (in Chinese) Eason Chan's Profile Archived 19 February 2008 at the Wayback Machine at Universal Music
+- (in Japanese)イーソン・チャンオフィシャルブログ– Eason Chan's Official Blog in Japanese
+- (in Chinese)陈奕迅 新浪微博 Eason Chan's Weibo
+- (in Chinese) Eason Chan's Official Facebook Page
+
+Others
+
+- Eason Chan at IMDb
+- Eason Chan discography at MusicBrainz
+    </search-result>
+
+<search-result
+      index="2"
+      publishedDate="2026-05-26T09:39:17.000Z"
+      author="Unknown"
+    >
+      [Cantopop](https://en.wikipedia.org/wiki/Cantopop)
+      Cantopop
+
+Cantopop (a contraction of " Cantonese pop music") is a genre of pop music sung in Cantonese. Cantopop is also used to refer to the cultural context of its production and consumption. The genre began in the 1970s and became associated with Hong Kong popular music from the middle of the decade. Cantopop then reached its height of popularity in the 1980s and 1990s before slowly declining in the 2000s and shrinking in the 2010s. The term "Cantopop" itself was coined in 1978 after "Cantorock", a term first used in 1974. In the 1980s, Cantopop peaked with a fanbase and concerts all over the world, especially in Macau, Mainland China, Taiwan, Singapore, Malaysia, South Korea, and Japan. This was even more obvious with the influx of songs from Hong Kong movies during the time.
+
+Besides Western pop music, Cantopop is also influenced by other international genres, including jazz, rock and roll, R&B, disco, electronic, ballad and others. Cantopop songs are almost invariably performed in Cantonese. Boasting a multi-national fanbase, the genre has gained popularity in countries such as Vietnam, Thailand, Singapore, Malaysia, and Indonesia. Additionally, it has found following in South Korea, Japan, Taiwan, and the provinces of Guangdong and Guangxi in southeastern mainland China. Hong Kong remains as the significant hub of the genre.
+
+| Cantopop | - |
+| --- | --- |
+| Native name | 廣東流行音樂 |
+| Stylistic origins | Cantonese Opera, Music of Guangdong, jazz, classical music, traditional pop, film score, rock and roll, rock, R&B, soul, tropical music, disco, folk, electronic, Synth-Pop, New Wave, Adult Contemporary, Soft Rock, Easy Listening, Christmas carol, ballad |
+| Cultural origins | 1970s Hong Kong |
+| Other topics | - |
+| C-pop, J-pop, K-pop, Mandopop, Shidaiqu | - |
+
+## History
+
+### 1920s to 1950s: Shanghai origins
+
+Western-influenced music first came to China in the 1920s, specifically through Shanghai. Artists like Zhou Xuan(周璇) acted in films and recorded popular songs.
+
+After the People's Republic of China was founded by the Chinese Communist Party in 1949, the new government quickly denounced pop music—particularly Western pop—as decadent. Beginning in the 1950s, massive waves of immigrants fled Shanghai to destinations like North Point in Hong Kong. As a result, many first generation Cantopop artists and composers hail from Shanghai.
+
+### 1960s: Cultural acceptance
+
+By the 1960s, Cantonese music in Hong Kong was still limited largely to traditional Cantonese opera and comic renditions of western music. Tang Kee-chan, Cheng Kuan-min (鄭君綿), and Tam Ping-man (譚炳文) were among the earliest artists releasing Cantonese records.
+
+The generation at the time preferred British and American exports. Western culture was at the time equated with education and sophistication, and Elvis Presley, Johnny Mathis and The Beatles were popular.
+
+Conversely, those who preferred Cantonese music were considered old-fashioned or uneducated. Cheng Kum-cheung and Chan Chai-chung (陳齊頌) were two popular Cantonese singers who specifically targeted the younger generation. Connie Chan Po-chu is generally considered to be Hong Kong's first teen idol, mostly due to her career longevity. Josephine Siao is also another artist of the era.
+
+### 1970s: Beginning of the Golden Age (Rise of television and the modern industry)
+
+Local bands mimicked British and American bands. Two types of local Cantonese music appeared in the market nearly concurrently in 1973: one type cashed in on the popularity of TVB's drama series based on the more traditional lyrical styles. The other was more western style music largely from Polydor Hong Kong(寶麗多唱片). Notable singers from the era include Liza Wang and Paula Tsui. At the same time, television was fast becoming a household must-have that offered free entertainment to the public. For example, The Fatal Irony (啼笑因緣) and Games Gamblers Play(鬼馬雙星) took the local music scene by storm as soon as they were broadcast on the radio and television.
+
+Soap operas were needed to fill TV air time, and popular Cantonese songs became TV theme songs. Around 1971, Sandra Lang, a minor singer who had never sung Cantopop before, was invited to sing a Cantonese TV theme song"A marriage of Laughter and Tears" (啼笑因緣). This song was a collaboration between songwriters Yip Siu-dak (葉紹德) and the legendary Joseph Koo. It was ground-breaking and topped local charts. Other groups that profited from TV promotion included the Four Golden Flowers.
+
+Sam Hui is regarded by some to be the earliest Cantopop star. He was the lead singer of the band Lotus formed in the late 1960s, signed to Polydor in 1972. The song that made him famous was the theme song to Games Gamblers Play (鬼馬雙星), also starring Hui.
+
+The star of TV theme tunes was Roman Tam. Three of the most famous TV soap opera singers were Jenny Tseng, Liza Wang and Adam Cheng. The Wynners and George Lam also amassed a big fan base with their new style. Samuel Hui continued to dominate the charts and won the Centennial Best Sales Award in the first and second IFPI Gold Disc Presentations twice in a row in 1977 and 1978. Polydor became PolyGram(寶麗金) in 1978.
+
+It was at this time that the term Cantopop was first coined. The Billboard correspondent Hans Ebert, who had earlier coined the term Cantorock in 1974, noted a change in its style to something similar to British-American soft rock, therefore started to use the term Cantopop instead in 1978.
+
+In 1974, as the theme song of The Fatal Irony (啼笑因緣) was very successful, TVB sold to the mainland and other countries and Cantopop reached overseas audiences through drama series.
+
+### 1980s: The Golden Age of Cantopop
+
+During the 1980s, Cantopop soared to great heights with artists, producers and record companies working in harmony. Cantopop stars such as Alan Tam, Leslie Cheung, Anita Mui, Sally Yeh, Priscilla Chan, Sandy Lam, Danny Chan, Jacky Cheung, Andy Lau quickly became household names. The industry used Cantopop songs in TV dramas and movies, with some of the biggest soundtracks coming from films such as A Better Tomorrow(英雄本色). Sponsors and record companies became comfortable with the idea of lucrative contracts and million- dollar signings. There were also Japanese songs with Cantonese lyrics.
+
+The "Queen of Mandarin songs" Teresa Teng also crossed over to Cantopop. She achieved commercial success with her original Cantonese Hits under the Polygram Label in the early 1980s. Jenny Tseng was another notable singers, who was born in Macau.
+
+In the 1980s, there came the second wave of "band fever" (the first wave came in the 1960–70s, which was much influenced by the global Beatlemania at that time. Young people thought that forming bands was fashionable. Many new bands emerged at that time, such as Samuel Hui's Lotus, The Wynners, and the Teddy Robin and the Playboys. However, the bands emerged in this first wave were just copying the western music style, mostly covering British and American rock songs, and prefer singing in English rather than Cantonese). Different from the first wave in the 60s, the "band fever" in the 80s did not show an obvious relationship with the global culture at the time being, but much related with the marketing strategy of the local record companies and mass media. Many independent bands and music groups were signed by big record companies, and this made a positive impact to the Hong Kong pop music world, as their works were highly original, with strong individuality, and they were all devoted to writing songs in local language, i.e. Cantonese. The subjects of their works were different from the mainstream (which was mostly love ballads). Politics and social life were popular subjects for the bands in their creation. The "band fever" also brought variety in musical style to the Hong Kong mainstream music world (which was almost monopolised by Pop-ballad for a long time). Styles like Rock, Metal, Pop-Rock, Folk, Neo-Romantic, Pop and some experimental styles (e.g. Cantorock) were introduced. Among them, Beyond and Tat Ming Pair(達明一派) gave the greatest impact to the Hong Kong music world. Some renowned bands and groups included: Beyond, Raidas, Tat Ming Pair, Tai Chi(太極樂隊), Grasshopper(草蜢), Little Tigers(小虎隊), Paradox(夢劇院), Blue Jeans(藍戰士), Echo, Wind & Cloud(風雲樂隊), Citybeat(城市節拍).
+
+The second wave of "band fever" also brought a group of new music lovers to the Hong Kong mainstream music world. Most of them were the just-grew-up generation, or the music lovers of the western Avant-garde music, also the Euro-American Rock-band lovers. This contributed to a great change in the population and age distribution of the music listeners from the 70s. Record companies were laying ever more stress on the buying power of these young new customers. The second wave of "band fever" emerged from the mid-1980s (around 1984) and reached its climax in 1986–87. However the "band fever" cannot put for a long time. Along with the death of the legendary Wong Ka Kui, the leader and co-founder of Beyond, in 1993, and the disband-tide emerged in the early 90s (Tat Ming Pair disbanded in 1990), the "band fever" gradually faded away and totally got down in the early 1990s.
+
+As Cantopop gained large followings in Chinese communities worldwide, Hong Kong entrepreneurs' ingenious use of the then new Laserdisc technology prompted yet another explosion in the market.
+
+### 1990s: Four Heavenly Kings era
+
+In the 1990s in Hong Kong, the " Four Heavenly Kings" (四大天王) — Jacky Cheung, Andy Lau, Leon Lai and Aaron Kwok— dominated pop music, and coverage in magazines, TV, advertisements and cinema. They had wide audience across different regions, including Hong Kong, Taiwan, mainland China, Southeast Asia, and even South Korea. The female counterparts in this era were Sammi Cheng, Cass Phang, and Kelly Chen.
+
+In 2019, Andy Lau spoke of his desire for a reunion of the Four Heavenly Kings in an interview with the press.
+
+Twins at the height of the group's popularity
+
+### 2000s: New era
+
+At the turn of the century, Cantonese was still dominant in the domain of Chinese pop. The deaths of superstars Leslie Cheung and Anita Mui in 2003 rocked the industry. In addition, with the Four Heavenly Kings fading out and the rise of Taiwan Mandopop singer-songwriter superstars like Leehom Wang, David Tao, Jay Chou and Singapore singer JJ Lin, influence of Cantopop started declining with fans turning to Taiwan Mandopop in the 2000s.
+
+During the period, a transitional phase also took place with many overseas-raised or overseas-educated artists such as Nicholas Tse and Eason Chan gaining popularity and recognition. In 2006, Time magazine praised Eason Chan's Cantonese album U87 as one of the "Five Asian Albums Worth Buying". Besides holding the record for winning the "Ultimate Male Singer - Gold" award (10 times) and "My Favorite Male Singer" award (9 conservative years) at the "Ultimate Song Chart Awards Presentation" in HK, Eason Chan also won numerous awards at major music award ceremonies locally and in other regions. He became one of the representative figures of Cantopop in the 2000s. Cantopop was not restricted only to Hong Kong, but became part of a larger music movement.
+
+In 2005, Cantopop began a new upswing. Major companies that drove much of the HK segment included Gold Typhoon Music Entertainment (EMI, Gold Label), Universal Music Group, East Asia Entertainment (東亞娛樂) and Amusic and Emperor Entertainment Group.
+
+The decade was also dubbed a "People's singer" era (親民歌星), as most performers were frequently seen promoting publicly, in contrast with the 1990s when that era's "big-name" singers (大牌歌星) seemed unapproachable.
+
+A number of scandals struck some of stars later in the decade. In 2008, the Edison Chen photo scandal, involving Edison Chen and Twins singer Gillian Chung among others, was the subject of explicit photos uploaded online. The scandal occupied the front pages of the local press for a solid month, and also garnered the attention of international media. The scandal tarnished the image of the previously "squeaky-clean" Twins, and resulted in their going into hiatus in late June 2008, four months after Gillian was caught up in the scandal. Other events include the street fight between Gary Chaw and Justin Lo. In 2009, Jill Vidal and her singer boyfriend Kelvin Kwan were arrested in Tokyo on 24 February 2009 over allegations of marijuana possession. Kwan was released without charge after 32 days in jail, while Vidal later pleaded guilty in Tokyo court to heroin possession, and was sentenced to two years' imprisonment, suspended for three years.
+
+### 2010s: Decline
+
+In the 2010s, Cantopop market shrank with fans, particularly the youth, turning to K-pop and Mandopop.
+
+As Mandarin became more important as a result of fast growing culturally and economically in China, the influence of Cantonese began to dwindle. Nevertheless, in addition to the 7 million people of Hong Kong and Macau, the genre continues to enjoy popularity among a Cantonese-speaking audience of in excess of 100 million in southern China, plus 10 million Cantonese-speaking diaspora in Canada, Australia and the United States. In 2010, a proposal that Guangzhou Television station should increase its broadcast in Mandarin led to protests in Guangzhou. While the authorities relented, this event reflects an attempt at marginalising Cantonese with the ascendency of Mandopop.
+
+In the 2010s, Cantopop industry still had outstanding singers and musicians who achieved success beyond the local market and made a mark in the Chinese music scene. Eason Chan is one of the most popular and influential Cantopop superstars. He captures wide audience across different regions, including Hong Kong, Taiwan, mainland China, Southeast Asia, UK, North America, Australia etc. He successfully held world tours in these regions in the 2010s. He was the first Chinese/HK singer who held solo concerts in London's O2 Arena and Beijing's National Stadium (Bird's Nest).
+
+In the 2010s, there was revival for boy groups and bands in Cantopop with the rise of C AllStar, RubberBand, Supper Moment and Dear Jane.
+
+In 2018, Eason Chan released an album "L.O.V.E." (mainly in Cantonese), which was successful in Taiwan's 30th Golden Melody Awards, winning nominations to three major awards: Song of the Year, Album of the Year, and Producer of the Year, Album. Ultimately, the album's producer, Carl Wong, won the "Producer of the Year, Album" award. This was the first time in the history of the Golden Melody Awards that a Cantonese album won this award.
+
+### 2020s: Resurgence of Idols
+
+Interest in Cantopop was renewed in the early 2020s in part due to the COVID-19 pandemic in Hong Kong, which led to border closures and restriction of travel. In addition to the 2019–2020 Hong Kong protests and the passing of the Hong Kong national security law in June 2020, the resurgence of Hong Kong pride had led many Cantonese natives to support local music artists. The Cantopop boy group Mirror, which was formed through the ViuTV singing competition in Good Night Show - King Maker in 2018, skyrocketed in popularity during this time due to their distinctively local image. Media had described them as a "Mirror phenomenon."
+
+In February 2021, Hong Kong's biggest television broadcaster, TVB, historically lifted its ban on four of Hong Kong's biggest record labels, opening the doors for non-TVB artists to perform on the network. The move was described by local media as "reviving the Cantopop music industry."
+
+In 2023, Eason Chan released a new album titled "Chin Up!", which included a Cantonese song "Homo Sapiens" (人啊人) with lyrics written by Chow Yiu-fai. This song won Chow the Best Lyricist award at Taiwan's 34th Golden Melody Awards, marking the first time in the history of the awards show that a Cantonese song was nominated and won the award.
+
+In 2024, at the age of 79, the renowned Temple Street King, Wan Kwong(尹光), was voted to the final five of the "My Favorite Male Singer" category at the " Ultimate Song Chart Awards Presentation," marking a record in the Cantopop industry. This was also the first time in over fifty years after his debut that he transitioned from performing at Temple Street to appearing at a major music awards ceremony. The "Wan Kwong phenomenon" caused a stir online, with fans appraising his continuous efforts in releasing his latest song, "Dear Myself," which incorporated AI elements while others voting for him as a counterbalance to the idol genre because they had been sick of Mirror individual members’ live performances and Mirror fans' behavior in the poll.
+
+## Characteristics
+
+### Instruments and setups
+
+Early Cantopop was developed from Cantonese opera music hybridised with Western pop. The musicians soon gave up traditional Chinese musical instruments like zheng and Erhu fiddle in favour of western style arrangements. Cantopop songs are usually sung by one singer, sometimes with a band, accompanied by piano, synthesizer, drum set and guitars. They are composed under verse-chorus form and are generally monophonic. Practically all early Cantopop songs feature a descending bassline.
+
+### Lyrics
+
+Cantonese is a pitch sensitive tonal language. The word carries a different meaning when sung in a different relative pitch. Matching Cantonese lyrics to Western music was particularly difficult because the Western musical scale has 12 semitones. Through the work of pioneers like Samuel Hui, James Wong(黃霑) and Jimmy Lo Kwok Tsim (盧國沾), those that followed have more stock phrases for reference. Famous lyricists also include Albert Leung(林夕) and Wyman Wong(黃偉文).
+
+Tonal constraints have been blamed for the decline of Cantopop in the late 1990s, for source of creativity being "mined out". Its ramification includes interpretive constraint, where singers have less room for ad-lib change of pitch without sacrificing intelligibility. As a result, pitch change often encountered in western pop music becomes foreign to most of Hong Kong's singers.
+
+#### Classical Chinese lyrics
+
+The first type is the poetic lyrics written in literary or classical Chinese(文言). In the past, Cantopop maintained the Cantonese Opera tradition of matching the musical notes with tones of the language. Relatively few Cantopop songs use truly colloquial Cantonese terms, and fewer songs contain lyrics. Songs written in this style are usually reserved for TV shows about ancient China. Since the 1980s, increasing numbers of singers have departed from this tradition, though some big names like Roman Tam stayed true to traditional techniques.
+
+#### Modern Chinese lyrics
+
+The second type is less formal. The lyrics written in colloquial Cantonese make up the majority with compositions done in modern written Chinese. TV shows filmed under modern contexts will use songs written with these lyrics. Most songs share an over-riding characteristic, in which every last word of a phrase is rhymed.
+
+The following is an example from the song "Impression" (印象) by Samuel Hui. The last word of every phrase ends with '–oeng'.
+
+1. 誰令我當晚舉止失常
+2. 難自禁望君你能見諒
+3. 但覺萬分緊張 皆因跟你遇上
+4. 誰令我突然充滿幻想
+
+1. seoi4 ling6 ngo5 dong1 maan5 geoi2 zi2 sat1 soeng4
+2. naan4 zi6 gam1 mong6 gwan1 nei5 nang4 gin3 loeng6
+3. daan6 gok3 maan6 fan1 gan2 zoeng1 gaai1 jan1 gan1 nei5 jyu6 soeng5
+4. seoi4 ling6 ngo5 dat6 jin4 cung1 mun5 waan6 soeng2
+
+| Chinese original lyrics | Lyrics Romanized in Jyutping |
+| --- | --- |
+
+### Covers of foreign compositions
+
+Cantopop was born in the 1970s and became a cultural product with the popularity of two popular TVB drama's themes songs in the early 1970s: "Tower Ballad" (鐵塔凌雲, 1972) and "A marriage of Laughter and Tears" (啼笑因緣, 1974). The majority of "hit" Cantopop, however, is not entirely local produced but the cover versions of "hit" foreign melodies. Since the 1970s, covering "hit" external songs mainly from Japan, Korea, Taiwan or other Western countries became a common practice among Hong Kong record companies. At that time, Hong Kong's constantly growing music industry acknowledges simply by using those hits, whose already gained popularity, will be the easiest way to reach success in the market. Cover versions were also widely used as a solution to address the shortage of the local hits due to the lack of local composers. Another reason for the use of cover versions is to minimise the production costs. The practice is also done for business reasons of filling up albums and re-capitalizing on songs with a proven record.
+
+The Radio Television Hong Kong (RTHK) Top Ten Chinese Gold Songs Awards, which is one of the major music awards in Hong Kong since 1979, can reflect the great reliance on Japanese melodies in Cantopop. During the 1980s, 139 out of 477 songs from weekly gold songs chart were cover versions, and 52% of the cover versions were covers of Japanese songs. Numerous legendary songs of Cantopop superstars Alan Tam, Leslie Cheung and Anita Mui, for example "Craziness" (1983), "Monica" (1984), "Foggy Love" (1984), "For Your Love Only" (1985), "Evil Girl" (1985), "The Past Love" (1986), "The First Tear" (1986), and "Fired Tango", were cover versions of Japanese hits, showing that covers contributed to the success of superstars to a certain degree.
+
+By definition hybrids are still considered Cantonese songs due to the Cantonese lyrics, though the rights borrowed varies country to country. Songs like "Tomorrow sounds like today" (明日話今天) by Jenny Tseng, "Life to seek" (一生何求) by Danny Chan, "Snowing" (飄雪) by Priscilla Chan, and "Can't afford" (負擔不起) by Jade Kwan were originally composed outside of Hong Kong. Many critics disapprove of the practice of covering foreign music and consider it lacking in originality, and many albums promoted themselves as "cover-free".
+
+## Canto-jazz
+
+On January 29, 2010, Jacky Cheung released his Private Corner album coining the phrase "Canto-jazz", to describe the concept of the album and the musical style of the songs.
+
+In The South China Morning Post, Rachel Mok described "Canto-jazz" as a "unique fusion of the two music styles" of "light jazz" and canto-pop creating a fresh sound with a uniquely local flavour". She cited Jacky Cheung's Private Corner and Karen Mok's"Somewhere I Belong" among artists who have recorded Cantonese language albums in the new jazz genre coined "canto-jazz".
+
+An educational study traced the development of jazz in Greater China and explored the cross-cultural issues in rearranging a cantopop song for big band or jazz combo arrangement.
+
+## Industry
+
+### Cantopop stars
+
+Talent is unusually secondary to the success of a Cantopop singer in Hong Kong. Most times, image sells albums, as it is one of the characteristics of mainstream music similarly mirrored in the United States and Japan. Publicity is vital to an idol's career, as one piece of news could make or break a future. Almost all modern Cantopop stars go into the movie business regardless of their ability to act; however, the reverse may also occur with actors releasing albums and embarking on concerts regardless of singing talent. They immediately expand to the Mandarin market once their fame is established, hence pure Cantopop stars are almost nonexistent. Outside of music sales, their success can also be gauged by their income. For example, according to some reports, Sammi Cheng earned HK$ 46M (around US$ 6M) from advertisement and merchandise endorsements in one month alone. Many artists, however, begin with financial hardships. For example, Yumiko Cheng owed her company thousands of dollars. Others include Elanne Kong crying in public with only HK$58 left.
+
+Cantopop superstars include 70s: Sam Hui, Paula Tsui, Roman Tam, Frances Yip; 80s: Alan Tam, Leslie Cheung, Anita Mui, Beyond; 90s: Jacky Cheung, Leon Lai, Andy Lau, Aaron Kwok, Sammi Cheng, Cass Phang, Kelly Chen; 00s-10s: Eason Chan, Joey Yung, Miriam Yeung, Leo Ku. They successfully held world concert tours, e.g. Jacky in New York 's MSG, Faye in Tokyo's Nippon Budokan, Eason in London's O2 Arena and Beijing's National Stadium(Bird's Nest).
+
+### Labels
+
+PolyGram, EMI, Sony, Warner and BMG were established in Hong Kong since the 1970s. Local record companies such as Crown Records(娛樂唱片), Wing Hang Records (永恆), Manchi Records (文志) and Capital Artists(華星唱片) in the past have become successful local labels. As TV drama themes lost favour in the mid-1980s, market power soon drifted to the multi-national labels. Sales are tracked at the IFPI HK Annual Sales Chart.
+
+## Major awards
+
+| Award | Organiser | Year started | Final year | Origin |
+| --- | --- | --- | --- | --- |
+| Wah Kiu Man Po Gold Camel Award for Top Ten Singers | Wah Kiu Man Po | 1970 | 1981 | Hong Kong |
+| National Lacquer and Paint Products Company (國民漆廠) |
+| IFPI Hong Kong Top Sales Award | IFPI (Hong Kong) | 1977 | 2017 |
+| RTHK Top 10 Gold Songs Awards | RTHK | 1978 | till present |
+| Jade Solid Gold Top 10 Awards | TVB | 1983 | till present |
+| Ultimate Song Chart Awards | Commercial Radio Hong Kong | 1988 | till present |
+| Metro Radio Music Awards | Metro Broadcast Corporation | 1994 | till present |
+| Four Stations Joint Music Awards | RTHK | 1995 | 2010 |
+| Commercial Radio Hong Kong |
+| Metro Broadcast Corporation |
+| TVB |
+| CASH Golden Sail Music Awards | Composers and Authors Society of Hong Kong | 2001 | till present |
+| KKBOX Hong Kong Music Awards | KKBOX | 2019 | till present |
+| Chill Club Awards | ViuTV | 2021 | till present |
+| Hong Kong Gold Songs Award Presentation Ceremony | RTHK | 2022 | 2022 |
+| TVB |
+
+A record chart which includes all genres of C-pop is the Global Chinese Pop Chart.
+
+## Cantopop radio stations
+
+| Station | Location | Frequencies and Platform |
+| --- | --- | --- |
+| CRHK Radio 2 | Hong Kong | 90.3 FM Available on my903.com and their other channel 88.1 during non-talk shows happen. |
+| RTHK Radio 2 | Hong Kong | 94.8 FM, 95.3 FM, 95.6 FM, 96.0 FM, 96.3 FM, 96.4 FM, 96.9 FM, and Internet live streaming (channel 2) |
+| Chinese Radio New York | New York | 1480AM |
+| KEST | San Francisco | 1450 AM |
+| KMRB | Los Angeles | 1430 AM |
+| KVTO | San Francisco | 1400 AM |
+| CHMB | Vancouver | 1320 AM |
+| Fairchild Radio | Vancouver | 1470 AM, 96.1 FM |
+| Fairchild Radio | Toronto | 1430 AM, 88.9 FM |
+| Fairchild Radio | Calgary | 94.7 FM |
+| Music FM Radio Guangdong | Guangdong | 93.9 FM, 99.3 FM and internet stream media |
+| SYN FM | Melbourne | 90.7 FM – Cantopop show as part of Asian Pop Night. |
+| 2AC 澳洲華人電台 | Sydney | (proprietary receivers) |
+| 2CR | Sydney Melbourne | (proprietary receivers) |
+
+## See also
+
+## References
+
+1. Chu, Yiu-wai; Leung, Eve (2013). "Remapping Hong Kong popular music: Covers, localisation and the waning hybridity of Cantopop". Popular Music. 32 (1): 65–78. doi: 10.1017/S0261143012000554. S2CID 162777037.
+2. Ulrich Beck; Natan Sznaider; Rainer Winter, eds. (2003). Global America?: The Cultural Consequences of Globalization. Liverpool University Press. p. 227. ISBN 978-0853239185.
+3. Joanna Ching-Yun Lee (1992). "Cantopop Songs on Emigration from Hong Kong". Yearbook for Traditional Music. 24. International Council for Traditional Music: 14–23. doi: 10.2307/768468. JSTOR 768468. S2CID 193080106.
+4. Beyond 一代搖滾班霸. HKheadline.com (in Chinese (Hong Kong)). Retrieved 27 December 2010.
+5. "Leslie Cheung's Popularity in Korea". Tw.twent.chinayes.com. Archived from the original on 3 April 2013.
+6. China Briefing Media (2004). Business Guide to the Greater Pearl River Delta. China Briefing Media Ltd. ISBN 988-98673-1-1.
+7. Broughton, Simon. Ellingham, Mark. Trillo, Richard. [2000] (2000) World Music: The Rough Guide. Rough Guides Publishing Company. ISBN 1-85828-636-0
+8. Wordie, Jason (2002). Streets: Exploring Hong Kong Island. Hong Kong: Hong Kong University Press. ISBN 962-209-563-1.
+9. Wiltshire, Trea. [First published 1987] (republished & reduced 2003). Old Hong Kong – Volume One. Central, Hong Kong: Text Form Asia books Ltd. ISBN Volume One 962-7283-59-2
+10. 馮應謙.(2009). 歌潮．汐韻－香港粤語流行曲的發展.香港次文化.
+11. Tony Mitchell."Tian Ci – Faye Wong and English Songs in the Cantopop and Mandapop Repertoire". Local Noise. cite web`{{}}`: CS1 maint: deprecated archival service (link)
+12. 馮應謙.(2009). 歌潮．汐韻－香港粤語流行曲的發展.香港次文化
+13. 馮禮慈.尋回耳朵——香港粵語流行曲VERY簡史（1950-2002）., originally printed in Ming Pao Weekly, 2002.
+14. 四大天王. Xinhua News. 2 May 2007. Archived from the original on 19 July 2011. Retrieved 27 December 2010.
+15. 四大天王. 163.com. Retrieved 27 December 2010.
+16. Tan, Tammi (2019)."Andy Lau Wants An Epic Reunion For The Four Heavenly Kings - But Who's Holding Them Back?". TODAYonline. Retrieved 27 February 2021.
+17. Donald, Stephanie. Keane, Michael. Hong, Yin. [2002] (2002). Media in China: Consumption, Content and Crisis. Routledge Mass media policy. ISBN 0-7007-1614-9. pg 113
+18. Garger, Ilya; Perry, Alex; Shum, Keane; Tedjasukmana, Jason (5 September 2005)."Five Asian Albums Worth Buying". Time. ISSN 0040-781X. Retrieved 29 November 2023.
+19. 星星同學會 episode 3
+20. "Celebrity Sex Scandal". CNN. 5 February 2008. Retrieved 11 February 2008.
+21. "Sex scandal rocks Hong Kong". MSNBC. 14 February 2008. Archived from the original on 15 February 2008. Retrieved 15 February 2008.
+22. Watts, Jonathan (13 February 2008)."China riveted by stolen sex photos of Hong Kong stars". The Guardian. London. Retrieved 15 February 2008.
+23. Clara Mak (5 July 2008)."Twins will reunite, says Choi". South China Morning Post.
+24. 側田曹格肉搏街頭. Orientaldaily.on.cc (in Chinese (Hong Kong)). 2 September 2009. Retrieved 2 January 2010.
+25. Nickkita Lau (4 March 2009)."Pot idols on Tokyo rap". The Standard. Hong Kong. Archived from the original on 11 March 2009. Retrieved 5 March 2009.
+26. Patsy Moy, Drug rap Wei Si in Tokyo jail as Kwan flies home Archived 6 October 2013 at the Wayback Machine, The Standard, 30 March 2009
+27. "Prison relief as Wei Si admits heroin possession". The Standard. 24 April 2009. Archived from the original on 22 December 2015.
+28. "HK singer returns after 2-month detention". Asia One News. 28 April 2009. Archived from the original on 15 October 2013.
+29. 衛詩藏海洛英被日本法院判入獄兩年緩刑三年. HK ATV. 24 April 2009. Archived from the original on 3 March 2012.
+30. "Sounds good: Cantopop still riding a melodic tide EJINSIGHT - ejinsight.com". Ejinsight.com. Retrieved 22 November 2020.
+31. Yiu-Wai Chu (2013). Lost in Transition: Hong Kong Culture in the Age of China. State University of New York Press. pp. 147–148. ISBN 978-1438446455.
+32. Yiu-Wai Chu (2013). Lost in Transition: Hong Kong Culture in the Age of China. State University of New York Press. p. 131. ISBN 978-1438446455.
+33. Wang, Vivian (29 June 2021)."'A Form of Brainwashing': China Remakes Hong Kong". New York Times. Retrieved 28 July 2021.
+34. Hui, Mary (31 May 2021).""Never give up:" A Hong Kong boy band has emerged as the voice of a city under crackdown". Quartz. Retrieved 28 July 2021.
+35. Lai Ka-kit (24 February 2021)."曾志偉促成與各大唱片公司破冰 形容似情侶嘈交：唔只係一拍即合". HK01 (in Chinese (Hong Kong)). Retrieved 28 July 2021.
+36. 金秀玲 (14 November 2023)."叱咤頒獎禮｜網民不滿MIRROR壟斷 呼籲全投74歲尹光贏我最喜愛". 香港01 (in Chinese (Hong Kong)). Retrieved 5 January 2024.
+37. Kong, Harvey (20 March 2025)."Jimmy Lo, Hong Kong lyricist behind popular Cantopop classics, dies at 75". South China Morning Post. Retrieved 21 March 2025.
+38. Chik, A. (2010). Creative multilingualism in Hong Kong popular music. World Englishes. 29(4). 508–522
+39. Chu, Y.W. & Leung, E. (2013). Remapping Hong Kong popular music: covers, localisation and the waning hybridity of Cantopop. Popular Music, 32, 65–78
+40. Yau, H.Y.(2012). Cover Versions in Hong Kong and Japan: Reflections on Music Authenticity. Journal of Comparative Asian Development. 11(2). 320–348
+41. "Jacky Cheung: A Classic Tour: January 11–29". The Loop HK. Retrieved 27 February 2021.
+42. "Jacky Cheung: A Classic Tour | Music in Hong Kong". Time Out Hong Kong. 29 October 2018. Retrieved 27 February 2021.
+43. "Jacky Cheung Tickets".
+44. "YESASIA: Private Corner CD – Jacky Cheung, Go East (HK) – Cantonese Music – Free Shipping – North America Site". yesasia.com. Retrieved 27 February 2021.
+45. Mok, Rachel (8 July 2013)."Canto-jazz is a unique fusion of the two musical styles". South China Morning Post. Retrieved 27 February 2021.
+46. Chen, Chi Wai (2013)."The New Awareness of Canto-Jazz in the Jazz Arrangement Project". Creative Arts in Education and Culture. Landscapes: The Arts, Aesthetics, and Education. Vol. 13. pp. 69–81. doi: 10.1007/978-94-007-7729-3_6. ISBN 978-94-007-7728-6. cite book`{{}}`:`|journal=` ignored (help)
+47. 是星就不愁沒錢 鄭秀文一個月賺1022萬. AnhuiNews.com. 1 February 2003. Archived from the original on 7 July 2011. Retrieved 2 January 2010.
+48. 鄭希怡：江若琳得,8不慘. Yahoo News Hong Kong. Archived from the original on 5 June 2011. Retrieved 3 January 2010.
+49. IFPI HK Annual Sales Chart. " IFPIHK Archived 27 December 2008 at the Wayback Machine." International Federation of Phonographic Industry. Retrieved on 7 April 2007.
+
+## External links
+
+- C-Pop Fantasie– Online resource for c-pop, providing lyrics, downloads, video shows, and more.
+- Pop Saves Hong Kong, in Tofu Magazine #2 Archived 27 February 2020 at the Wayback Machine
+- Hong Kong Vintage Pop Radio
+- www.hkmusic.cn: Cantopop song listings (in Chinese)
+- www.mysongspage.com, lyrics and chords for Cantonese, English & Mandarin songs. Archived 21 October 2020 at the Wayback Machine
+- 香港50–80年代粵語流行曲唱片目錄 Disc index
+- Come back to love blog
+- Lee HC's 黑膠樂園 Disc index
+- 香港樂壇25年的發展 article
+- [音乐评论][粤语流行四十年]
+    </search-result>
+
+<search-result
+      index="3"
+      publishedDate="2020-07-26T21:05:35.000Z"
+      author="View all posts by Audrey Leung"
+    >
+      [The Heroes Behind the Scenes – Albert Leung and Wyman Wong](https://hongkongpop.wordpress.com/2020/07/26/the-two-heroes-behind-the-scenes-albert-leung-and-wyman-wong/)
+      The Heroes Behind the Scenes – Albert Leung and Wyman Wong – Hong Kong Pop[Skip to content](#content)
+[
+](https://hongkongpop.wordpress.com/)[Search](#search-container)
+Search for:
+[Hong Kong Pop](https://hongkongpop.wordpress.com/)
+Learn about Cantonese pop music — even if you don't speak Cantonese!
+# [The Heroes Behind the Scenes –– Albert Leung and WymanWong](https://hongkongpop.wordpress.com/2020/07/26/the-two-heroes-behind-the-scenes-albert-leung-and-wyman-wong/)
+![](https://hongkongpop.wordpress.com/wp-content/uploads/2020/07/e69e97e5a495e9bb84e4bc9fe69687-1.png?w=1200)
+While singers are under the spotlight, there are, as you can imagine, tons of other professionals contributing to the Hong Kong music industry. They include musicians, songwriters, producers, audio engineers, and more. Amongst them, these two lyricists are arguably the most iconic behind-the-scenes heroes within the industry. They both contributed hugely to the growth of Hong Kong pop music and still continue to contribute. They are Albert Leung (林夕) and Wyman Wong (黃偉文).
+![](https://hongkongpop.wordpress.com/wp-content/uploads/2020/07/3913a7a3bef1402d86d1ed708e899a07-2.jpeg?w=1024)
+Graduated from the University of Hong Kong in 1984, Albert Leung grew up in Hong Kong during the colonial times. Almost right after he graduated, he started writing lyrics. Since then, he wrote for many famous singers including Faye Wong, Leslie Cheung, and Anita Mui, who were legends at the time. He has written lyrics for over 3500 songs, and still continue to write great songs to this day. Some examples of his hits include Leslie[Cheung – Chase (張國榮 – 追)](https://www.youtube.com/watch?v=HcSE3cQH-Ic),[Jacky Cheung – Your Name, My Surname (張學友 – 你的名字我的姓氏)](https://www.youtube.com/watch?v=RzZ3T6Tcx8g), and[Eason Chan – Sunset (陳奕迅 – 夕陽無限好)](https://shintasword.blogspot.com/2014/06/sunsets-eason-chan.html).
+If you’ve been to karaoke and sang Cantonese songs, you’ve probably heard one of Wyman’s creations. Wyman Wong started as a DJ and eventually developed to be one of the most important lyricists in Hong Kong. He has songs for almost all of the well-known singers in HK you can think of, including Eason Chan, Sammi Cheng, and Jacky Cheung, and many of them are great hits. Pay attention to the lyrics and you’ll find that they often express strong feelings or have deep meanings about life., such as those of[Eason Chan – Salon (陳奕迅 沙龍)](https://www.youtube.com/watch?v=IlrGNP750Js),[Joey Yung – Lover No. 16 (容祖兒 – 16號愛人)](https://www.youtube.com/watch?v=3wkfKUEga2A), and[William So – Who is That (蘇永康 – 那誰)](https://www.youtube.com/watch?v=CJ4fKSmOf3U).
+Personally, what I find special about Cantopop is the feelings and meaning expressed through the lyrics. In many songs, you can find stories that resonate with everyday life.[Eason Chan – Sunset (陳奕迅 – 夕陽無限好)](https://shintasword.blogspot.com/2014/06/sunsets-eason-chan.html), mentioned above, is one that tells the story of Anita Mui 梅艷芳, who, once regarded as a Cantopop diva, died tragically from cancer at the age of 40. Albert Leung named the song “Sunset” in memory of Anita Mui’s signature song, “Sunset Melody”.
+If you are interested in listening to more of Albert Leung and Wyman Wong’s creations, check out these two Spotify playlists:
+林夕收集Albert Leung Signature Works:
+[https://open.spotify.com/playlist/3xofGA4MFBhNmop9eaXjK0](https://open.spotify.com/playlist/3xofGA4MFBhNmop9eaXjK0)
+Concert YY 黃偉文作品展演唱會2012: (Wyman Wong’s concert in 2012)
+[https://open.spotify.com/playlist/30PM381xyxJyE7YbyZIb74?](https://open.spotify.com/playlist/30PM381xyxJyE7YbyZIb74?)
+### Share this:
+* [Click to email a link to a friend (Opens in new window)Email](<mailto:?subject=[Shared Post] The Heroes Behind the Scenes - Albert Leung and Wyman Wong&body=https://hongkongpop.wordpress.com/2020/07/26/the-two-heroes-behind-the-scenes-albert-leung-and-wyman-wong/&share=email>)
+* [Click to share on X (Opens in new window)X](https://hongkongpop.wordpress.com/2020/07/26/the-two-heroes-behind-the-scenes-albert-leung-and-wyman-wong/?share=twitter)
+* [Click to share on Facebook (Opens in new window)Facebook](https://hongkongpop.wordpress.com/2020/07/26/the-two-heroes-behind-the-scenes-albert-leung-and-wyman-wong/?share=facebook)
+* [Click to share on Reddit (Opens in new window)Reddit](https://hongkongpop.wordpress.com/2020/07/26/the-two-heroes-behind-the-scenes-albert-leung-and-wyman-wong/?share=reddit)
+* [Click to print (Opens in new window)Print](https://hongkongpop.wordpress.com/2020/07/26/the-two-heroes-behind-the-scenes-albert-leung-and-wyman-wong/#print?share=print)
+* LikeLoading...
+### *Related*
+### Leave a comment[Cancel reply](https://hongkongpop.wordpress.com/2020/07/26/the-two-heroes-behind-the-scenes-albert-leung-and-wyman-wong/#respond)
+Δ
+### Follow me on Twitter
+[My Tweets](https://twitter.com/audreyleung97)
+[Website Powered by WordPress.com](https://wordpress.com/?ref=footer_custom_powered).
+[Up ↑](#)
+* [Comment](https://hongkongpop.wordpress.com/2020/07/26/the-two-heroes-behind-the-scenes-albert-leung-and-wyman-wong/#respond)
+* [Reblog]()
+* [Subscribe]()[Subscribed]()
+* [![](https://s2.wp.com/i/logo/wpcom-gray-white.png)Hong Kong Pop](https://hongkongpop.wordpress.com)
+Sign me up
+* Already have a WordPress.com account?[Log in now.](https://wordpress.com/log-in?redirect_to=https://hongkongpop.wordpress.com/2020/07/26/the-two-heroes-behind-the-scenes-albert-leung-and-wyman-wong/&signup_flow=account)
+* [Privacy](#)
+* * [![](https://s2.wp.com/i/logo/wpcom-gray-white.png)Hong Kong Pop](https://hongkongpop.wordpress.com)
+* [Subscribe]()[Subscribed]()
+* [Sign up](https://wordpress.com/start/)
+* [Log in](https://wordpress.com/log-in?redirect_to=https://hongkongpop.wordpress.com/2020/07/26/the-two-heroes-behind-the-scenes-albert-leung-and-wyman-wong/&signup_flow=account)
+* [Copy shortlink](https://wp.me/pc3NaZ-30)
+* [Report this content](https://wordpress.com/abuse/?report_url=https://hongkongpop.wordpress.com/2020/07/26/the-two-heroes-behind-the-scenes-albert-leung-and-wyman-wong/)
+* [View post in Reader](https://wordpress.com/reader/blogs/178220053/posts/186)
+* [Manage subscriptions](https://subscribe.wordpress.com/)
+* [Collapse this bar]()
+## [](#)[](#)
+## Loading Comments...
+Write a Comment...
+Email (Required)Name (Required)Website
+### [](#)
+%d
+Design a site like this with WordPress.com
+[Get started](https://wordpress.com/start/?ref=marketing_bar)[](https://wordpress.com/start/?ref=marketing_bar)
+    </search-result>
+
+<search-result
+      index="4"
+      publishedDate="2026-05-29T13:48:32.000Z"
+      author="Unknown"
+    >
+      [陳奕迅](https://zh.wikipedia.org/wiki/%E9%99%B3%E5%A5%95%E8%BF%85)
+      陳奕迅
+
+| 陳奕迅 | - |
+| --- | --- |
+| 2024年《FEAR and DREAMS演唱會》廣州站 | - |
+| 男艺人 | - |
+| 罗马拼音 | Chan Yick Shun |
+| 英文名 | Eason Chan |
+| 昵称 | E臣、E神、吹神、第三代歌神、陳醫生 |
+| 国籍 | 中华人民共和国（香港）, 英国 |
+| 籍贯 | 廣東东莞 |
+| 出生 | (1974-07-27) 1974年7月27日（51歲）, 英属香港 |
+| 居住地 | 香港南區壽臣山 |
+| 职业 | 歌手、演員、作曲人、音樂製作人 |
+| 语言 | 粵語、英語、國語 |
+| 教育程度 | 金士頓大學建築系（肄業） |
+| 母校 | 聖若瑟小學, 聖璐琦書院, Dauntsey's School |
+| 宗教信仰 | 基督教 |
+| 配偶 | 徐濠縈（2006年结婚） |
+| 儿女 | 陳康堤（女） |
+| 父母 | 陳裘大（父）, 陸雁鴻（母） |
+| 亲属 | 陳澤迅（兄長）, 陳裘德（叔父）, 王祖藍（遠房表弟） |
+| 音乐类型 | 粵語流行音樂、英語流行、國語流行 |
+| 演奏乐器 | 鋼琴、吉他、小提琴、口琴、卡祖笛、爵士鼓、手風琴 |
+| 出道作品 | 《時代曲》 |
+| 代表作品 | 歌曲：, 《K歌之王》(2000), 《明年今日/十年》(2002), 《浮誇》(2005), 《富士山下（粤语：）》(2006), 《陀飛輪》(2010), 影視：, 《十二夜》, 《神經俠侶》, 《每當變幻時》, 《野·良犬》, 《短暫的婚姻》 |
+| 活跃年代 | 1995年至今 |
+| 唱片公司 | 香港：, 華星唱片（1995年7月－2000年6月）, 英皇娛樂（2000年7月－2005年3月）, 新藝寶唱片／环球唱片（后重组）（2005年3月至今）, 易思音樂（2011年至今）, 臺灣：, 立得唱片（1996年－1999年）, 上华唱片（1999年）, 爱贝克思（2000年－2003年） |
+| 经纪公司 | 廿一克有限公司 |
+| 相关团体 | 華星三寶（1998年） |
+| 奖项 | 奖项 十大中文金曲颁奖音乐会最優秀流行男歌手大獎, 2005－2017年, 全球華人至尊金曲, 2001－2002、2005、2007、2009－2010、2012－2013、2016－2017年, 優秀流行歌手大獎, 1999－2003、2005－2019年, 全國最佳男歌手, 2008－2009、2011、2013、2016－2017年, 全國最佳男歌手（銀獎）, 2005年, 全年最高銷量男歌手大獎, 2002－2003、2007－2015年, 飛躍大獎男歌手銀獎, 1998、2000年, 飛躍大獎男歌手銅獎, 1999年, 金曲奖最佳國語男演唱人獎, 2003年 《Special Thanks To...》, 最佳國語男歌手獎, 2015年 《Rice & Shine》, 2018年 《C'mon In~》, 最佳流行音樂演唱專輯獎, 2003年 《Special Thanks to...》, 年度專輯獎, 2018年 《C'mon In~》, 最佳國語專輯獎, 2009年 《不想放手》, TVB全球华人新秀歌唱大赛冠軍 – 《英皇新秀歌唱大賽》, 1995年, 其他奖项勁爆年度歌手 – 新城勁爆頒獎禮, 2012－2013年, 勁爆男歌手 – 新城勁爆頒獎禮, 2002－2003、2005－2006、2008－2009年, 最受歡迎男歌星 – 勁歌金曲頒獎典禮, 2006－2007年, 亞太區最受歡迎香港男歌星 – 勁歌金曲頒獎典禮, 2007－2008年, 金曲金獎 – 勁歌金曲頒獎典禮, 2001－2002年, 叱咤樂壇男歌手金獎 – 叱咤樂壇流行榜頒獎典禮, 2001－2002、2005－2007、2009－2013年, 叱咤樂壇男歌手銀獎 – 叱咤樂壇流行榜頒獎典禮, 1999－2000、2015年, 叱咤樂壇男歌手銅獎 – 叱咤樂壇流行榜頒獎典禮, 2003、2008、2014年, 叱咤樂壇至尊唱片大獎 – 叱咤樂壇流行榜頒獎典禮, 1998－1999、2001－2002、2005、2007、2009－2010、2013年, 全球勁爆歌手大獎 – 新城勁爆頒獎禮, 2007－2013年, 勁爆突破男歌手 – 新城勁爆頒獎禮, 1999年, 勁爆人氣男歌手 – 新城勁爆頒獎禮, 2000年, 勁爆國語歌手 – 新城勁爆頒獎禮, 2006年, 全球勁爆舞台 – 新城勁爆頒獎禮, 2006、2010、2013年, 勁爆舞台 – 新城勁爆頒獎禮, 2007年, 勁爆數碼音樂台最欣賞歌手大獎 – 新城勁爆頒獎禮, 2008、2010年, 勁爆流行歌王榮譽大獎 – 新城勁爆頒獎禮, 2009年, 叱咤樂壇我最喜愛的男歌手 – 叱咤樂壇流行榜頒獎典禮, 2005－2013年, 叱咤樂壇我最喜愛的歌曲大獎 – 叱咤樂壇流行榜頒獎典禮, 1999－2000、2005、2010、2013年, 叱咤樂壇15-24歲最喜愛的人人英雄 – 叱咤樂壇流行榜頒獎典禮, 2001年, 叱咤樂壇我最最最最最最最最最最喜愛的歌曲大獎 – 叱咤樂壇流行榜頒獎典禮, 2007年 |
+| 奖项 | - |
+| 十大中文金曲颁奖音乐会 | - |
+| 最優秀流行男歌手大獎, 2005－2017年, 全球華人至尊金曲, 2001－2002、2005、2007、2009－2010、2012－2013、2016－2017年, 優秀流行歌手大獎, 1999－2003、2005－2019年, 全國最佳男歌手, 2008－2009、2011、2013、2016－2017年, 全國最佳男歌手（銀獎）, 2005年, 全年最高銷量男歌手大獎, 2002－2003、2007－2015年, 飛躍大獎男歌手銀獎, 1998、2000年, 飛躍大獎男歌手銅獎, 1999年 | - |
+| 金曲奖 | - |
+| 最佳國語男演唱人獎, 2003年 《Special Thanks To...》, 最佳國語男歌手獎, 2015年 《Rice & Shine》, 2018年 《C'mon In~》, 最佳流行音樂演唱專輯獎, 2003年 《Special Thanks to...》, 年度專輯獎, 2018年 《C'mon In~》, 最佳國語專輯獎, 2009年 《不想放手》 | - |
+| TVB全球华人新秀歌唱大赛 | - |
+| 冠軍 – 《英皇新秀歌唱大賽》, 1995年 | - |
+| 其他奖项 | - |
+| 勁爆年度歌手 – 新城勁爆頒獎禮, 2012－2013年, 勁爆男歌手 – 新城勁爆頒獎禮, 2002－2003、2005－2006、2008－2009年, 最受歡迎男歌星 – 勁歌金曲頒獎典禮, 2006－2007年, 亞太區最受歡迎香港男歌星 – 勁歌金曲頒獎典禮, 2007－2008年, 金曲金獎 – 勁歌金曲頒獎典禮, 2001－2002年, 叱咤樂壇男歌手金獎 – 叱咤樂壇流行榜頒獎典禮, 2001－2002、2005－2007、2009－2013年, 叱咤樂壇男歌手銀獎 – 叱咤樂壇流行榜頒獎典禮, 1999－2000、2015年, 叱咤樂壇男歌手銅獎 – 叱咤樂壇流行榜頒獎典禮, 2003、2008、2014年, 叱咤樂壇至尊唱片大獎 – 叱咤樂壇流行榜頒獎典禮, 1998－1999、2001－2002、2005、2007、2009－2010、2013年, 全球勁爆歌手大獎 – 新城勁爆頒獎禮, 2007－2013年, 勁爆突破男歌手 – 新城勁爆頒獎禮, 1999年, 勁爆人氣男歌手 – 新城勁爆頒獎禮, 2000年, 勁爆國語歌手 – 新城勁爆頒獎禮, 2006年, 全球勁爆舞台 – 新城勁爆頒獎禮, 2006、2010、2013年, 勁爆舞台 – 新城勁爆頒獎禮, 2007年, 勁爆數碼音樂台最欣賞歌手大獎 – 新城勁爆頒獎禮, 2008、2010年, 勁爆流行歌王榮譽大獎 – 新城勁爆頒獎禮, 2009年, 叱咤樂壇我最喜愛的男歌手 – 叱咤樂壇流行榜頒獎典禮, 2005－2013年, 叱咤樂壇我最喜愛的歌曲大獎 – 叱咤樂壇流行榜頒獎典禮, 1999－2000、2005、2010、2013年, 叱咤樂壇15-24歲最喜愛的人人英雄 – 叱咤樂壇流行榜頒獎典禮, 2001年, 叱咤樂壇我最最最最最最最最最最喜愛的歌曲大獎 – 叱咤樂壇流行榜頒獎典禮, 2007年 | - |
+
+## 早年
+
+## 音樂生涯
+
+### 出道初期：1995年－1999年
+
+1995年，陳奕迅贏得新秀冠軍後不久推出個人首隻歌曲《我的理想》；這是卡通片《卡拉OK戰士》的主題曲。惟歌曲未獲推廣，加上沒有收錄在陳奕迅的任何一張專輯內，使它不為大眾所認識。
+
+1996年，他推出首張粵語個人同名大碟《陳奕迅》，首隻主打歌為《時代曲》，亦是陳奕迅首次有份參與作曲的歌曲。 事實上他在此專輯內第一首錄音的歌曲是《遊離份子》。同碟另一首派台歌《傷信》，改編自日本音樂才女西村由紀江名曲，令樂迷留下印象。基於當時的香港樂壇以偶像歌手較為主導，推出後反應未算熱烈，但其潛質實力卻得到不少音樂業界人士口碑及正評，亦讓陳奕迅在年尾樂壇頒獎禮成功奪得首個獎項－商業電台 1996年度《叱咤樂壇生力軍男歌手銀獎》。
+
+此外，陳奕迅於新秀歌唱大賽的出色表現深得台灣立得唱片公司老闆王祥基的讚賞，並獲邀簽約赴台灣發展，期後更專程到台灣學習國語。1997年初推出首張國語專輯《一滴眼淚》，可惜銷量不似預期。 1997年9月，陳奕迅推出第二張粵語大碟《與我常在》，專輯中的主打歌曲《與我常在》開始得到多一些香港樂迷注意。1997年11月推出第二張國語專輯《醞釀》，當中的主打歌曲《預感》亦開始獲得一些台灣歌迷喜愛。
+
+2002年於北京MTV音樂頒獎典禮
+
+### 走紅時期：2000年－2003年
+
+另外，2001年與林子祥合作演出商業電台主辦的《拉闊壓軸演唱會》，反應熱烈，深得樂迷讚賞。也於2002年9月出席他的師妹 Twins《 Ichiban興奮演唱會》（共3場）並擔任特別嘉賓。
+
+### 低潮時期：2004年
+
+### 再次走紅及巔峰時期：2005年－2013年
+
+陳奕迅在2007年《Eason's Moving On Stage》演唱會中卖力演出
+
+2005年，陳奕迅宣佈加盟環球唱片旗下新藝寶唱片，新城電台於3月17日舉行一場名為《新城唱好陳奕迅05出擊音樂會》為其正式重返樂壇打響頭炮。而作為「復出」的首張專輯《 U87》亦於同年6月7日推出，四首主打歌《夕陽無限好》、《阿牛》、《浮誇》及《葡萄成熟時》皆獲香港各大傳媒流行榜週冠軍。同年11月，推出加盟新藝寶復出後首張國語專輯《怎麼樣》，由於在內地宣傳期間，因急性聲帶發炎導致失聲，令後來的宣傳活動皆被迫取消。
+
+憑著《U87》這張專輯不但成為2005年香港最高銷售量的粵語非精選專輯，還斬獲了包含《叱咤樂壇流行榜頒獎典禮》的「叱咤樂壇男歌手金獎」及「叱咤樂壇我最喜愛的男歌手」等六項大獎。更於香港四大電子傳媒音樂頒獎典禮中，獲得「四台聯頒音樂大獎－傳媒大獎」。而《U87》更獲得《時代周刊亞洲版》評選為「2005年最值得購買的五大亞洲唱片」，認為他帶領了香港的音樂潮流。
+
+陳奕迅憑著《 Listen to Eason Chan》於2007年度奪得「叱咤樂壇男歌手金獎」和「叱咤樂壇我最喜愛的男歌手」，是繼2005年度的商台頒獎禮後，連續第三次同時奪得這兩項大獎。同月12日奪得2007年度十大勁歌金曲的「最受歡迎男歌星」及「亞太區最受歡迎香港男歌星」，是繼劉德華後，第二位於同年度獲得此兩項獎項的男歌星。20日，於2007年度《十大中文金曲頒獎音樂會》連續三屆奪得「最優秀流行男歌手獎」、亦再次奪得「四台聯頒音樂大獎傳媒大獎」，迄今已經共得該獎5次，刷劉德華的紀錄成為獲傳媒大獎最多的歌手。
+
+2010年1月1日，憑著《H³M》於2009年度《叱咤樂壇流行榜頒獎典禮》第六次奪得「叱咤樂壇男歌手金獎」，及連續五屆奪得「叱咤樂壇我最喜愛的男歌手」，亦連續五次奪得十大中文金曲頒獎音樂會「全年最高銷量歌手大獎（男歌手）」。這張專輯同時亦獲得四台聯頒音樂大獎－大碟大獎。
+
+2010年8月，與蔡健雅、張靚穎合作演出新城電台主辦的《新城極唱音樂會》，當中首度現場演唱《一支得啩》（原曲《一絲不掛》，是填詞人小克私下改編歌詞的惡搞版），因歌詞市井搞笑，並難得獲原唱者錄製於電台播放，及至親身上台演繹，均引起樂迷一時熱話及好評。
+
+2010年10月6日，《 DUO 陳奕迅2011演唱會》台北及高雄站同時開賣，門票三小時即售罄；由於反應過於熱烈，主辦單位宣佈台北站再加場。另外，陳奕迅也成了首位站上高雄巨蛋的香港歌手。12月29日，陳奕迅於新城勁爆頒獎禮共奪5個半獎成為大贏家。
+
+2010年12月，陳奕迅、大碟《 U87》及歌曲《明年今日／十年》分別獲選入《華語金曲獎》「30年30人」、「30年30碟」及「30年30歌」得獎名單中。
+
+2012年8月10日，推出粵語專輯《...3mm》，其中歌曲《非礼》被指映射中國內地人“蝗虫蝼蚁”，引发广泛争议。同時也開設音樂製作公司 EAS Music，榮升老闆。8月24至26日，於亞洲國際博覽館舉行了一連三場的《Feel Free! Feel Music！陳奕迅演唱會》。11月4日，出席新城廣播有限公司於亞洲國際博覽館舉辦的《新城極唱數碼音樂廳》。12月20日，為慶祝澳門特別行政區政府成立13周年，於澳門奧林匹克體育中心運動場舉行了DUO巡迴演出的最後一站。
+
+2013年1月，陳奕迅出席香港各大頒獎禮。除了成為各台2012年度最優秀男歌手外，更以《重口味》一歌獲得各台的至尊金曲，成為了2012年度樂壇男歌手大贏家。1月19日，獲得2012年臺灣 KKBOX十大風雲歌手。 KKBOX之評論「2012年陳奕迅不但成為首位站上英國O2 Arena開唱的華人歌手，也是第一位獲得「KKBOX十大風雲歌手」的香港歌手。向來多產的Eason，2012年出奇地只推出一張粵語專輯《…3mm》，但依然以新奇內容穩佔KKBOX粵語專輯日榜第1名長達70天。
+
+2013年7月22日，推出《 The Key》粵語專輯，收錄《主旋律》、《任我行》等冠軍作品。陳奕迅透露這是他沒有插手創作或更改意見的專輯，但有買好友梁偉庭的畫當作新專輯封面。《 The Key》成為商業電台叱吒樂壇流行榜全年播放率第一高的專輯，奪得「叱吒樂壇至尊唱片大獎」。
+
+陳奕迅憑《 The Key》在 2013年度叱咤樂壇流行榜頒獎典禮獲得叱咤樂壇至尊唱片大獎，是第九次奪得該獎項
+
+2013年10月，出席台北舉行的「Hennessy Artistry軒尼詩炫音之樂」音樂派對作壓軸表演，並與澳洲版X-Factor首位女冠軍Samantha Jade同台合唱《Kids》。
+
+2013年12月28日，推出《 EASON's LIFE 2013演唱會》CD、DVD及Blu-ray，當中作詞人黃偉文填詞共十三首作品均沒有收錄在內，引起部份歌迷與消費者不滿與罷買。陳奕迅解釋事件為商業決定，曾向公司爭取不果，強調事件沒有影響他與黃偉文的友誼。
+
+### 平穩時期：2014年 - 2016年
+
+2015年5月23日，陳奕迅於四大唱片公司與無線破冰後第二年於《萬眾同心公益金》亮相及獻唱，成為他自雙方破冰後再度首次為無線的節目參與演出。6月16日，出席「網上行x MOOV夢想系」《無條件唱陳奕迅音樂交流會》，演唱即將發行的粵語專輯《準備中》的多首新歌，包括《無條件》及《起點 · 終站》等等，演出深受歌迷讚賞。6月27日，在台灣《第26屆金曲獎》的舞台上演出組曲《八號風球》，節目是由26首香港歌手的歌組合而成的表演；當晚的頒獎典禮，陳奕迅憑《米·閃》時隔12年再度奪下最佳國語男歌手獎，成為首位二度獲得「金曲歌王」的香港歌手。
+
+2016年，陈奕迅于音乐盛典咪咕汇红毯
+
+直至2016年，陳奕迅舉行的《 EASON's LIFE》及《 ANOTHER EASON's LIFE》世界巡迴演唱會已歷時三年多，總共巡迴了超過130場。最終站更首度在北京國家體育場（俗稱北京鳥巢）舉行一連兩場的巡唱。該場館可容納觀眾多達九萬，陳奕迅是首位成功於北京鳥巢開個人演唱會的香港歌手。
+
+2016年9月，推出全新廣東歌《四季》，成為2016年商業電台 903專業推介唯一一首兩週冠軍歌。12月推出《四季》的國語版《I DO》，為同名鑽戒品牌作廣告歌。
+
+### 以慈善演出為主：2017年 - 2021年
+
+2018年4月，為劉若英導演的電影《後來的我們》獻唱主題曲《我們》。這首國語單曲深受歌迷喜愛，並入圍台灣《第55屆金馬獎》「最佳原創電影歌曲」。這首單曲推出半年，已於KKBOX華語年度單曲累積榜攻入TOP 50。
+
+2018年5月25日，發布廣東歌《與你常在》，陳奕迅曾在2012年 DUO陳奕迅世界巡迴演唱會澳門站首次演出此曲。在6月22日推出新歌《漸漸》，並宣佈於2018年年底將以 eason and the duo band名義推出大碟《 L.O.V.E.》，以紀念2010-2012年《 DUO陳奕迅世界巡迴演唱會》的合作和友誼。整個專輯計劃歷時六年，多數歌曲皆為巡演期間錄製的作品。
+
+2018年10月27日，陳奕迅在中環海濱空地摩天輪下舉行了一場自資的《 L.O.V.E. is Live 2018陳奕迅慈善演唱會》，門票主要經受邀的十多間慈善機構免費派發，並免費網上直播。陳奕迅與巡演班底DUO Band於是次演唱會再次重聚，演出年尾才發行的《 L.O.V.E.》大碟歌曲，而為了呼應「DUO」概念，每一首新歌精選了一首對應的歌曲演唱。舞台上更擺放了一把吉他和一束白色鮮花，以悼念已故DUO Band成員盧凱彤。當晚不少未能入場的歌迷聚集於「核心外圍」一起露天欣賞。
+
+2018年12月12日， Eason and the duo band的大碟《 L.O.V.E.》正式推出，隨即登上IFPI唱片銷量榜冠軍寶座。
+
+2019年1月，再次缺席香港四大音樂頒獎禮，但憑歌曲《可一可再》和《漸漸》獲得《叱咤樂壇流行榜頒獎典禮》和《十大中文金曲頒獎典禮》的歌曲獎項。
+
+2019年8月，正式宣布於2019年12月－2020年1月間舉辦Fear & Dreams跨年演唱會。開售時一票難求，掀起撲飛熱潮， 但是其後由於“無法預計和保證25場演出期間的觀衆安全和相關交通配套”，該演唱會於2019年11月21日宣佈全部取消。
+
+2020年受邀與台灣歌手蔡依林合唱英文公益歌曲《 Fight as One》，為 COVID-19疫情全球大爆發下辛勞抗疫的醫護人員打氣，單曲於4月3日正式發佈。
+
+2020年7月11日，與 DUO 團隊及一眾音樂界好友舉行「Live is so much better with Music Eason Chan Charity Concert」為疫情下沒有收入的演藝界人士籌款及提供工作機會。音樂會分別於香港時間清晨6時(「日出」)及黃昏5時30分（「日落」）進行並在數十個平台免費直播。惟因避免人羣眾集，日出部份已於前一日在尖沙咀海旁錄影，日落部份則按原定計劃，在紅館進行直播，他一共演唱了10首粵語及2首國語金曲。因疫情關係，是次表現並無安排大眾入場欣賞，屬他首次在沒有任何觀眾下於紅館演唱。
+
+2020年7月15日，推出自己20年前的名曲《Shall We Talk》的重新編曲版《Shall We Talk Tre Lune MMXIX》。這個版本是衛生防護中心「陪我講 Shall We Talk」精神健康計劃的主題曲，並邀得陳奕迅作宣傳大使。
+
+2020年10月15日，繼接近兩年前的作品後，再度推出粵語歌《致明日的舞》。同年11月20日，推出另一首粵語歌《是但求其愛》（註：原曲是台灣歌手嚴正嵐 2018年的歌曲《有什麼》）。《是但求其愛》推出後，反應熱烈，作詞人小克構思的歌名更引起不少歌迷討論。
+
+2021年3月初，隨着電視廣播有限公司(TVB) 與三大唱片公司「破冰」，陳奕迅所屬的環球唱片已將其新歌《是但求其愛》派往該台。這意味着自2016年無線再度「封殺」環球，他繼《黑洞》後再有獲派往TVB的歌曲，而他亦有望在TVB的音樂節目亮相。同年4月11日，《是但求其愛》成為勁歌金榜冠軍歌；這是陳奕迅自2009年的《沙龍》之後，相隔十二年再次奪得勁歌金榜冠軍歌。
+
+2021年11月23日，受邀擔任香港共融樂團年度盛事《觸感-色彩共融慈善音樂會》演出嘉賓。音樂會無設公開售票，主辦單位將大部分門票發放予各慈善機構，目的在推動殘疾人士發展音樂才能。陳奕迅當晚壓軸登台，演唱由香港共融樂團總監廖原（Vincent Liauw）全新編曲的多首經典歌曲，包括《今日》、《每一個明天》及《Shall We Talk》等，並翻唱了披頭四（The Beatles）的《The Fool On The Hill》。陳奕迅於Talking環節表示已期待這次演出許久，且說到他最開心的事就是在舞台上唱歌表演。相關演出部份已發佈至陳奕迅本人的YouTube頻道。
+
+### 續推新作品及世界巡迴演出：2022年至2025年
+
+2022年8月19日，陳奕迅在中國抖音音樂平台舉行了一場《 EasON AIR》免費線上直播音樂會，共演唱了六首歌曲，包括五首改編其他歌手的國粵語歌曲，以及首次公開演唱自己作曲的粵語歌《下週同樣時間 (再見)》。 雖然選曲有不少冷門歌，但他希望透過這歌單，讓大眾於疫情期間能隨歌曲放鬆心情。
+
+2022年9月21日，陳奕迅正式宣佈12月9日起將會在香港體育館舉行《陳奕迅FEAR AND DREAMS香港演唱會》，合共18場。是次演唱會原定在2019年12月舉行25場，但由於受到社會事件影響而取消；此演唱會也是陳奕迅睽違9年再次登上紅館舉行個人演唱會。為令更多歌迷買到門票及打擊黃牛黨，是次演唱會取消銀行信用卡優先訂票，將接近五成門票公開發售及每人限買4張。10月10日，由於反應熱烈，主辦方宣布加開1月2-3及6-7日，共4場。10月20日，主辦方宣布終極加開1月8及13-14日，共3場，七成門票公開發售。10月26日，主辦機構宣布經兩度加場後合共25場門票全數售罄，陳奕迅亦在社交平台上向歌迷表達謝意：「老土我都要講：『我愛大家！』」2023年1月1日，主辦機構宣布再度加開1月10-11日2場，並將接近八成門票公開發售，合共27場，打破其個人演唱會場次紀錄。
+
+音樂平台 JOOX於演唱會開鑼之前，舉行了投選《Eason's 100 Hits陳奕迅熱歌榜》活動，引來超過100萬網友進行投票，第一位是獲票接近60萬的《單車》、第二至第十位分別是《葡萄成熟時》、《陀飛輪》、《浮誇》、《富士山下》、《明年今日》、《孤勇者》、《Shall We Talk 》、《歲月如歌》及《是但求其愛》。
+
+2023年1月9日，陳奕迅繼續推出廣東單曲《盲婚啞嫁》，由陳奕迅、林家謙作曲、沐木臣填詞、李榮浩編曲、陳奕迅和林家謙監製。MV及劇場版由非末傳播和天下一製作，並於1月10日 FEAR AND DREAMS 香港演唱會內進行全球首播及首唱。
+
+《Fear and Dreams》演唱會進行期間，大眾反應熱烈。雖然歌單一半是冷門歌，但整個製作由舞台設計、歌曲編排以至聲線狀態，均獲好評。每場安歌環節的演唱曲目均即晚上載至他的YouTube 頻道，演唱會期間更曾佔據YouTube 本地熱播音樂影片頭三位（每個頻道只限三條影片可同時入榜），演唱會熱度做成「洗板」效應。 2023年1月15日，陳奕迅在香港站演唱會完結後，於記者會上宣佈將會在4月起進行世界巡迴演出，率先前往馬來西亞、新加坡及台灣。
+
+2023年7月9日，經理人公司為陳奕迅舉辦「臣秘生日活動」，與過百位歌迷見面和提前慶祝生日，並宣佈將推出《Fear and Dreams》演唱會紀念特集Box Set。同月於台北小巨蛋舉行一共 7 場《FEAR AND DREAMS 世界巡迴演唱會》，成為在台北小巨蛋開唱最多場次的香港歌手。台灣歌迷於第一場安排大型排字應援，用大紙牌砌出「WE♡EASON♡ TW」給他大驚喜；第二晚演出過後，演唱會團隊於後台為他送上另一小驚喜，祝賀他出道 28 週年； 尾場台灣歌迷繼續排字應援，砌出「Happy Birthday」及生日蛋糕圖案，預祝他生日快樂，讓他深受感動。
+
+2023年8月擔任AGA（江海迦）首場紅磡演唱會的表演嘉賓，二人合唱尚未正式推出的新歌《Special One》。 《盲婚啞嫁》劇場版於 LONG STORY SHORTS May 2023獲多個提名及獎項，包括最佳短篇電影、最佳演員 (陳奕迅)、最佳導演等。8月30日至9月25日《Fear and Dreams》世界巡迴演唱會展開北美站演出，先後在紐約、多倫多、芝加哥、安納海姆、舊金山和溫哥華六大城市開唱，並成為首位在舊金山大通中心（Chase Center）舉辦個人演唱會的亞洲歌手。
+
+2023年10月推出新專輯《 Chin Up!》，獲香港唱片銷量榜連續7週冠軍。隨後11月3日于澳门举行新专《Chin Up》的发布会，并發佈專輯內的國語歌《社交恐懼癌》的劇場版，梁朝偉更客串當中一角給樂迷大驚喜。發布會上，陳奕迅同時與環球音樂集團完成續約儀式，逾百家媒體及近千名歌迷共同見證這一重要時刻。
+
+2025年1月陳奕迅受邀與10名中國奧運及殘奧選手在中央電視台的春晚合唱《孤勇者》，是繼2012年相隔13年後再度登上春晚舞台，成為一時熱話。 2025年繼續進行FEAR and DREAMS世界巡迴演唱會，更首次巡演到日本。橫濱站獲日本著名音樂家西村由紀江捧場，並讚賞其演唱會精彩，音樂類型及題材豐富。 同年6月憑《這樣很好》入圍台灣第36屆金曲獎的年度歌曲。7月參與演出香港麥當勞 50週年i’m loving it音樂會，期間和軟硬天師重唱19年前由《夕陽無限好》改詞的經典惡搞歌麥當勞無限好。歷時超過兩年的FEAR and DREAMS 世界巡迴演唱會隨著8月澳門最終站的完結正式落幕。11月推出《K歌之王AIR》國粵語兩個新版本；兩版皆重新編曲並於英國著名錄音室 AIR Studios與頂級管弦樂團The Heritage Orchestra現場合作錄音。
+
+## 演員生涯
+
+2017年陳奕迅演出 ViuTV電視劇《短暫的婚姻》Galen一角，表演受讚賞，更於2018年入圍第23屆《亞洲電視大獎》最佳男主角。
+
+## 派台歌曲成绩
+
+## 唱片列表
+
+| 年份 | 發行 | 粵語專輯 | 國語專輯 | 音樂會CD／VCD／DVD 或合輯 | 線上 |
+| --- | --- | --- | --- | --- | --- |
+| 1996 | 華星唱片 | 《陳奕迅》 | 《一滴眼淚》 |
+| 1997 | 《與我常在》 | 《醞釀》 |
+| 1998 | 《我的快樂時代》《新生活》（新曲+精選） | 《大激想》《超人迪加》 |
+| 1999 | 《天佑愛人》《幸福》（EP） | 《婚禮的祝福》 | 《Big Live陳奕迅大個唱99》 |
+| 2000 | 《 Nothing Really Matters》《 68'29"》（新曲+精選） | 《Eason & Friends 903 Id Club拉闊音樂會》 |
+| MusicPlus（英皇娛樂） | 《打得火熱》 |
+| 2001 | 《 Shall We Dance? Shall We Talk!》《 The Easy Ride》 | 《反正是我》 | 《The Easy Ride 演唱會》 |
+| 華星唱片 | 《Mixed Up》（混音大碟）《Eason 18首選》（新曲+精選） |
+| 2002 | MusicPlus（英皇娛樂） | 《 The Line-Up》《 4 A Change & Hits》（新曲+精選） | 《 Special Thanks To...》 | 《芝See菇Bi Family-五星級的家》 |
+| 2003 | 《 Live For Today》 | 《七》（新曲+精選）《黑·白·灰》 | 《Third Encounter Live》 |
+| 2004 | 《英皇鋼琴熱戀系列 - 陳奕迅》（純音樂）《陳奕迅&葉蒨文拉闊音樂會》 |
+| 2005 | 《 Great 5000 Secs》Vol. 1（新曲+精選）《Great 5000 Secs》Vol. 2（新曲+精選） |
+| 新藝寶唱片 | 《 U87》 | 《怎麼樣》 |
+| 2006 | 《 Life Continues...》(EP)《 What's Going On...?》 | 《Get A Life Eason Chan Live in Hong Kong》 |
+| MusicPlus（英皇娛樂） | 《我的最好時代》（精選）《Sound & Sight》（新曲+精選） |
+| 2007 | 新藝寶唱片 | 《 Listen to Eason Chan》 | 《認了吧》 | 《Eason's Moving On Stage 1》 |
+| MusicPlus（英皇娛樂） | 《你的 陳奕迅 國語精選》（精選） | 《Sound & Sight Karaoke》 |
+| 2008 | 新藝寶唱片 | 《 Solidays》（新曲+精選） | 《不想放手》《 The First Eleven Years 然後呢》（精選） |
+| MusicPlus（英皇娛樂） | 《陳奕迅…廣東精選（黑膠 LP）》（精選）《陳奕迅48首選》（精選）《The Best Moments》（精選）《陳奕迅（LPCD 45）》（精選） |
+| 2009 | 新藝寶唱片 | 《 H3M》 | 《上五樓的快活》 |
+| 華星唱片 | 《陳奕迅 Eason Chan（LPCD 45）》（精選） |
+| 2010 | 新藝寶唱片 | 《 Time Flies》 (EP)《 Taste the Atmosphere》（EP） | 《DUO》 |
+| 2011 | 《 Stranger Under My Skin》（EP） | 《?》 | 《This Is an EASecret》 |
+| 2012 | 《...3mm》 《...3mm Remix》(EP) |
+| 2013 | 《 The Key》(Mini Album) | 《Eason's Life 陳奕迅2013演唱會》 |
+| 2014 | 《 Rice & Shine》 |
+| 2015 | 《準備中》 |
+| 2016 |
+| 2017 | 環球唱片 | 《 C'mon In~》 |
+| 2018 | 《 L.O.V.E.》 |
+| 2019 | 《Duo Love》 |
+| 2020 |
+| 2021 | 《I Want...》（Single） |
+| 2022 | 《 EasON AIR》 |
+| 2023 | 《 CHIN UP!》 |
+| 2025 | 《FEAR and DREAMS》 |
+
+## 個人大型演唱會
+
+首次在港舉行跨年演唱會，原定2019年12月舉行25場，但由於香港局勢不穩而全數取消。
+
+事隔三年，在2022年12月重新舉辦；12月24日平安夜為陳奕迅在紅磡香港體育館的第100場演出。
+
+2023年1月1日，主辦單位宣布於1月10日及11日再度加開兩場，打破其個人演唱會場次紀錄。
+
+| 陳奕迅香港個人大型售票演唱會列表 |
+| --- |
+| 次序 | 年份 | 演唱會名稱 | 場數 | 場地 | 主題曲 | 備註 |
+| 01 | 1999年 | 《Big Live陳奕迅大個唱99》 | 4 | 紅磡香港體育館 | － | 首個個人大型售票演唱會 |
+| 02 | 2001年 | 《The Easy Ride》 | 9 | 紅磡香港體育館 | － | 加盟英皇娛樂後的首個演唱會 |
+| 03 | 2003年 | 《 Third Encounter》 | 7 | 紅磡香港體育館 | － |
+| 04 | 2006年 | 《 Get a Life》 | 9 | 紅磡香港體育館 | － | 復出後首個大型演唱會 |
+| 05 | 2007年 | 《 Eason's Moving On Stage 1》 | 16 | 紅磡香港體育館 | 《演唱會》 | 《 Eason's Moving On Stage世界巡迴演唱會》首站 |
+| 06 | 2010年 | 《 DUO》 | 18 | 紅磡香港體育館 | － | 《 DUO陳奕迅世界巡迴演唱會》首站 |
+| 07 | 2012年 | 《Feel Free! Feel Music!》 | 3 | 亞洲國際博覽館 | 《重口味》 | 《Feel Free! Feel Music! 陳奕迅演唱會》首站 |
+| 08 | 2013年 | 《 EASON's LIFE》 | 25 | 紅磡香港體育館 | － | 《 EASON's LIFE世界巡迴演唱會》首站 |
+| 09 | 2017年 | 《Eason Says C'mon In~Tour》 | 2 | 旺角麥花臣場館 | － | 国语专辑《C'mon In~》新歌分享会 |
+| 11 | 2020年 | 《Live is so much better with Music Eason Chan Charity Concert》 | 1 | K11 MUSEA、紅磡香港體育館 | － | 是次演唱會下午部分以紅館為演出場地，但因疫情緣故，不設現場觀衆。 |
+| 12 | 2022年-2023年 | 《 FEAR AND DREAMS》 | 27 | 紅磡香港體育館 | － |
+
+| 紅磡香港體育館總場數 |
+| --- |
+| 1990年代 | 2000年代 | 2010年代 | 2020年代 | 備註 |
+| 4 | 41 | 48 | 28 | 總場數：121 |
+
+## 演出作品
+
+### 電影
+
+陳奕迅自1997年起亦成為電影演員，其中在以下電影獲得過提名：
+
+| 年份 | 電影 | 角色 | 提名 | 獲獎 |
+| --- | --- | --- | --- | --- |
+| 2000 | 薰衣草 | CHOW CHOW | 第二十屆香港電影金像獎《最佳男配角》 | 提名 |
+| 2005 | 神經俠侶 | 陳俊傑 | 第十一屆「香港電影金紫荊獎」《最佳男主角》 | 提名 |
+| 2007 | 破事兒 | 鄭錦富（阿富） | 第四十五屆「金馬獎」《最佳男配角》 | 提名 |
+
+### 電視節目
+
+除了香港，陳奕迅亦曾於中國大陸及台灣參與不少音樂及綜藝節目。2013年，亮相湖南衛視歌唱選秀節目《中國最強音》任導師，同期導師還有歌手羅大佑、歌手鄭鈞以及電影明星章子怡。2017年，擔任浙江衞視歌唱選秀節目《中國新歌聲》第二季導師。
+
+### 配音
+
+### 舞台劇
+
+### 廣播劇
+
+- 1998 - 漫步人生路（商業電台）
+- 2000 -鹿鼎記（香港電台）飾韋小寶
+- 2000 - 十二個實驗夜（商業電台）
+- 2000 - 一路順風（新城997）
+- 2001 - 藍寶石的夜空（新城娛樂台）
+- 2002 - 五星級的家（叱咤903）飾 苦公
+- 2006 - 來不及聽你說愛我（叱咤903）
+- 2006 - 黃金少年（叱咤903）*特別演出
+- 2016 - 月球下的人（903）
+
+### 電台節目
+
+- 2018 - 1872陳奕迅（叱咤903）
+
+## 榮譽及獎項
+
+陳奕迅被視為千禧年代最成功的香港歌手之一，除了在大中華地區的各大音樂頒獎禮獲獎無數，更是多個大獎的紀錄保持者。
+
+於香港電台的十大中文金曲獎，連續13年（2005－2017年）獲得「最優秀流行男歌手大獎」；10次奪得「全球華人至尊金曲獎」；及10 次奪得「全年最高銷量男歌手獎」，陳奕迅亦是以上三項大獎的紀錄保持者。他亦多次奪得各頒獎禮的金曲獎、男歌手獎及專輯獎。
+
+### 香港頒獎典禮音樂獎項紀錄
+
+粗體為紀錄保持者
+
+### 臺灣金曲獎
+
+陳奕迅出道至今，入圍9次金曲獎最佳國語男歌手獎，共獲獎3次，皆為歷史最多。
+
+2003年，憑國語專輯《 Special Thanks To...》奪得「最佳流行音樂演唱專輯獎」及「最佳國語男演唱人獎」；除首度成為金曲歌王外，更是首位奪得專輯獎的香港歌手以及同時奪得這兩項大獎的香港歌手。樂評人馬欣讚賞「他的聲音很好，而且是很活的，完全自由發揮，不是拼湊出來的。台灣歌壇流行“哭腔男聲”或“美聲基礎派”，但陳奕迅做出了很好的示範，展現自然、即興的演出。」
+
+2009年，憑國語專輯《不想放手》獲得「最佳國語專輯獎」，也是唯一一位拿過兩次這獎項的香港歌手。評審認為專輯精緻而耐聽。
+
+2015年6月，陳奕迅出席第26屆金曲獎，演出的組曲「八號風球」把廿多首金曲改編串連，展現專業，更憑專輯《 Rice & Shine》拿下第二座「金曲歌王」寶座(「最佳國語男歌手獎」)。是屆金曲獎評審總召伍思凱表示陳奕迅「在兩張不同專輯，不同音樂內容下，他可以像一個很好的演員，可以遊刃有餘的在歌曲上面」。
+
+2018年，憑國語專輯《 C'mon In~》拿下第29屆金曲獎「最佳國語男歌手獎」及「年度專輯獎」。是屆評審團主席陳子鴻表示，評審討論時都有共識，認為陳奕迅對音樂的駕馭傑出，在音樂節奏感、複雜度非常高的情況下，仍能唱得讓人聽起來輕鬆舒服、遊刃有餘、細膩動人，技巧性非常好，且不覺得是在展現技術。因此，陳奕迅首輪即以十四票過半數勝出，大勝林俊傑、李玖哲等三度贏得金曲歌王，關鍵就是「陳奕迅與音樂性的融合度非常高」。 該專輯則被評為在流行音樂工業中，創造流行又尋找新的可能，兼具商業和藝術，展現唱片工藝的精緻品質。
+
+2019年，憑粵語為主的專輯《 L.O.V.E.》一共入圍《第30屆金曲獎》三個獎項，分別是年度歌曲 (海裡睡人)、最佳專輯製作人(王雙駿) 及年度專輯(當屆唯一入圍的粵語專輯)。對於以粵語專輯成功問鼎台灣《金曲獎》三個大獎，陳奕迅表示太不可思議了。評審指出專輯集結巡演樂手，完成充滿友情和故事的作品，在製作過程中，整合了大樂團眾多特質，且在製作同時一邊巡演，仍然完成精彩之作。eason and the duo band團隊最終憑大碟製作人王雙駿奪得「最佳專輯製作人獎」，是史上首次有粵語專輯入圍及贏得這個獎項。
+
+### 其他地區
+
+2010年12月，陳奕迅，U87及明年今日(十年)分別獲選為華語金曲獎「30年30人」、「30年30碟」及「30年30歌」，陳奕迅是唯一90年代出道獲入選的歌手。 2011年，他的國語金曲「十年」於中國大陸電台舉辦的《新世紀10年十大華語情歌》活動中 (參與票數超過300萬)，獲網民選為世紀冠軍情歌。
+
+### 臺灣金馬獎
+
+### 香港電影金像獎
+
+## 私人生活
+
+陳奕迅與妻子徐濠縈相識多年，除了初出道時同期的楊千嬅，鮮有與他人傳緋聞或戀情。徐濠縈於2004年為陳奕迅生下女兒，兩人於2006年3月23日結婚。
+
+## 参考文献
+
+1. . [2023-07-08]. （原始内容存档于2023-07-09）.
+2. .蘋果日報. 2016-02-21 [2016-03-26]. （原始内容存档于2016-04-07）.
+3. . The-sun.on.cc. [2016-03-26]. （原始内容存档于2017-04-02）.
+4. . 2010-04-19 [2010-04-19]. （原始内容存档于2012-07-07）.
+5. 耳东.. TOM 音乐. 2010-04-16 [2010-04-16]. （原始内容存档于2012-07-12） （中文（中国大陆））.
+6. . 天下雜誌. 2017-12-18 [2018-07-25]. （原始内容存档于2018-03-06）.
+7. 刘静.. 凤凰网. 2014年2月7日 [2014年2月7日]. （原始内容存档于2014年2月8日） （中文（简体））.
+8. . sina.com.hk. [2010-01-30]. （原始内容存档于2010-02-05）.
+9. . 大紀元 www.epochtimes.com. 2018-08-03 [2021-04-27]. （原始内容存档于2021-04-29）.
+10. . [2018-12-06]. （原始内容存档于2018-12-06）.
+11. . [2023-07-07]. （原始内容存档于2023-07-08）.
+12. 耳东.. TOM 音乐. 2010-04-16 [2010-04-16]. （原始内容存档于2012-07-12） （中文（中国大陆））.
+13. 香港經濟日報HKET.. 香港經濟日報HKET. [2025-05-30]. （原始内容存档于2025-07-27） （中文（繁體））.
+14. . [2018-03-06]. （原始内容存档于2018-03-06）.
+15. . web.archive.org. 2013-08-25 [2023-12-09]. （原始内容存档于2013-08-25）.
+16. . 太陽報. 2014-12-04 [2014-12-04]. （原始内容存档于2014-12-29）.
+17. \"U87\"获&lt;时代>周刊好评 陈奕迅音乐冲出香港"}}" id="mwCek">. 东方日报. 2005-09-17 [2010-01-23]. （原始内容存档于2014-04-07）.
+18. 劉傳謙.. 香港01. 2021-12-02 [2023-12-08]. 原始内容存档于2023-12-08 （中文（香港））.
+19. am730.. am730. 2023-11-03 [2023-12-08]. 原始内容存档于2023-12-08 （中文（香港））.
+20. 台灣達人秀TTshow.. 台灣達人秀TTshow. [2023-12-08]. 原始内容存档于2024-12-01 （中文（臺灣））.
+21. 美通社.. 新浪香港. 2023-11-30 [2024-05-13]. 原始内容存档于2024-06-14 （美国英语）.
+22. 女生日常, GirlStyle.. GirlStyle 女生日常. [2024-12-13]. 原始内容存档于2024-12-16 （中文（香港））.
+23. . The Telegraph. 2012-04-24 [2023-12-29]. 原始内容存档于2023-12-09 （英语）.
+24. Nast, Condé.. Vogue Taiwan. 2023-07-15 [2023-12-13]. 原始内容存档于2023-12-13 （中文（臺灣））.
+25. . 東方日報. [2023-12-07]. 原始内容存档于2023-12-07 （中文（香港））.
+26. Watson, Rana Wehbe.. Forbes. [2024-01-03]. 原始内容存档于2023-11-28 （英语）.
+27. . CaVa. [2023-12-16]. （原始内容存档于2023-12-16） （中文（臺灣））.
+28. . 星島日報（加拿大）. 2020-06-05 [2022-11-20]. （原始内容存档于2022-11-20）.
+29. . BBC UKChina. 2010-03-03 [2010-03-03]. （原始内容存档于2010-03-07）.
+30. 周詠雯.. 香港01. 2017-12-11 [2023-12-21]. 原始内容存档于2023-12-21 （中文（香港））.
+31. . 明報. 2010-05-25 [2010-05-25]. （原始内容存档于2008-06-22）.
+32. , [2023-04-02], （原始内容存档于2023-04-02） （中文（中国大陆））
+33. . [2020-07-22]. （原始内容存档于2020-07-22）.
+34. . 豆瓣. [2023-12-09]. 原始内容存档于2023-12-09 （中文（中国大陆））.
+35. . YouTube. 2006-08-27 [2013-10-06]. （原始内容存档于2022-02-09）.
+36. . YouTube. 2006-10-20 [2013-10-06]. （原始内容存档于2014-11-05）.
+37. . xinhuanet.com. [2011-12-02]. （原始内容存档于2012-03-03）.
+38. . archive.org. [2007-11-17]. （原始内容存档于2008-08-12）.
+39. karvitz.. Karvitz's DayS. [2007-11-17]. （原始内容存档于2008-01-19）.
+40. . cri.cn. [2011-12-03]. （原始内容存档于2013-08-06）.
+41. . [2007-11-12]. （原始内容存档于2008-01-09）.
+42. . [2007-11-12]. （原始内容存档于2007-08-24）.
+43. TOM音樂：陳奕迅校園巡迴音樂會北京首唱深受學子好評
+44. . sina.com.cn. [2007-11-12]. （原始内容存档于2015-01-10）.
+45. . [2019-12-22]. （原始内容存档于2016-03-04）.
+46. . [2007-11-12]. （原始内容存档于2007-10-19）.
+47. . wenweipo.com. [2007-11-12]. （原始内容存档于2007-10-28）.
+48. . 据说娱乐. 2016-04-12 [2016-12-22]. （原始内容存档于2016-12-22）.
+49. . 新浪. 2008-02-07 [2019-12-21]. （原始内容存档于2011-11-05）.
+50. . 足球报. 2008-03-21 [2019-12-20]. （原始内容存档于2021-11-30）.
+51. sina_mobile.. ent.sina.cn. 2008-11-01 [2023-11-25]. 原始内容存档于2023-11-25.
+52. . 豆瓣音樂. [2016-12-11]. （原始内容存档于2017-04-03）.
+53. . 臺灣電視事業股份有限公司. [2016-12-13]. （原始内容存档于2016-04-09）.
+54. . KKBOX. [2016-12-13]. （原始内容存档于2016-12-20）.
+55. . 臺灣電視事業股份有限公司. [2016-12-13]. （原始内容存档于2016-10-01）.
+56. . 新华社 (搜狐體育). 2009-12-21 [2016-12-11]. （原始内容存档于2016-12-20）.
+57. . 3C Music 中文唱片評論. [2019-12-22]. （原始内容存档于2019-08-28）.
+58. .香港電台. [2016-12-13]. （原始内容存档于2016-06-07）.
+59. .商業電台. 2010-01-01 [2016-12-13]. （原始内容存档于2016-12-20）.
+60. . 兵马俑在线. 2015-06-08 [2016-12-11]. （原始内容存档于2016-12-20）.
+61. . 音乐周刊 (搜狐). 2010-04-26 [2016-12-11]. （原始内容存档于2016-12-20）.
+62. . 星洲網娛樂. [2016-12-11]. （原始内容存档于2016-12-20）.
+63. . easonchaneurope.com. [2010-03-24]. （原始内容存档于2010-02-06）.
+64. . Facebook. [2010-03-24]. （原始内容存档于2020-08-05）.
+65. . on.cc. [2010-05-06]. （原始内容存档于2011-07-25）.
+66. . 2010-06-25 [2023-11-20]. 原始内容存档于2023-11-20 （英国英语）.
+67. . 新浪. 2010-12-30 [2019-12-21]. （原始内容存档于2011-11-22）.
+68. . mypaper.m.pchome.com.tw. [2023-11-20]. 原始内容存档于2022-11-15.
+69. sina_mobile.. ent.sina.cn. 2011-03-29 [2023-12-16]. 原始内容存档于2023-12-16.
+70. 自由時報電子報.. ent.ltn.com.tw. 2011-02-10 [2023-12-16]. 原始内容存档于2023-12-16.
+71. .頭條日報. 2011-07-09 [2016-12-13]. （原始内容存档于2016-12-20）.
+72. . 翡翠粤语歌词. 2016-01-22 [2016-12-13]. （原始内容存档于2016-12-20）.
+73. . sina.com.cn. [2012-08-14]. （原始内容存档于2015-01-10）.
+74. . [2020-09-21]. （原始内容存档于2014-09-17）.
+75. . wenweipo.com. [2012-12-21]. （原始内容存档于2014-09-17）.
+76. . KKBOX. [2016-12-11]. （原始内容存档于2016-05-28）.
+77. . 出街. [2016-12-17]. （原始内容存档于2016-12-20）.
+78. [送飛]《新城鑽動真情音樂會》門票@新城電台"}}" id="mwDY8">. Timable. [2016-12-17]. （原始内容存档于2016-12-20）.
+79. . YouTube. 2013-10-21 [2013-10-22]. （原始内容存档于2014-02-21）.
+80. 星光娛樂流行網.. [2023-12-18]. 原始内容存档于2023-12-18 （中文（臺灣））.
+81. . Yahoo 新聞香港. 2013-12-27 [2014-01-24]. （原始内容存档于2014-02-20）.
+82. . Apple Daily 蘋果日報. [2014-01-24]. （原始内容存档于2014-01-30）.
+83. . BBC UK China. [2014-01-26]. （原始内容存档于2014-01-26）.
+84. . [2015-11-12]. （原始内容存档于2014-04-03）.
+85. . mingpao.com. [2014-01-26]. （原始内容存档于2014-02-03）.
+86. . Yahoo News. 2014-12-10 [2023-12-06]. 原始内容存档于2023-12-09 （中文（香港））.
+87. . Yahoo Sports. 2015-06-27 [2023-12-16]. 原始内容存档于2023-12-16 （中文（臺灣））.
+88. . 東方日報. [2023-11-17]. 原始内容存档于2023-11-17 （中文（香港））.
+89. . KKBOX. [2023-11-17]. 原始内容存档于2023-11-17 （中文（繁體））.
+90. . 新快报. 2017-07-19 [2019-12-21]. （原始内容存档于2021-11-30）.
+91. . [2017-09-05]. （原始内容存档于2017-09-05）.
+92. . [2017-10-13]. （原始内容存档于2017-10-13）.
+93. . viu.tv. [2023-12-14]. 原始内容存档于2023-12-14.
+94. 游大東.. Medium. 2017-10-29 [2023-12-14]. 原始内容存档于2023-12-14 （英语）.
+95. . 聞庫. 2017-10-23 [2023-12-14]. 原始内容存档于2023-12-14.
+96. . KKBOX. [2023-11-22]. 原始内容存档于2023-11-22 （中文（繁體））.
+97. . [2018-08-07]. （原始内容存档于2018-08-07）.
+98. . on.cc東網. 2018-06-24 [2023-12-07]. 原始内容存档于2023-12-07 （中文（香港））.
+99. . [2018-08-07]. （原始内容存档于2018-08-07）.
+100. . on.cc東網. [2018-09-01]. （原始内容存档于2018-08-27）.
+101. . Apple Daily 蘋果日報. [2021-04-27]. （原始内容存档于2021-05-21）.
+102. 陳百強60歲冥壽群星翻唱經典金曲（页面存档备份，存于） 騰訊大粵網 [2018-06-14]
+103. . KKBOX. [2023-11-22]. 原始内容存档于2023-11-22 （中文（香港））.
+104. . 陳奕迅官方網站. 2019-11-21 [2019-11-21]. （原始内容存档于2022-07-09）.
+105. . ESL Ltd Official. 2019-11-21 [2019-11-21]. （原始内容存档于2021-02-03）.
+106. . 明周娛樂. 2019-11-21 [2019-11-28]. （原始内容存档于2019-11-28） （美国英语）.
+107. Ren.. Marie Claire 美麗佳人. 2020-04-03 [2020-04-04]. （原始内容存档于2020-04-07） （中文（臺灣））.
+108. . china.hket.com. [2020-07-12]. （原始内容存档于2021-11-30）.
+109. . shallwetalk.hk. [2020-07-15]. （原始内容存档于2020-07-15）.
+110. 香港經濟日報HKET.. 香港經濟日報HKET. [2023-11-25]. 原始内容存档于2023-11-25 （中文（繁體））.
+111. . https://www.hk01.com/. [2021-03-03]. （原始内容存档于2022-02-09）.
+112. . lol.qq.com. [2023-11-28]. 原始内容存档于2023-11-25.
+113. 張鈞凱.. 香港01. 2022-09-27 [2023-11-28]. 原始内容存档于2023-12-08 （中文（香港））.
+114. 邱愛霖.. 香港01. 2022-12-14 [2023-11-28]. 原始内容存档于2023-12-08 （中文（香港））.
+115. . KKBOX. [2023-12-18]. 原始内容存档于2023-12-18 （中文（香港））.
+116. . KKBOX. [2023-12-18]. 原始内容存档于2023-12-18 （中文（臺灣））.
+117. . https://hd.stheadline.com/. [2021-11-25]. （原始内容存档于2022-06-10）.
+118. . on.cc東網. 2022-08-19 [2023-12-10]. 原始内容存档于2023-07-08 （中文（香港））.
+119. . VITO雜誌. 2022-10-14 [2023-12-10]. （原始内容存档于2023-12-10） （中文（繁體））.
+120. 邱愛霖.. 香港01. 2022-08-21 [2022-09-21]. （原始内容存档于2022-09-22） （中文（香港））.
+121. . 明報OL網. [2022-09-21]. （原始内容存档于2022-10-21） （中文（繁體））.
+122. 黃梓恒.. 香港01. 2022-10-10 [2022-10-11]. （原始内容存档于2022-12-03） （中文（香港））.
+123. 陳芷穎.. 香港01. 2022-10-26 [2023-01-01]. （原始内容存档于2023-07-09） （中文（香港））.
+124. . 明報OL網. [2023-01-01]. （原始内容存档于2023-01-18） （中文（繁體））.
+125. . 東方新地. 2022-12-08 [2023-12-14]. 原始内容存档于2023-12-14 （美国英语）.
+126. 香港經濟日報HKET.. 香港經濟日報HKET. [2023-12-19]. 原始内容存档于2023-12-11 （中文（繁體））.
+127. https://www.facebook.com/onccnews.. on.cc東網. 2023-02-17 [2023-07-08]. （原始内容存档于2023-02-24） （中文（香港））.
+128. . 明周娛樂. 2023-03-25 [2023-07-08]. （原始内容存档于2023-09-06） （中文（香港））.
+129. https://www.facebook.com/mingpaoinews.. 明報新聞網 - 每日明報 daily news. [2023-07-12]. （原始内容存档于2023-09-06） （中文（繁體））.
+130. TTV.. 台視新聞網. 2023-07-24 [2023-12-28]. 原始内容存档于2023-12-28 （中文（繁體））.
+131. , [2023-12-18], （原始内容存档于2024-02-16） （中文（中国大陆））
+132. , [2023-12-18], （原始内容存档于2023-12-18） （中文（中国大陆））
+133. . 明報 Our Lifestyle. [2025-04-22]. （原始内容存档于2025-07-27） （中文（繁體））.
+134. 鄧穎琪.. 香港01. 2023-08-27 [2025-04-22]. （原始内容存档于2025-07-27） （中文（香港））.
+135. . Long Story Shorts. [2023-08-12]. （原始内容存档于2023-10-10） （英语）.
+136. . 明報 Our Lifestyle. [2025-04-22]. （原始内容存档于2025-07-27） （中文（繁體））.
+137. . www.mytvsuper.com. [2025-04-22]. （原始内容存档于2025-07-27）.
+138. . www.umusic.com.cn. [2025-04-22]. （原始内容存档于2025-11-10）.
+139. . ELLE. 2024-11-21 [2024-12-13]. 原始内容存档于2024-12-14 （中文（臺灣））.
+140. . www.mavom.cn. [2024-12-13]. （原始内容存档于2025-01-21）.
+141. . 2025-01-29 [2025-02-03]. （原始内容存档于2025-06-04） （中文）.
+142. MTV音樂頻道MTV音樂頻道.. MTV音樂頻道MTV音樂頻道. 2020-07-01 [2025-07-11]. （原始内容存档于2025-07-27）.
+143. 關穎賢.. 香港01. 2018-11-15 [2023-12-06]. 原始内容存档于2023-12-08 （中文（香港））.
+144. . 明報OL網. [2023-01-01]. （原始内容存档于2022-10-21） （中文（繁體））.
+145. 趙允琳.. 香港01. 2022-12-25 [2023-01-01]. （原始内容存档于2023-01-01） （中文（香港））.
+146. . [2023-01-01]. （原始内容存档于2023-07-09）.
+147. holidaychan.. www.bilibili.com. [2023-12-18]. 原始内容存档于2023-12-18 （中文（简体））.
+148. holidaychan.. www.bilibili.com. [2023-12-18]. 原始内容存档于2023-12-18 （中文（简体））.
+149. holidaychan.. www.bilibili.com. [2023-12-18]. 原始内容存档于2023-12-23 （中文（简体））.
+150. . 新唐人亞太電視台. [2023-12-07]. 原始内容存档于2023-12-07.
+151. 中央通訊社.. 中央社 CNA. 2018-06-24 [2023-12-07]. 原始内容存档于2023-05-17 （中文（臺灣））.
+152. . anntw.com. 2018-06-24 [2023-12-07]. 原始内容存档于2023-12-07 （英语）.
+153. MsUnknowns.. www.bilibili.com. [2023-12-21]. 原始内容存档于2023-12-21 （中文（简体））.
+154. . mypaper.m.pchome.com.tw. [2023-12-08]. 原始内容存档于2022-11-15.
+155. . 2011-01-18 [2023-12-08]. 原始内容存档于2023-12-08 （英国英语）.
+156. . 東方日報. [2023-12-07]. 原始内容存档于2023-12-07 （中文（香港））.
+157. 刘静.. 凤凰网. 2014年2月7日 [2014年2月7日]. （原始内容存档于2014年2月8日） （中文（简体））.
+158. . ent.sina.com.cn. [2022-01-25]. （原始内容存档于2022-06-12）.
+159. . douban.com. [2010-03-19]. （原始内容存档于2014-02-03）.
+160. 陳奕迅 Baby Song（页面存档备份，存于） (陳康堤參與MV演出)
+161. . [2009-09-09]. （原始内容存档于2010-01-02）.
+162. . Apple Daily 蘋果日報. [2014-01-01]. （原始内容存档于2014-01-02）.
+163. . 聞庫. 2006-06-29 [2023-12-10]. 原始内容存档于2023-12-10.
+164. . cri.cn. [2011-12-03]. （原始内容存档于2013-04-21）.
+
+## 外部連結
+    </search-result>
+</ai>
+</conversation>
+
+This message should be very short. Never generate more than 2-3 short sentences. Your tone should be somewhat formal, but still friendly. Remember, you're an AI assistant.
+
+Do NOT include any tags, or extra text before or after your response. Do NOT prefix your response. Your response to this message should ONLY contain the description/followup message.

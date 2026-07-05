@@ -1,4 +1,3 @@
-import { ChatAnthropic } from "@langchain/anthropic";
 import {
   type LangGraphRunnableConfig,
   StateGraph,
@@ -11,7 +10,7 @@ import {
 import { Reflections } from "@opencanvas/shared/types";
 import { REFLECT_SYSTEM_PROMPT, REFLECT_USER_PROMPT } from "./prompts";
 import { z } from "zod";
-import { ensureStoreInConfig, formatReflections } from "@/utils";
+import { ensureStoreInConfig, formatReflections, getModelFromConfig } from "@/utils";
 import {
   getArtifactContent,
   isArtifactMarkdownContent,
@@ -47,10 +46,10 @@ export const reflect = async (
     }),
   };
 
-  const model = new ChatAnthropic({
-    model: "claude-3-5-sonnet-20240620",
+  const model = (await getModelFromConfig(config, {
     temperature: 0,
-  }).bindTools([generateReflectionTool], {
+    isToolCalling: true,
+  })).bindTools([generateReflectionTool], {
     tool_choice: "generate_reflections",
   });
 

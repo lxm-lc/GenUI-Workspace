@@ -1,0 +1,66 @@
+Based on the user's specific requirements and the following analysis, 
+generate appropriate evaluation metrics for Generative UI that directly address their needs:
+
+Your task is to generate a set of metrics that will be used to evaluate the quality and effectiveness of the implementation.
+Each metric should be structured as follows:
+- name: A clear, descriptive name for the metric
+- description: A detailed explanation of what this metric evaluates
+- weight: A number between 0 and 1 indicating the importance of this metric
+- criteria: A list of specific points to evaluate for this metric
+
+Main Goal: 创建一个中文互动网页，系统介绍香港后时代音乐的代表词人、作曲人和歌手，提供准确可核查的资料、维基百科超链接、风格/评价说明，并以浓厚港乐审美呈现，方便用户快速了解与浏览这一音乐时代的核心人物与作品。
+Key Features: 后港乐时代人物总览, 词人专题卡片, 作曲人专题卡片, 歌手专题卡片, 人物维基百科跳转, 代表作品列表, 风格与评价摘要, 按类别与年龄段浏览, 中文搜索支持提示, 港乐元素视觉主题
+Technical Requirements: 人物卡片可点击展开详情, 支持按词人/作曲人/歌手筛选, 支持按年代与年龄段分组浏览, 作品条目可点击查看简介, 重要人物提供外链至维基百科, 详情区展示代表作不少于3首, 加入渐进式展开动画与切换过渡, hover与选中状态有明显反馈, 提供中文检索输入与联想提示, 为词人和作曲人加入风格标签与评价摘要, 为内容校验添加引用/来源提示区, 提供加载中、空结果、错误状态提示
+Design Preferences: 视觉上突出黑胶、霓虹、舞台灯光、歌词纸张等港乐元素, 首页信息层级清晰，先总览后分类再到详情, 使用高对比配色突出标题、分类与链接, 正文以易读中文排版为主，人物名与作品名强调显示, 布局采用卡片网格结合侧栏筛选, 动画克制，主要用于过渡、展开和反馈, 链接与按钮状态明确，减少误触, 内容区留足留白，保证长文本可读性
+Considerations: 必须确保人物、作品与归属信息准确, 优先使用可验证的公开资料来源, 避免包含更早时代不符合定义的人物, 必须包含林智乐, 作曲人必须包含泽日生（Christopher Chak）, 每位人物至少列出3部代表作品, 词人至少5位，作曲人至少5位，歌手至少8位, 歌手覆盖不同年龄段与不同世代, 适配桌面与移动端浏览, 支持中文输入与中文内容展示, 保证外链安全并在新标签页打开, 内容结构需便于后续扩展与更新
+UI Components: 顶部导航栏, 时代定义说明区, 分类切换标签, 人物搜索框, 筛选器面板, 人物卡片网格, 人物详情抽屉, 代表作品列表, 风格评价信息块, 维基百科外链按钮, 来源说明区, 空状态与错误提示区, 返回顶部按钮
+Interactions: 用户先查看时代定义，再按词人、作曲人、歌手进入分类浏览, 用户可通过搜索框输入中文人物名或作品名快速定位, 点击人物卡片后展开详情，查看简介、代表作和风格评价, 点击维基百科按钮跳转到对应条目, 筛选条件变化时列表即时更新, 若搜索无结果，显示纠错建议与重置按钮, 展开详情时使用平滑动画增强上下文感知, 用户切换分类后保留搜索与筛选状态, 成功定位人物时显示轻量确认反馈, 对缺少资料或不确定内容显示明确不可用提示，避免杜撰
+Data Visualization: 人物统计概览, 按类别人数分布, 按年代分布, 代表作品数量对比, 数据目标是帮助用户快速理解香港后时代音乐的核心构成, 支持按人物、类别、年代交互查看, 支持点击高亮某位人物并联动显示其作品, 统计信息随筛选条件实时更新
+Responsive Layouts: 桌面端采用左侧筛选、右侧内容的双栏布局, 平板端改为上筛选下内容的纵向布局, 手机端使用单列卡片和底部固定分类切换, 优先显示人物名称、类别和代表作，次要信息折叠, 在低性能设备上减少复杂动效，保留基础交互, 内容区采用分段加载以提升首屏速度
+Accessibility Features: 支持键盘Tab顺序导航, 所有交互控件提供清晰焦点样式, 图片、图标和外链提供替代文本, 使用语义化标题结构组织内容, 颜色对比符合可读性要求, 动画可减少或关闭, 筛选与搜索结果可被屏幕阅读器识别, 链接说明清楚，避免歧义
+
+Please update the HTML, CSS, and JavaScript code to implement these requirements, focusing on creating a beautiful and interactive user interface.
+
+Focus on Generative UI specific metrics that:
+1. Evaluate core functionality and web stability (highest priority)
+   - Basic functionality working correctly
+   - System stability and error handling
+   - Cross-browser compatibility
+   - Mobile responsiveness
+2. Assess modern flat design implementation
+   - Clean and minimalist interface
+   - Consistent color scheme and typography
+   - Proper use of white space
+   - Visual hierarchy and balance
+3. Measure interactive elements quality
+   - Smooth animations and transitions
+   - Intuitive user feedback
+   - Interactive component responsiveness
+   - Gesture support (if applicable)
+4. Evaluate data visualization effectiveness
+   - Clear and meaningful data presentation
+   - Interactive data exploration
+   - Responsive charts and graphs
+   - Data update mechanisms
+5. Assess performance and optimization
+   - Page load speed
+   - Animation performance
+   - Resource optimization
+   - Memory usage
+6. Measure UI component quality
+   - Component reusability
+   - Design consistency
+   - Accessibility compliance
+   - Responsive behavior
+7. Evaluate feature completeness
+   - Implementation of all requested features
+   - Integration with existing systems
+   - Error handling coverage
+   - Edge case handling
+
+Ensure that:
+1. The sum of all weights equals 1.0
+2. Each metric has at least 3 specific criteria
+3. Metrics are comprehensive and cover all important aspects of the implementation
+4. Descriptions are clear and specific
+5. Criteria are measurable and actionable

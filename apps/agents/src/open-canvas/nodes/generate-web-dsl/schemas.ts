@@ -16,7 +16,7 @@ export const webDSLSchema = z.object({
     })).optional().describe("Global or page-level state variables that can be used and modified by elements and events. These define the dynamic aspects of the UI."),
     elements: z.array(z.object({
         id: z.string().describe("Unique identifier for the element. Use descriptive camelCase or kebab-case (e.g., 'loginFormButton', 'user-profile-card'). This ID is referenced by events and parentId."),
-        parentId: z.string().optional().describe("ID of the parent element, if any. Omit for root elements. Must match an existing element 'id'."),
+        parentId: z.string().nullable().optional().describe("ID of the parent element, if any. Omit for root elements. Must match an existing element 'id'."),
         elementType: z.string().describe("Element type. Use standard HTML tags (e.g., 'div', 'button', 'input', 'img', 'a', 'span', 'ul', 'form', 'section') or conceptual custom component names (e.g., 'productCard', 'navigationBar', 'userProfile', 'dataGrid', 'accordion', 'tabGroup', 'carousel', 'timeline')."),
         content: z.string().optional().describe("The ACTUAL, specific displayable text content or label for the element (e.g., 'Submit Application', 'Welcome to Quantum Explorer!', 'What is superposition?'). For images, this can be a detailed caption if not using 'alt' in attributes. AVOID generic placeholders like 'Sample Text' or 'Description here' - be specific and provide real content. For container elements (like 'div', 'section'), this field might be omitted if content is provided by child elements or structured list properties like 'navItems', 'listItems', etc."),
         className: z.array(z.string()).optional().describe("Array of Tailwind CSS utility classes for styling. E.g., ['text-blue-500', 'font-bold', 'p-4', 'bg-red-100']."),
@@ -32,7 +32,7 @@ export const webDSLSchema = z.object({
             width: z.string().optional().describe("CSS width property (e.g., '100%', '300px', 'w-1/2')."),
             height: z.string().optional().describe("CSS height property (e.g., '100vh', '200px', 'h-full')."),
         }).optional().describe("Positioning and layout information using CSS properties. Tailwind CSS classes in 'className' field are often preferred for styling."),
-        functionality: z.string().describe("Description of the element's purpose or function from a user's perspective. E.g., 'Allows the user to submit their credentials' or 'Displays the product image and allows adding to cart'. Be specific about what the user can achieve with this element."),
+        functionality: z.string().optional().describe("Description of the element's purpose or function from a user's perspective. E.g., 'Allows the user to submit their credentials' or 'Displays the product image and allows adding to cart'. Be specific about what the user can achieve with this element."),
         attributes: z.object({
             href: z.string().optional().describe("URL for anchor (<a>) elements."),
             src: z.string().optional().describe("Source URL for image (<img>), video, or other media elements. MUST be a specific, valid URL (e.g., 'https://example.com/images/hero.jpg') or a descriptive placeholder URL (e.g., 'https://placehold.co/600x400?text=Quantum+Simulation+Screenshot'). Avoid generic values."),

@@ -1,5 +1,4 @@
 import { LangGraphRunnableConfig } from "@langchain/langgraph";
-import { ChatOpenAI } from "@langchain/openai";
 import {
     OpenCanvasGraphAnnotation,
 } from "../../state";
@@ -14,7 +13,6 @@ import {
 } from "./utils";
 import { EVALUATION_PROMPT, EVALUATION_METRICS_PROMPT } from "../../prompts";
 import { z } from "zod";
-import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import { SimpleLLMLogger, extractSystemPrompt, extractUserPrompt, extractOutputContent, extractRequestInfo } from "@/open-canvas/utils/llm-logger";
 
 export interface ArticleEvaluation {
@@ -34,13 +32,16 @@ export const evaluateArtifact = async (
     config: LangGraphRunnableConfig
 ): Promise<ArticleEvaluation | null> => {
     const requestInfo = extractRequestInfo(config);
-    const model = new ChatOpenAI({
-        modelName: "gpt-4o",
+    const model = await getModelFromConfig(config, {
         temperature: 0.2,
+        isToolCalling: true,
     });
 
     // Use the same model for metrics
-    const metricsModel = await getModelFromConfig(config);
+    const metricsModel = await getModelFromConfig(config, {
+        temperature: 0,
+        isToolCalling: true,
+    });
 
     const { recentHumanMessage } = validateState(state);
 

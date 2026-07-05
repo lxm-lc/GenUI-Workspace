@@ -32,10 +32,8 @@ import {
 import { ArticleEvaluation, evaluateArtifact } from "./evaluation";
 import { VALIDATION_HTML_PROMPT } from "@/open-canvas/prompts";
 import { OC_WEB_SEARCH_RESULTS_MESSAGE_KEY } from "@opencanvas/shared/constants";
-import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import { SimpleLLMLogger, extractSystemPrompt, extractUserPrompt, extractOutputContent, extractRequestInfo } from "@/open-canvas/utils/llm-logger";
 
-const SMALL_MODEL_NAME = "gemini-2.5-flash";
 const MAX_PAGE_COUNT = 3;
 const MAX_ITERATIONS = 5;
 const MIN_ACCEPTABLE_SCORE = 90;
@@ -379,11 +377,8 @@ export const rewriteArtifact = async (
 
   const { modelName } = getModelConfig(config);
   const model = await getModelFromConfig(config);
-  const smallModel = new ChatGoogleGenerativeAI({
-    model: SMALL_MODEL_NAME,
+  const smallModel = await getModelFromConfig(config, {
     temperature: 0.2,
-  }).withConfig({
-    runName: "rewrite_artifact_model_call",
   });
 
   const memoriesAsString = await getFormattedReflections(config);

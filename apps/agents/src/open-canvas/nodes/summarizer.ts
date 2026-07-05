@@ -20,6 +20,12 @@ export async function summarizer(
       messages: state._messages,
       threadId: config.configurable.thread_id,
     },
+    config: {
+      configurable: {
+        customModelName: config.configurable?.customModelName,
+        modelConfig: config.configurable?.modelConfig,
+      },
+    },
   });
 
   return {};

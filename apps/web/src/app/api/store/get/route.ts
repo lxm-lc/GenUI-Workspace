@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Client } from "@langchain/langgraph-sdk";
-import { LANGGRAPH_API_URL } from "@/constants";
 import { verifyUserAuthenticated } from "../../../../lib/supabase/verify_user_server";
+import { getLangGraphApiUrl } from "@/lib/langgraph-api";
 
 export async function POST(req: NextRequest) {
   try {
@@ -15,10 +15,11 @@ export async function POST(req: NextRequest) {
   }
 
   const { namespace, key } = await req.json();
+  const apiUrl = await getLangGraphApiUrl();
 
   const lgClient = new Client({
     apiKey: process.env.LANGCHAIN_API_KEY,
-    apiUrl: LANGGRAPH_API_URL,
+    apiUrl,
   });
 
   try {

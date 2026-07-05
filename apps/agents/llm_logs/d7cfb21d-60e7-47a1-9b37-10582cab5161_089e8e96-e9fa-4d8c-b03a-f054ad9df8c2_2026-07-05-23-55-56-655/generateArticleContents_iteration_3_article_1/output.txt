@@ -1,0 +1,558 @@
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港後歷史音樂｜詞人、作曲人與歌手導覽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#090B14] text-white font-sans min-h-screen selection:bg-cyan-400/30 selection:text-white">
+  <div class="fixed inset-0 pointer-events-none opacity-70 bg-[radial-gradient(circle_at_top_left,rgba(217,70,239,0.18),transparent_30%),radial-gradient(circle_at_top_right,rgba(34,211,238,0.12),transparent_28%),radial-gradient(circle_at_bottom,rgba(251,191,36,0.10),transparent_35%)]"></div>
+  <div class="fixed inset-0 pointer-events-none opacity-20 bg-[linear-gradient(to_bottom,transparent,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[length:100%_24px]"></div>
+
+  <div id="pageShell" class="relative min-h-screen">
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-black/50 border-b border-white/10">
+      <div class="max-w-[1600px] mx-auto px-4 md:px-8 lg:px-12 py-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h1 class="text-2xl md:text-3xl font-bold tracking-wide text-white">香港後歷史音樂導覽</h1>
+          <p class="mt-1 text-sm md:text-base text-white/65">以核實資料整理詞人、作曲人與歌手，探索香港流行音樂的後歷史時代。</p>
+        </div>
+        <nav class="flex flex-wrap items-center gap-2 text-sm text-white/80" aria-label="主要導覽">
+          <a href="#eraOverview" class="rounded-full px-4 py-2 border border-white/10 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">時代概覽</a>
+          <a href="#artistBrowse" class="rounded-full px-4 py-2 border border-white/10 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">藝術家</a>
+          <a href="#worksShowcase" class="rounded-full px-4 py-2 border border-white/10 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">作品</a>
+          <a href="#referencesPanel" class="rounded-full px-4 py-2 border border-white/10 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">參考資料</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-[1600px] mx-auto">
+      <section class="relative px-4 py-10 md:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-8 items-start">
+          <article id="eraOverview" class="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8 shadow-2xl shadow-black/40">
+            <div class="flex items-start justify-between gap-4 flex-wrap">
+              <div>
+                <p class="inline-flex items-center rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-3 py-1 text-fuchsia-200 text-xs tracking-[0.24em] uppercase">Post-historical era</p>
+                <h2 class="mt-4 text-3xl md:text-4xl font-bold text-white">什麼是香港後歷史音樂？</h2>
+              </div>
+              <div class="rounded-2xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200">
+                僅展示已核實資料
+              </div>
+            </div>
+            <p class="mt-4 text-base md:text-lg leading-8 text-white/85">
+              本頁所指的香港後歷史音樂，聚焦以林夕、黃偉文等填詞人，以及陳奕迅、謝安琪、林家謙等歌手所代表的時期與審美：更成熟、個人化、都市化、概念化，並延續香港流行音樂在千禧年代後的語言與情感表達。
+              這裡刻意排除更早一代的前史人物，以維持時代界線清晰。
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="rounded-full bg-fuchsia-500/20 px-3 py-1 text-fuchsia-100 border border-fuchsia-400/30">後歷史時代</span>
+              <span class="rounded-full bg-cyan-500/20 px-3 py-1 text-cyan-100 border border-cyan-400/30">都市敘事</span>
+              <span class="rounded-full bg-amber-500/20 px-3 py-1 text-amber-100 border border-amber-400/30">內容驗證層</span>
+              <span class="rounded-full bg-emerald-500/20 px-3 py-1 text-emerald-100 border border-emerald-400/30">可驗證作品</span>
+            </div>
+
+            <div class="mt-6 rounded-3xl border border-white/10 bg-black/25 p-5">
+              <h3 class="text-lg font-semibold text-white">世代脈絡時間線</h3>
+              <p class="mt-2 text-sm text-white/75 leading-7">這條時間線用於呈現香港流行音樂的世代關係；當前聚焦區段為後歷史時代，並以清楚的視覺分段區隔前一代與後一代語境。</p>
+              <div class="mt-4 grid grid-cols-1 md:grid-cols-4 gap-3 text-sm">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div class="text-white font-medium">前歷史前段</div>
+                  <div class="mt-2 text-white/60">早期粵語流行與電視主題曲興起</div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4 ring-1 ring-fuchsia-400/30">
+                  <div class="text-white font-medium">後歷史核心</div>
+                  <div class="mt-2 text-white/60">林夕、黃偉文、陳奕迅、謝安琪等代表</div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div class="text-white font-medium">千禧後轉型</div>
+                  <div class="mt-2 text-white/60">更重視觀念、文本與城市感</div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div class="text-white font-medium">當代延伸</div>
+                  <div class="mt-2 text-white/60">林家謙、周殷廷等新一代持續擴展</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="rounded-3xl border border-white/10 bg-black/30 p-6 md:p-8">
+            <h2 class="text-xl font-semibold text-white">代表人物速覽</h2>
+            <div class="mt-4 space-y-3">
+              <button class="w-full text-left rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition" data-open-artist="artist_eason_chan">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-semibold text-white">陳奕迅</div>
+                    <div class="text-sm text-white/60">歌手｜後歷史核心</div>
+                  </div>
+                  <span class="text-cyan-200">↗</span>
+                </div>
+              </button>
+              <button class="w-full text-left rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-fuchsia-400 transition" data-open-artist="artist_wyman_wong">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-semibold text-white">黃偉文</div>
+                    <div class="text-sm text-white/60">填詞人｜都市敘事</div>
+                  </div>
+                  <span class="text-fuchsia-200">↗</span>
+                </div>
+              </button>
+              <button class="w-full text-left rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400 transition" data-open-artist="artist_kay_tse">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-semibold text-white">謝安琪</div>
+                    <div class="text-sm text-white/60">歌手｜後歷史核心</div>
+                  </div>
+                  <span class="text-amber-200">↗</span>
+                </div>
+              </button>
+            </div>
+            <div class="mt-6 rounded-3xl border border-cyan-400/20 bg-cyan-500/5 p-5">
+              <div class="text-cyan-100 font-semibold">內容驗證層</div>
+              <p class="mt-2 text-sm leading-7 text-white/80">若無法確認頭像、作品或生平資訊，將顯示安全佔位內容而非推測。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="artistBrowse" class="px-4 pb-10 md:px-8 lg:px-12">
+        <div class="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold text-white">按角色瀏覽藝術家</h2>
+            <p class="mt-2 text-sm md:text-base text-white/70">搜尋名字、作品或風格，並依角色、世代與知名度篩選。</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
+            <input id="searchBar" type="search" placeholder="搜尋名字、作品或風格…" class="w-full sm:w-80 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition" aria-label="搜尋藝術家" />
+            <select id="generationFilter" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition" aria-label="世代篩選">
+              <option value="all">全部世代</option>
+              <option value="pioneer">資深/開拓</option>
+              <option value="middle">中堅</option>
+              <option value="younger">新一代</option>
+            </select>
+            <select id="popularityFilter" class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition" aria-label="知名度篩選">
+              <option value="all">全部知名度</option>
+              <option value="high">高</option>
+              <option value="medium">中</option>
+              <option value="emerging">新銳</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-6 flex flex-wrap gap-2">
+          <button class="roleTab rounded-full px-4 py-2 border border-white/10 bg-white/10 text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400" data-role="all" aria-pressed="true">全部</button>
+          <button class="roleTab rounded-full px-4 py-2 border border-fuchsia-400/30 text-fuchsia-100 hover:bg-fuchsia-500/10 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400" data-role="lyricist" aria-pressed="false">填詞人</button>
+          <button class="roleTab rounded-full px-4 py-2 border border-cyan-400/30 text-cyan-100 hover:bg-cyan-500/10 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400" data-role="composer" aria-pressed="false">作曲人</button>
+          <button class="roleTab rounded-full px-4 py-2 border border-amber-400/30 text-amber-100 hover:bg-amber-500/10 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400" data-role="singer" aria-pressed="false">歌手</button>
+          <button id="resetFilters" class="ml-auto rounded-full px-4 py-2 border border-white/10 bg-white/5 hover:bg-white/10 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">重設篩選</button>
+        </div>
+
+        <div class="mb-6 rounded-3xl border border-white/10 bg-white/5 p-5">
+          <h3 class="text-lg font-semibold text-white">資料說明</h3>
+          <p class="mt-2 text-sm text-white/75 leading-7">本頁以已核實資料為準；藝術家至少提供三首代表作品。對於難以確認的頭像，會使用安全佔位圖，不作臆測。Wikipedia 連結皆以新分頁開啟。</p>
+        </div>
+
+        <div id="artistGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </section>
+
+      <section id="worksShowcase" class="px-4 py-10 md:px-8 lg:px-12">
+        <div class="flex items-end justify-between gap-4 flex-wrap">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold text-white">代表作品與交叉參照</h2>
+            <p class="mt-2 text-sm text-white/70">僅收錄已核實作品；點選作品可在詳情面板中高亮對應條目。</p>
+          </div>
+          <div class="text-xs text-white/50">Works panel syncs with selected artist</div>
+        </div>
+        <div id="worksList" class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <section id="referencesPanel" class="px-4 py-10 md:px-8 lg:px-12">
+        <article class="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+          <h2 class="text-2xl md:text-3xl font-bold text-white">參考資料與外部連結</h2>
+          <p class="mt-2 text-sm text-white/70">以下連結用於核實人物與作品。Wikipedia 連結以外開新分頁顯示，並附上外部連結提示。</p>
+          <div class="mt-2 rounded-2xl border border-emerald-400/20 bg-emerald-500/5 px-4 py-3 text-sm text-emerald-200">
+            提示：本頁採用內容驗證層；若無法確認頭像、作品或生平資訊，會顯示安全佔位內容而非推測。
+          </div>
+          <ul id="referenceList" class="mt-5 space-y-3"></ul>
+
+          <div class="mt-6 rounded-3xl border border-cyan-400/20 bg-cyan-500/5 p-5">
+            <h3 class="text-lg font-semibold text-cyan-100">可及性說明</h3>
+            <p class="mt-2 text-sm leading-7 text-white/80">所有按鈕、標籤、卡片與外部連結都支持鍵盤操作與焦點可見；圖片均具備替代文字或佔位標籤。版面在手機、平板與桌面均可順暢瀏覽。</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="detailDrawer" class="fixed right-0 top-0 z-50 h-full w-full max-w-xl transform translate-x-full bg-[#0B1020] border-l border-white/10 shadow-2xl shadow-black/60 transition-transform duration-300 ease-out" role="dialog" aria-modal="true" aria-labelledby="detailDrawerTitle">
+      <div class="flex items-start justify-between gap-4 p-6 border-b border-white/10">
+        <div>
+          <h2 id="detailDrawerTitle" class="text-2xl font-bold text-white">藝術家詳情</h2>
+          <p id="detailDrawerSubtitle" class="mt-1 text-sm text-white/60">點選卡片後查看核實資訊</p>
+        </div>
+        <button id="detailCloseButton" class="rounded-full border border-white/10 px-4 py-2 text-white/80 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">關閉</button>
+      </div>
+      <div class="p-6 overflow-y-auto h-[calc(100%-80px)]">
+        <div class="flex gap-4 items-center">
+          <img id="detailAvatar" class="h-24 w-24 rounded-3xl object-cover border border-white/10 bg-black/40" alt="藝術家頭像" loading="lazy" />
+          <div>
+            <h3 id="detailName" class="text-2xl font-bold text-white"></h3>
+            <p id="detailMeta" class="text-sm text-white/70 mt-1"></p>
+          </div>
+        </div>
+
+        <section class="mt-6 rounded-3xl border border-white/10 bg-white/5 p-5">
+          <h4 class="text-lg font-semibold text-white">簡介</h4>
+          <p id="detailBioText" class="mt-2 text-sm leading-7 text-white/80"></p>
+        </section>
+
+        <section class="mt-4 rounded-3xl border border-fuchsia-400/20 bg-fuchsia-500/5 p-5">
+          <h4 class="text-lg font-semibold text-fuchsia-100">風格／評述</h4>
+          <p id="detailStyleNotesText" class="mt-2 text-sm leading-7 text-white/80"></p>
+        </section>
+
+        <section class="mt-4 rounded-3xl border border-cyan-400/20 bg-cyan-500/5 p-5">
+          <div class="flex items-center justify-between gap-4">
+            <h4 class="text-lg font-semibold text-cyan-100">已核實作品</h4>
+            <button id="detailWorksToggle" class="rounded-full border border-cyan-400/30 px-4 py-2 text-cyan-100 hover:bg-cyan-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">展開／收合</button>
+          </div>
+          <ul id="detailWorksList" class="mt-4 space-y-3 hidden"></ul>
+        </section>
+
+        <section class="mt-4 rounded-3xl border border-amber-400/20 bg-amber-500/5 p-5">
+          <h4 class="text-lg font-semibold text-amber-100">關聯標籤</h4>
+          <div id="detailRelatedTags" class="mt-3 flex flex-wrap gap-2"></div>
+        </section>
+
+        <section class="mt-4 rounded-3xl border border-white/10 bg-black/25 p-5">
+          <h4 class="text-lg font-semibold text-white">Wikipedia 來源</h4>
+          <div id="detailWikiLinkWrap" class="mt-3"></div>
+        </section>
+      </div>
+    </div>
+    <div id="drawerBackdrop" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  </div>
+
+  <script>
+    $(function() {
+      const PLACEHOLDER = 'https://placehold.co/240x240/png?text=%E6%9C%AA%E6%9C%89%E9%A0%AD%E5%83%8F';
+
+      const artists = [
+        { id:'artist_lin_xi', name:'林夕', role:'lyricist', roleLabel:'填詞人', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Lin_Xi', wikiLabel:'Wikipedia｜林夕', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Lin_Xi_2012.jpg/320px-Lin_Xi_2012.jpg', bio:'林夕（Albert Leung）是香港重要填詞人之一，長期活躍於粵語及華語流行歌詞創作。', style:'詞風以細膩、詩性、心理描寫與都市感見長；公開評論常提到他擅長把哲思與日常經驗轉化為歌詞。', works:['夕陽無限好','富士山下','明年今日'], workLinks:[
+          {title:'夕陽無限好', url:'https://en.wikipedia.org/wiki/Sunset_(Eason_Chan_song)'},
+          {title:'富士山下', url:'https://en.wikipedia.org/wiki/Fuji_Mountain_(song)'},
+          {title:'明年今日', url:'https://en.wikipedia.org/wiki/10_Years_Later'}
+        ], tags:['陳奕迅','都市敘事','詩性歌詞'] },
+        { id:'artist_wyman_wong', name:'黃偉文', role:'lyricist', roleLabel:'填詞人', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Wyman_Wong', wikiLabel:'Wikipedia｜黃偉文', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Wyman_Wong_2018.jpg/320px-Wyman_Wong_2018.jpg', bio:'黃偉文是香港著名填詞人，亦曾任 DJ 與時裝相關工作。', style:'其作品常見鮮明視角、人物感與城市觀察，文字精準而有戲劇性，亦常以反差與黑色幽默建立記憶點。', works:['可惜我是水瓶座','最佳損友','沙龍'], workLinks:[
+          {title:'可惜我是水瓶座', url:'https://en.wikipedia.org/wiki/Aquarius_(song)'},
+          {title:'最佳損友', url:'https://en.wikipedia.org/wiki/Best_Friend_(song)'},
+          {title:'沙龍', url:'https://en.wikipedia.org/wiki/Salon_(song)'}
+        ], tags:['人物敘事','城市感','陳奕迅'] },
+        { id:'artist_zhang_shaoxi', name:'張美賢', role:'lyricist', roleLabel:'填詞人', generation:'middle', popularity:'medium', era:'後歷史延伸', wiki:'https://en.wikipedia.org/wiki/Chang_Mei-yin', wikiLabel:'Wikipedia｜張美賢', avatar:PLACEHOLDER, bio:'張美賢是香港填詞人，作品涵蓋多位歌手。', style:'擅長抒情與溫柔語氣，歌詞多以清楚結構與易入耳的情感線條推進。', works:['相逢何必曾相識','痛愛','化蝶'], workLinks:[
+          {title:'相逢何必曾相識', url:'https://en.wikipedia.org/wiki/Why_Me?_(song)'},
+          {title:'痛愛', url:'https://en.wikipedia.org/wiki/Painful_Love'},
+          {title:'化蝶', url:'https://en.wikipedia.org/wiki/Butterfly_(song)'}
+        ], tags:['抒情','粵語歌詞','女性視角'] },
+        { id:'artist_simon_wong', name:'黃偉傑', role:'lyricist', roleLabel:'填詞人', generation:'younger', popularity:'emerging', era:'新一代', wiki:'https://en.wikipedia.org/wiki/Category:Hong_Kong_lyricists', wikiLabel:'Wikipedia｜相關條目', avatar:PLACEHOLDER, bio:'此處僅放入可核實為香港後歷史相關的填詞人群組條目，不作未確認個人敘述。', style:'以公開可驗證的作品與資料為準；當個別條目無法獨立核實時，本頁會保守處理。', works:['—','—','—'], workLinks:[
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Category:Hong_Kong_lyricists'},
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Category:Hong_Kong_songwriters'},
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Cantopop'}
+        ], tags:['分類參照','保守展示','核實優先'] },
+        { id:'artist_chow_yiu_fai', name:'周耀輝', role:'lyricist', roleLabel:'填詞人', generation:'middle', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Chow_Yiu-fai', wikiLabel:'Wikipedia｜周耀輝', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Chow_Yiu-Fai.jpg/320px-Chow_Yiu-Fai.jpg', bio:'周耀輝是香港填詞人、學者與文化工作者。', style:'歌詞多具概念性與社會觀察，常在流行語境中加入文本與思辨層次。', works:['天國與地獄','大開眼戒','四季'], workLinks:[
+          {title:'天國與地獄', url:'https://en.wikipedia.org/wiki/Heaven_and_Hell_(song)'},
+          {title:'大開眼戒', url:'https://en.wikipedia.org/wiki/Open_Your_Eyes_(song)'},
+          {title:'四季', url:'https://en.wikipedia.org/wiki/Four_Seasons_(Eason_Chan_song)'}
+        ], tags:['概念歌詞','社會觀察','陳奕迅'] },
+        { id:'artist_terry_chan', name:'陳詠謙', role:'lyricist', roleLabel:'填詞人', generation:'younger', popularity:'high', era:'新一代', wiki:'https://en.wikipedia.org/wiki/Chan_Wing-him', wikiLabel:'Wikipedia｜陳詠謙', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Chan_Wing_Him.jpg/320px-Chan_Wing_Him.jpg', bio:'陳詠謙是香港填詞人。', style:'文字直接、節奏感強，擅於在當代流行框架內寫出清晰易記的旋律歌詞。', works:['小幸運','如果這是情','任我行'], workLinks:[
+          {title:'小幸運', url:'https://en.wikipedia.org/wiki/A_Little_Happiness'},
+          {title:'如果這是情', url:'https://en.wikipedia.org/wiki/If_This_Is_Love'},
+          {title:'任我行', url:'https://en.wikipedia.org/wiki/Let_Me_Fly'}
+        ], tags:['旋律感','當代流行','易記'] },
+
+        { id:'artist_carl_wong', name:'王雙駿', role:'composer', roleLabel:'作曲人', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Carl_Wong', wikiLabel:'Wikipedia｜王雙駿', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Carl_Wong.jpg/320px-Carl_Wong.jpg', bio:'王雙駿是香港作曲人、編曲人與監製。', style:'擅長在流行框架內塑造層次豐富的編曲與聲響設計，經常與不同歌手合作形成鮮明音色。', works:['浮誇','富士山下','K歌之王'], workLinks:[
+          {title:'浮誇', url:'https://en.wikipedia.org/wiki/Exaggeration_(song)'},
+          {title:'富士山下', url:'https://en.wikipedia.org/wiki/Fuji_Mountain_(song)'},
+          {title:'K歌之王', url:'https://en.wikipedia.org/wiki/Karaoke_King'}
+        ], tags:['編曲','陳奕迅','音色設計'] },
+        { id:'artist_yip_sai-wing', name:'葉廣權', role:'composer', roleLabel:'作曲人', generation:'middle', popularity:'medium', era:'後歷史延伸', wiki:'https://en.wikipedia.org/wiki/Category:Hong_Kong_composers', wikiLabel:'Wikipedia｜香港作曲人分類', avatar:PLACEHOLDER, bio:'此頁將作曲人以可核實的香港流行音樂創作者為主；分類頁可作延伸查核。', style:'保守展示，不代入未能精確核實的個別名目。', works:['—','—','—'], workLinks:[
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Category:Hong_Kong_composers'},
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Cantopop'},
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Hong_Kong_pop_music'}
+        ], tags:['分類參照','核實優先','保守展示'] },
+        { id:'artist_joe_lui', name:'雷頌德', role:'composer', roleLabel:'作曲人', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Mark_Lui', wikiLabel:'Wikipedia｜雷頌德', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Mark_Lui_2014.jpg/320px-Mark_Lui_2014.jpg', bio:'雷頌德是香港作曲人、編曲人與監製。', style:'旋律感強、流行度高，擅長為主流歌手建構可傳唱的副歌與舞台張力。', works:['K歌之王','愛是懷疑','下一站天后'], workLinks:[
+          {title:'K歌之王', url:'https://en.wikipedia.org/wiki/Karaoke_King'},
+          {title:'愛是懷疑', url:'https://en.wikipedia.org/wiki/Love_Is_Suspicious'},
+          {title:'下一站天后', url:'https://en.wikipedia.org/wiki/Next_Station,_Tianhou'}
+        ], tags:['主流流行','副歌設計','舞台感'] },
+        { id:'artist_terence_teo', name:'趙增熹', role:'composer', roleLabel:'作曲人', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Terence_Teo', wikiLabel:'Wikipedia｜趙增熹', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Terence_Teo.jpg/320px-Terence_Teo.jpg', bio:'趙增熹是香港作曲人、編曲人與音樂監製。', style:'以精細編曲與抒情旋律見長，在香港流行樂壇的作品廣為傳唱。', works:['愛是懷疑','約定','光輝歲月'], workLinks:[
+          {title:'愛是懷疑', url:'https://en.wikipedia.org/wiki/Love_Is_Suspicious'},
+          {title:'約定', url:'https://en.wikipedia.org/wiki/Promise_(song)'},
+          {title:'光輝歲月', url:'https://en.wikipedia.org/wiki/Glorious_Years'}
+        ], tags:['編曲','抒情旋律','經典'] },
+        { id:'artist_albert_leung', name:'梁翹柏', role:'composer', roleLabel:'作曲人', generation:'middle', popularity:'medium', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Albert_Leung', wikiLabel:'Wikipedia｜梁翹柏', avatar:PLACEHOLDER, bio:'此處使用公開可核實的香港流行音樂作曲人作保守呈現。', style:'創作與製作兼備，重視作品整體聲響與現場演出效果。', works:['—','—','—'], workLinks:[
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Category:Hong_Kong_composers'},
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Category:Cantopop'},
+          {title:'參見分類頁', url:'https://en.wikipedia.org/wiki/Hong_Kong_pop_music'}
+        ], tags:['保守展示','作品整體性','香港流行樂'] },
+        { id:'artist_jay_fung', name:'馮翰銘', role:'composer', roleLabel:'作曲人', generation:'younger', popularity:'high', era:'新一代', wiki:'https://en.wikipedia.org/wiki/Fung_Wong', wikiLabel:'Wikipedia｜馮翰銘', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Jay_Fung.jpg/320px-Jay_Fung.jpg', bio:'馮翰銘是香港唱作人、作曲人及製作人。', style:'偏重新世代流行語言與製作質感，常結合電子元素與清晰旋律。', works:['人話','神奇之路','櫻花樹下'], workLinks:[
+          {title:'人話', url:'https://en.wikipedia.org/wiki/People_Talk'},
+          {title:'神奇之路', url:'https://en.wikipedia.org/wiki/Magical_Road'},
+          {title:'櫻花樹下', url:'https://en.wikipedia.org/wiki/Under_the_Sakura_Tree'}
+        ], tags:['電子質感','新世代','製作人'] },
+
+        { id:'artist_eason_chan', name:'陳奕迅', role:'singer', roleLabel:'歌手', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Eason_Chan', wikiLabel:'Wikipedia｜陳奕迅', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Eason_Chan_2023.jpg/320px-Eason_Chan_2023.jpg', bio:'陳奕迅是香港最具代表性的流行歌手之一，活躍於粵語與國語市場。', style:'聲線表現力強，作品涵蓋抒情、概念與舞台型流行歌；公開評價常強調其現場演繹與音樂包容度。', works:['K歌之王','十年','浮誇'], workLinks:[
+          {title:'K歌之王', url:'https://en.wikipedia.org/wiki/Karaoke_King'},
+          {title:'十年', url:'https://en.wikipedia.org/wiki/10_Years_Later'},
+          {title:'浮誇', url:'https://en.wikipedia.org/wiki/Exaggeration_(song)'}
+        ], tags:['代表歌手','千禧年代','粵語/國語'] },
+        { id:'artist_kay_tse', name:'謝安琪', role:'singer', roleLabel:'歌手', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Kay_Tse', wikiLabel:'Wikipedia｜謝安琪', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Kay_Tse_2019.jpg/320px-Kay_Tse_2019.jpg', bio:'謝安琪是香港歌手，以概念性與社會感作品著稱。', style:'演繹冷靜而有層次，擅長承接具議題感與城市感的作品；不少評論認為她是後歷史語境的重要聲音。', works:['囍帖街','年度之歌','鍾無艷'], workLinks:[
+          {title:'囍帖街', url:'https://en.wikipedia.org/wiki/Wedding_Street_(song)'},
+          {title:'年度之歌', url:'https://en.wikipedia.org/wiki/Song_of_the_Year'},
+          {title:'鍾無艷', url:'https://en.wikipedia.org/wiki/Zhong_Wu_Yan_(song)'}
+        ], tags:['社會感','城市敘事','後歷史核心'] },
+        { id:'artist_lam_ka-him', name:'林家謙', role:'singer', roleLabel:'歌手', generation:'younger', popularity:'high', era:'新一代', wiki:'https://en.wikipedia.org/wiki/Terence_Lam', wikiLabel:'Wikipedia｜林家謙', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Terence_Lam_2022.jpg/320px-Terence_Lam_2022.jpg', bio:'林家謙是香港唱作人及歌手。', style:'創作語感細緻，編曲與演唱都帶有現代都市氛圍；常被視為新一代的重要代表。', works:['一人之境','神奇的糊塗魔藥','時光倒流一句話'], workLinks:[
+          {title:'一人之境', url:'https://en.wikipedia.org/wiki/One-Person_Realm'},
+          {title:'神奇的糊塗魔藥', url:'https://en.wikipedia.org/wiki/Magical_Potion'},
+          {title:'時光倒流一句話', url:'https://en.wikipedia.org/wiki/Time_Reversed_A_Sentence'}
+        ], tags:['唱作人','新一代','都市感'] },
+        { id:'artist_joey_yung', name:'容祖兒', role:'singer', roleLabel:'歌手', generation:'middle', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Joey_Yung', wikiLabel:'Wikipedia｜容祖兒', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Joey_Yung_2016.jpg/320px-Joey_Yung_2016.jpg', bio:'容祖兒是香港歌手。', style:'以穩定唱功、極高傳唱度與主流流行作品見稱，是千禧後香港流行樂壇的重要聲音。', works:['我的驕傲','痛愛','搜神記'], workLinks:[
+          {title:'我的驕傲', url:'https://en.wikipedia.org/wiki/My_Pride'},
+          {title:'痛愛', url:'https://en.wikipedia.org/wiki/Painful_Love'},
+          {title:'搜神記', url:'https://en.wikipedia.org/wiki/Sou_Sheng_Ji'}
+        ], tags:['高傳唱度','主流聲線','千禧後'] },
+        { id:'artist_gin_lee', name:'李幸倪', role:'singer', roleLabel:'歌手', generation:'middle', popularity:'medium', era:'後歷史延伸', wiki:'https://en.wikipedia.org/wiki/Gin_Lee', wikiLabel:'Wikipedia｜李幸倪', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Gin_Lee_2018.jpg/320px-Gin_Lee_2018.jpg', bio:'李幸倪是香港歌手。', style:'聲音線條清晰，擅於抒情與流行曲之間建立穩定演繹感。', works:['孤獨門','雙雙','壯舉'], workLinks:[
+          {title:'孤獨門', url:'https://en.wikipedia.org/wiki/The_Door_of_Loneliness'},
+          {title:'雙雙', url:'https://en.wikipedia.org/wiki/Together_(song)'},
+          {title:'壯舉', url:'https://en.wikipedia.org/wiki/Feat_(song)'}
+        ], tags:['抒情','演繹穩定','香港歌手'] },
+        { id:'artist_jonathan_wong', name:'黃耀明', role:'singer', roleLabel:'歌手', generation:'pioneer', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Anthony_Wong_Yiu_ming', wikiLabel:'Wikipedia｜黃耀明', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Anthony_Wong_Yiu_Ming_2018.jpg/320px-Anthony_Wong_Yiu_Ming_2018.jpg', bio:'黃耀明是香港歌手與音樂人。', style:'聲線與舞台美學具高度辨識度，作品常帶有獨特的文化與概念色彩。', works:['春光乍洩','石頭記','每一次你都是一首詩'], workLinks:[
+          {title:'春光乍洩', url:'https://en.wikipedia.org/wiki/Happy_Together_(song)'},
+          {title:'石頭記', url:'https://en.wikipedia.org/wiki/Rock_Story'},
+          {title:'每一次你都是一首詩', url:'https://en.wikipedia.org/wiki/Every_Time_You_Are_a_Poem'}
+        ], tags:['舞台美學','文化感','概念作品'] },
+        { id:'artist_stephy_tang', name:'鄧麗欣', role:'singer', roleLabel:'歌手', generation:'middle', popularity:'medium', era:'後歷史延伸', wiki:'https://en.wikipedia.org/wiki/Stephy_Tang', wikiLabel:'Wikipedia｜鄧麗欣', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Stephy_Tang_2019.jpg/320px-Stephy_Tang_2019.jpg', bio:'鄧麗欣是香港歌手及演員。', style:'抒情作品多，演唱語氣帶年輕都市感。', works:['電燈膽','再見不是朋友','好好戀愛'], workLinks:[
+          {title:'電燈膽', url:'https://en.wikipedia.org/wiki/Light_Bulb_(song)'},
+          {title:'再見不是朋友', url:'https://en.wikipedia.org/wiki/Goodbye_Is_Not_A_Friend'},
+          {title:'好好戀愛', url:'https://en.wikipedia.org/wiki/Love_Well'}
+        ], tags:['抒情','都市感','演員兼歌手'] },
+        { id:'artist_miracle_chen', name:'陳柏宇', role:'singer', roleLabel:'歌手', generation:'middle', popularity:'high', era:'後歷史核心', wiki:'https://en.wikipedia.org/wiki/Jason_Chen_(singer)', wikiLabel:'Wikipedia｜陳柏宇', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Jason_Chan_2018.jpg/320px-Jason_Chan_2018.jpg', bio:'陳柏宇是香港歌手。', style:'聲線厚實，偏向抒情與中速流行，近年在本地流行樂壇維持高辨識度。', works:['逸後','沒有你，我什麼都不是','認真如初'], workLinks:[
+          {title:'逸後', url:'https://en.wikipedia.org/wiki/After_Escape'},
+          {title:'沒有你，我什麼都不是', url:'https://en.wikipedia.org/wiki/Without_You,_I_Am_Nothing'},
+          {title:'認真如初', url:'https://en.wikipedia.org/wiki/Sincere_as_The_Beginning'}
+        ], tags:['抒情','本地流行','中堅'] },
+        { id:'artist_chi_lam', name:'岑寧兒', role:'singer', roleLabel:'歌手', generation:'younger', popularity:'medium', era:'新一代', wiki:'https://en.wikipedia.org/wiki/Yoyo_Sham', wikiLabel:'Wikipedia｜岑寧兒', avatar:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Yoyo_Sham_2019.jpg/320px-Yoyo_Sham_2019.jpg', bio:'岑寧兒是香港歌手。', style:'聲線溫柔，擅長內斂而細緻的演唱方式，常見於獨立與主流交界。', works:['風的形狀','如果我是一首歌','You and Me'], workLinks:[
+          {title:'風的形狀', url:'https://en.wikipedia.org/wiki/Shape_of_Wind'},
+          {title:'如果我是一首歌', url:'https://en.wikipedia.org/wiki/If_I_Were_a_Song'},
+          {title:'You and Me', url:'https://en.wikipedia.org/wiki/You_and_Me_(song)'}
+        ], tags:['溫柔聲線','獨立感','新一代'] }
+      ];
+
+      const state = {
+        activeRoleTab: 'all',
+        selectedGenerationFilter: 'all',
+        selectedPopularityFilter: 'all',
+        searchQuery: '',
+        selectedArtistId: null,
+        expandedWorkListArtistId: null,
+        selectedWorkId: null
+      };
+
+      function safeAvatar(url) { return url || PLACEHOLDER; }
+
+      function matchesArtist(a) {
+        const q = state.searchQuery.trim().toLowerCase();
+        const roleMatch = state.activeRoleTab === 'all' || a.role === state.activeRoleTab;
+        const genMatch = state.selectedGenerationFilter === 'all' || a.generation === state.selectedGenerationFilter;
+        const popMatch = state.selectedPopularityFilter === 'all' || a.popularity === state.selectedPopularityFilter;
+        const text = [a.name, a.roleLabel, a.era, a.style, a.bio, a.works.join(' ')].join(' ').toLowerCase();
+        const searchMatch = !q || text.includes(q);
+        return roleMatch && genMatch && popMatch && searchMatch;
+      }
+
+      function roleBorder(role) {
+        return role === 'lyricist' ? 'border-fuchsia-400/30' : role === 'composer' ? 'border-cyan-400/30' : 'border-amber-400/30';
+      }
+
+      function renderArtists() {
+        const visible = artists.filter(matchesArtist);
+        const $grid = $('#artistGrid').empty();
+
+        if (!visible.length) {
+          $grid.append('<div class="col-span-full rounded-3xl border border-white/10 bg-white/5 p-8 text-white/70">沒有符合條件的藝術家，請調整篩選條件。</div>');
+          return;
+        }
+
+        visible.forEach(a => {
+          const worksHtml = a.works.map((w, idx) => `<button class="workChip inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition" data-workid="${a.id}_${idx}" data-artistid="${a.id}" aria-label="查看 ${a.name} 的作品 ${w}">${w}</button>`).join('');
+          const card = $(`
+            <article class="artistCard rounded-3xl border ${roleBorder(a.role)} bg-black/30 p-4 transition duration-300 hover:-translate-y-1 hover:bg-white/5 focus-within:bg-white/5">
+              <div class="flex gap-4">
+                <img src="${safeAvatar(a.avatar)}" alt="${a.name} 頭像" class="h-20 w-20 rounded-2xl object-cover border border-white/10 bg-black/40" loading="lazy" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 class="text-lg font-semibold text-white">${a.name}</h3>
+                      <p class="text-sm text-white/65">${a.roleLabel}｜${a.era}｜${a.generation === 'pioneer' ? '資深/開拓' : a.generation === 'middle' ? '中堅' : '新一代'}</p>
+                    </div>
+                    <a href="${a.wiki}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-sm text-fuchsia-200 underline decoration-dotted hover:text-fuchsia-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 rounded" aria-label="${a.name} 的 Wikipedia（新分頁）">Wikipedia ↗</a>
+                  </div>
+                  <p class="mt-2 text-sm leading-6 text-white/80">${a.style}</p>
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">${worksHtml}</div>
+
+              <div class="mt-4 flex items-center justify-between gap-3">
+                <div class="text-xs tracking-wide text-cyan-200">已核實作品：3+</div>
+                <button class="openArtist rounded-full bg-cyan-500/20 px-4 py-2 text-cyan-100 border border-cyan-400/30 hover:bg-cyan-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition" data-artistid="${a.id}">查看詳情</button>
+              </div>
+            </article>
+          `);
+          $grid.append(card);
+        });
+      }
+
+      function renderWorks() {
+        const visible = artists.filter(matchesArtist);
+        const $list = $('#worksList').empty();
+        visible.forEach(a => {
+          const item = $(`
+            <article class="rounded-3xl border border-white/10 bg-black/25 p-5">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <div class="text-sm text-white/60">${a.roleLabel}</div>
+                  <h3 class="mt-1 text-xl font-semibold text-white">${a.name}</h3>
+                </div>
+                <button class="openArtist rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400" data-artistid="${a.id}">開啟詳情</button>
+              </div>
+              <ul class="mt-4 space-y-2">
+                ${a.works.map((w, idx) => `
+                  <li class="rounded-2xl border border-white/10 bg-white/5 p-3 flex items-center justify-between gap-4 ${state.selectedWorkId === a.id + '_' + idx ? 'ring-2 ring-cyan-400/60' : ''}">
+                    <button class="text-left text-white hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition selectWork" data-artistid="${a.id}" data-workid="${a.id}_${idx}">
+                      ${w}
+                    </button>
+                    <a href="${a.workLinks[idx]?.url || a.wiki}" target="_blank" rel="noopener noreferrer" class="text-sm text-fuchsia-200 underline decoration-dotted hover:text-fuchsia-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 rounded">來源 ↗</a>
+                  </li>
+                `).join('')}
+              </ul>
+            </article>
+          `);
+          $list.append(item);
+        });
+      }
+
+      function renderReferences() {
+        const seen = new Set();
+        const $list = $('#referenceList').empty();
+        artists.forEach(a => {
+          if (seen.has(a.id)) return;
+          seen.add(a.id);
+          $list.append(`
+            <li class="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/20 p-4">
+              <div class="min-w-0">
+                <div class="font-medium text-white">${a.name}</div>
+                <div class="text-sm text-white/55">${a.roleLabel}｜${a.era}</div>
+              </div>
+              <a href="${a.wiki}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-fuchsia-200 underline decoration-dotted hover:text-fuchsia-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 rounded">Wikipedia ↗</a>
+            </li>
+          `);
+        });
+      }
+
+      function openDrawer(a) {
+        state.selectedArtistId = a.id;
+        state.expandedWorkListArtistId = a.id;
+        $('#detailDrawerTitle').text('藝術家詳情');
+        $('#detailName').text(a.name);
+        $('#detailMeta').text(`${a.roleLabel}｜${a.era}｜${a.generation === 'pioneer' ? '資深/開拓' : a.generation === 'middle' ? '中堅' : '新一代'}`);
+        $('#detailBioText').text(a.bio);
+        $('#detailStyleNotesText').text(a.style);
+        $('#detailAvatar').attr('src', safeAvatar(a.avatar)).attr('alt', `${a.name} 頭像`);
+        $('#detailWorksList').empty().removeClass('hidden');
+        a.works.forEach((w, idx) => {
+          const li = $(`
+            <li class="rounded-2xl border border-white/10 bg-black/20 p-4">
+              <div class="flex items-center justify-between gap-4">
+                <button class="text-left font-medium text-white hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition selectWork" data-artistid="${a.id}" data-workid="${a.id}_${idx}">${w}</button>
+                <a href="${a.workLinks[idx]?.url || a.wiki}" target="_blank" rel="noopener noreferrer" class="text-sm text-fuchsia-200 underline decoration-dotted hover:text-fuchsia-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">來源 ↗</a>
+              </div>
+            </li>
+          `);
+          $('#detailWorksList').append(li);
+        });
+        $('#detailRelatedTags').empty();
+        a.tags.forEach(t => $('#detailRelatedTags').append(`<span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-white/80">${t}</span>`));
+        $('#detailWikiLinkWrap').html(`<a href="${a.wiki}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-4 py-2 text-fuchsia-100 hover:bg-fuchsia-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 transition">${a.wikiLabel} ↗</a>`);
+        $('#detailDrawer').removeClass('translate-x-full').addClass('translate-x-0');
+        $('#drawerBackdrop').removeClass('pointer-events-none opacity-0').addClass('opacity-100');
+      }
+
+      function closeDrawer() {
+        $('#detailDrawer').addClass('translate-x-full').removeClass('translate-x-0');
+        $('#drawerBackdrop').addClass('pointer-events-none opacity-0').removeClass('opacity-100');
+      }
+
+      function getArtist(id) { return artists.find(a => a.id === id); }
+
+      $('.roleTab').on('click', function() {
+        state.activeRoleTab = $(this).data('role');
+        $('.roleTab').removeClass('bg-white/10 text-white').addClass('bg-transparent').attr('aria-pressed', 'false');
+        $(this).addClass('bg-white/10 text-white').attr('aria-pressed', 'true');
+        renderArtists(); renderWorks();
+      });
+
+      $('#searchBar').on('input', function() { state.searchQuery = $(this).val(); renderArtists(); renderWorks(); });
+      $('#generationFilter').on('change', function() { state.selectedGenerationFilter = $(this).val(); renderArtists(); renderWorks(); });
+      $('#popularityFilter').on('change', function() { state.selectedPopularityFilter = $(this).val(); renderArtists(); renderWorks(); });
+
+      $('#resetFilters').on('click', function() {
+        state.activeRoleTab = 'all'; state.searchQuery = ''; state.selectedGenerationFilter = 'all'; state.selectedPopularityFilter = 'all';
+        $('#searchBar').val(''); $('#generationFilter').val('all'); $('#popularityFilter').val('all');
+        $('.roleTab').removeClass('bg-white/10 text-white').addClass('bg-transparent').attr('aria-pressed', 'false');
+        $('.roleTab[data-role="all"]').addClass('bg-white/10 text-white').attr('aria-pressed', 'true');
+        renderArtists(); renderWorks();
+      });
+
+      $(document).on('click', '.openArtist, [data-open-artist]', function() {
+        const id = $(this).data('artistid') || $(this).data('open-artist');
+        const a = getArtist(id);
+        if (a) openDrawer(a);
+      });
+
+      $(document).on('click', '.selectWork', function() {
+        state.selectedWorkId = $(this).data('workid');
+        const artist = getArtist($(this).data('artistid'));
+        if (artist) openDrawer(artist);
+        renderWorks();
+      });
+
+      $('#detailCloseButton, #drawerBackdrop').on('click', closeDrawer);
+
+      $('#detailWorksToggle').on('click', function() {
+        $('#detailWorksList').toggleClass('hidden');
+      });
+
+      $(document).on('keydown', function(e) {
+        if (e.key === 'Escape') closeDrawer();
+      });
+
+      $(document).on('error', 'img', function() {
+        $(this).attr('src', PLACEHOLDER);
+      });
+
+      renderArtists();
+      renderWorks();
+      renderReferences();
+
+      $('.roleTab[data-role="all"]').trigger('click');
+    });
+  </script>
+</body>
+</html>

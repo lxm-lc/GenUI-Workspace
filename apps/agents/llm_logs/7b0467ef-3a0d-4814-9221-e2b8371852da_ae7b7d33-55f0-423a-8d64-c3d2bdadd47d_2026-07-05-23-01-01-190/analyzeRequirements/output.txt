@@ -1,0 +1,107 @@
+{
+  "mainGoal": "Create an interactive Chinese introduction page for Hong Kong post-historical music that accurately showcases key lyricists, composers, and singers, with rich artist profiles, representative works, and guided exploration of the genre.",
+  "keyFeatures": [
+    "Featured sections for lyricists, composers, and singers",
+    "At least 5 lyricists, 5 composers, and 8 singers",
+    "Each artist card includes 3 verified works",
+    "Wikipedia links for notable figures",
+    "Avatar images from Wikipedia when available",
+    "Fallback placeholder avatars when no image exists",
+    "Style notes for lyricists and composers",
+    "Interactive filtering by role, era, and popularity",
+    "Artist detail panels with biography and representative songs",
+    "Genre overview explaining post-historical Hong Kong music",
+    "Timeline or era guide to distinguish this wave from earlier generations",
+    "Aesthetic visual theme inspired by post-historical Hong Kong music"
+  ],
+  "technicalRequirements": [
+    "Clickable artist cards with expandable details",
+    "Hover and tap states for quick previews",
+    "Role-based filters for lyricist, composer, singer",
+    "Search function for artist names and works",
+    "Animated transitions between sections and artist panels",
+    "Smooth reveal animations for bios and work lists",
+    "Highlighted matching results for browsing efficiency",
+    "Avatar image loading with automatic fallback handling",
+    "Wikipedia outbound links opening in a new tab",
+    "Content validation to ensure all listed works are real and unfabricated",
+    "Guided introductory tour for first-time users",
+    "Optional comparison view for artists and their styles"
+  ],
+  "preferences": [
+    "Strong visual hierarchy with genre overview first, then artist categories, then details",
+    "Dark, elegant Hong Kong-inspired palette with neon accent colors",
+    "Typography that balances modern Chinese readability with expressive headings",
+    "Card-based layout for fast scanning and focused detail exploration",
+    "Ample spacing to separate artists and prevent visual overload",
+    "Motion should feel cinematic and restrained, not distracting",
+    "Color should signal role type, selected state, and trust/verification status",
+    "Feedback should be immediate and clear, especially for filters and link actions"
+  ],
+  "considerations": [
+    "All artist facts and works must be verified before display",
+    "No fabricated images, credits, or song titles",
+    "Wikipedia image extraction should gracefully fail over to placeholders",
+    "Must work well on mobile, tablet, and desktop",
+    "Should remain readable and navigable with keyboard-only use",
+    "Need fast initial load despite many artist cards and images",
+    "Cross-browser support for modern evergreen browsers",
+    "Accessible Chinese text rendering and semantic structure",
+    "Links should clearly indicate external navigation",
+    "Content should respect copyright and attribution norms"
+  ],
+  "uiComponents": [
+    "Top navigation with genre overview and artist categories",
+    "Hero section with a concise definition of post-historical Hong Kong music",
+    "Artist filter bar with role and era chips",
+    "Search input for artists and song titles",
+    "Artist cards showing avatar, role, and representative works",
+    "Detail drawer or modal for full artist profiles",
+    "Works list component for each artist",
+    "Style note panel for lyricists and composers",
+    "Timeline or era comparison component",
+    "Wikipedia link button on each famous artist card",
+    "Placeholder avatar component for missing images",
+    "Help panel explaining selection criteria and era scope"
+  ],
+  "interactions": [
+    "User opens the page and sees a brief definition plus featured artists",
+    "User filters by lyricist, composer, or singer to narrow the list",
+    "User clicks an artist card to expand biography, style notes, and works",
+    "User hovers or taps to preview key facts quickly",
+    "User selects a work to highlight related artists if cross-linked",
+    "User opens Wikipedia for deeper reading in a new tab",
+    "If an image fails, the avatar automatically switches to a placeholder",
+    "If search returns no match, the UI suggests close alternatives",
+    "Success states confirm loaded content and valid external links",
+    "Selection changes update the visible artist set with smooth transitions"
+  ],
+  "dataVisualization": [
+    "Artist metadata including name, role, generation, and representative works",
+    "Genre mapping showing how lyricists, composers, and singers relate",
+    "Timeline data for post-historical era positioning",
+    "Interactive grouping of artists by age cohort or active period",
+    "Optional network-style relationship visualization of collaborations",
+    "Update patterns should filter instantly and animate only changed items",
+    "Visual emphasis should help users understand the era and artist connections"
+  ],
+  "responsiveLayouts": [
+    "Desktop layout with multi-column overview and side detail panel",
+    "Tablet layout with stacked category sections and sticky filters",
+    "Mobile layout with one-column cards and bottom-sheet details",
+    "Progressive enhancement so core text and links work without images or animation",
+    "Prioritize definition, filters, and artist cards on small screens",
+    "Keep biography and style notes collapsible on compact devices"
+  ],
+  "accessibilityFeatures": [
+    "Semantic headings and landmark regions for screen readers",
+    "Keyboard navigable filters, cards, and modals",
+    "Visible focus states for all interactive elements",
+    "Alt text for avatars and meaningful labels for links",
+    "High-contrast color options and readable font sizes",
+    "Captions or text equivalents for all visual information",
+    "ARIA labels for role filters, search, and expand controls",
+    "Fallback text for missing images and unavailable data",
+    "No auto-playing audio or distracting motion without user control"
+  ]
+}

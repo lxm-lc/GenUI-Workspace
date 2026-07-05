@@ -207,8 +207,6 @@ export function GraphProvider({ children }: { children: ReactNode }) {
     }
   }, [artifact, threadData.threadId]);
 
-  const searchOrCreateEffectRan = useRef(false);
-
   // Attempt to load the thread if an ID is present in query params.
   useEffect(() => {
     if (
@@ -219,12 +217,6 @@ export function GraphProvider({ children }: { children: ReactNode }) {
     ) {
       return;
     }
-
-    // Only run effect once in development
-    if (searchOrCreateEffectRan.current) {
-      return;
-    }
-    searchOrCreateEffectRan.current = true;
 
     threadData.getThread(threadData.threadId).then((thread) => {
       if (thread) {
@@ -277,18 +269,22 @@ export function GraphProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const newThread = await threadData.createThread();
-    if (!newThread) {
-      toast({
-        title: "Error",
-        description: "Failed to create thread",
-        variant: "destructive",
-        duration: 5000,
-      });
-      return;
-    }
+    let activeThreadId = threadData.threadId;
+    if (!activeThreadId) {
+      const newThread = await threadData.createThread();
+      if (!newThread) {
+        toast({
+          title: "Error",
+          description: "Failed to create thread",
+          variant: "destructive",
+          duration: 5000,
+        });
+        return;
+      }
 
-    threadData.setThreadId(newThread.thread_id);
+      activeThreadId = newThread.thread_id;
+      threadData.setThreadId(activeThreadId);
+    }
 
     const messagesInput = {
       // `messages` contains the full, unfiltered list of messages
@@ -348,7 +344,7 @@ export function GraphProvider({ children }: { children: ReactNode }) {
     try {
       const workerService = new StreamWorkerService();
       const stream = workerService.streamData({
-        threadId: newThread.thread_id,
+        threadId: activeThreadId,
         assistantId: assistantsData.selectedAssistant.assistant_id,
         input,
         modelName: threadData.modelName,
@@ -1257,41 +1253,63 @@ export function GraphProvider({ children }: { children: ReactNode }) {
       setIsStreaming(false);
     }
 
+    // Re-hydrate the thread from the server so the latest artifact/message state
+    // is reflected in the canvas, even if the streamed chunks did not include a
+    // final artifact update payload.
+    if (activeThreadId) {
+      try {
+        const latestThread = await threadData.getThread(activeThreadId);
+        if (latestThread) {
+          switchSelectedThread(latestThread);
+        }
+      } catch (error) {
+        console.warn("Failed to refresh thread state after streaming", error);
+      }
+    }
+
     if (runId) {
       // Chain `.then` to not block the stream
-      shareRun(runId).then(async (sharedRunURL) => {
-        setMessages((prevMessages) => {
-          const newMsgs = prevMessages.map((msg) => {
-            if (
-              msg.id === followupMessageId &&
-              !(msg as AIMessage).tool_calls?.find(
-                (tc) => tc.name === "langsmith_tool_ui"
-              )
-            ) {
-              const toolCall = {
-                name: "langsmith_tool_ui",
-                args: { sharedRunURL },
-                id: sharedRunURL
-                  ?.split("https://smith.langchain.com/public/")[1]
-                  .split("/")[0],
-              };
-              const castMsg = msg as AIMessage;
-              const newMessageWithToolCall = new AIMessage({
-                ...castMsg,
-                content: castMsg.content,
-                id: castMsg.id,
-                tool_calls: castMsg.tool_calls
-                  ? [...castMsg.tool_calls, toolCall]
-                  : [toolCall],
-              });
-              return newMessageWithToolCall;
-            }
+      shareRun(runId)
+        .then(async (sharedRunURL) => {
+          if (!sharedRunURL) {
+            return;
+          }
 
-            return msg;
+          setMessages((prevMessages) => {
+            const newMsgs = prevMessages.map((msg) => {
+              if (
+                msg.id === followupMessageId &&
+                !(msg as AIMessage).tool_calls?.find(
+                  (tc) => tc.name === "langsmith_tool_ui"
+                )
+              ) {
+                const toolCall = {
+                  name: "langsmith_tool_ui",
+                  args: { sharedRunURL },
+                  id: sharedRunURL
+                    ?.split("https://smith.langchain.com/public/")[1]
+                    .split("/")[0],
+                };
+                const castMsg = msg as AIMessage;
+                const newMessageWithToolCall = new AIMessage({
+                  ...castMsg,
+                  content: castMsg.content,
+                  id: castMsg.id,
+                  tool_calls: castMsg.tool_calls
+                    ? [...castMsg.tool_calls, toolCall]
+                    : [toolCall],
+                });
+                return newMessageWithToolCall;
+              }
+
+              return msg;
+            });
+            return newMsgs;
           });
-          return newMsgs;
+        })
+        .catch((error) => {
+          console.warn("shareRun failed; continuing without public trace URL", error);
         });
-      });
     }
   };
 

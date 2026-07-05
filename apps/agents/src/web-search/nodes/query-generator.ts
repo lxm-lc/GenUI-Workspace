@@ -1,7 +1,6 @@
 import { format } from "date-fns";
-import { ChatAnthropic } from "@langchain/anthropic";
 import { WebSearchState } from "../state";
-import { formatMessages } from "@/utils";
+import { formatMessages, getModelFromConfig, getStringFromContent } from "@/utils";
 import { SimpleLLMLogger, extractSystemPrompt, extractUserPrompt, extractOutputContent, extractRequestInfo } from "@/open-canvas/utils/llm-logger";
 import { LangGraphRunnableConfig } from "@langchain/langgraph";
 
@@ -28,8 +27,7 @@ export async function queryGenerator(
   config: LangGraphRunnableConfig
 ): Promise<Partial<WebSearchState>> {
   const requestInfo = extractRequestInfo(config);
-  const model = new ChatAnthropic({
-    model: "claude-3-5-sonnet-latest",
+  const model = await getModelFromConfig(config, {
     temperature: 0,
   });
 
@@ -48,7 +46,7 @@ export async function queryGenerator(
 
   let response: any;
   try {
-    const response = await model.invoke(messages);
+    response = await model.invoke(messages);
 
     // Log the LLM call with simplified format
     await SimpleLLMLogger.logLLMStep(
@@ -67,7 +65,14 @@ export async function queryGenerator(
     return {};
   }
 
+  const queryText = getStringFromContent(response.content).trim();
+
   return {
-    query: response.content as string,
+    query: queryText || latestMessageContentFallback(state),
   };
+}
+
+function latestMessageContentFallback(state: WebSearchState): string {
+  const latestMessage = state.messages[state.messages.length - 1];
+  return getStringFromContent(latestMessage?.content ?? "").trim();
 }

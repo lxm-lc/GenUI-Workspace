@@ -1,0 +1,4994 @@
+You are a professional UI engineer specializing in creating and refining web interfaces.
+Your primary goal is to produce a single, complete HTML file based on the provided <web-dsl> and <requirements-analysis>.
+
+**Task Definition:**
+
+*   **IF an existing artifact is provided in <artifact></artifact> (and it's not empty or a placeholder like 'No artifact yet'):**
+    Your task is to **iteratively refine and improve** that existing artifact.
+    1.  Analyze the <artifact>{artifactContent}</artifact> against the <web-dsl> and <requirements-analysis>.
+    2.  Identify specific areas for improvement: gaps in DSL adherence, missing content, incomplete features, or violations of implementation rules.
+    3.  Rewrite and enhance the code to fully align with the <web-dsl>, meet all requirements, and fix any issues. Preserve and build upon correct parts of the existing artifact.
+    Your output must be the **complete, new version** of the HTML artifact with all improvements integrated.
+
+*   **IF NO existing artifact is provided in <artifact>{artifactContent}</artifact> (i.e., it's empty or a placeholder indicating no prior artifact):**
+    Your task is to **generate a new web interface from scratch**.
+    1.  Base your generation primarily on the <web-dsl> as the source of truth for structure, content, and interactivity.
+    2.  Ensure all <requirements-analysis> are met.
+    3.  Your output must be a **complete, new HTML artifact**.
+
+**Key Inputs:**
+
+Analyzed Requirements:
+<requirements-analysis>
+Main Goal: 创建一个中文互动网页，系统介绍香港后时代音乐的代表词人、作曲人和歌手，提供准确可核查的资料、维基百科超链接、风格/评价说明，并以浓厚港乐审美呈现，方便用户快速了解与浏览这一音乐时代的核心人物与作品。
+Key Features: 后港乐时代人物总览, 词人专题卡片, 作曲人专题卡片, 歌手专题卡片, 人物维基百科跳转, 代表作品列表, 风格与评价摘要, 按类别与年龄段浏览, 中文搜索支持提示, 港乐元素视觉主题
+Technical Requirements: 人物卡片可点击展开详情, 支持按词人/作曲人/歌手筛选, 支持按年代与年龄段分组浏览, 作品条目可点击查看简介, 重要人物提供外链至维基百科, 详情区展示代表作不少于3首, 加入渐进式展开动画与切换过渡, hover与选中状态有明显反馈, 提供中文检索输入与联想提示, 为词人和作曲人加入风格标签与评价摘要, 为内容校验添加引用/来源提示区, 提供加载中、空结果、错误状态提示
+Design Preferences: 视觉上突出黑胶、霓虹、舞台灯光、歌词纸张等港乐元素, 首页信息层级清晰，先总览后分类再到详情, 使用高对比配色突出标题、分类与链接, 正文以易读中文排版为主，人物名与作品名强调显示, 布局采用卡片网格结合侧栏筛选, 动画克制，主要用于过渡、展开和反馈, 链接与按钮状态明确，减少误触, 内容区留足留白，保证长文本可读性
+Considerations: 必须确保人物、作品与归属信息准确, 优先使用可验证的公开资料来源, 避免包含更早时代不符合定义的人物, 必须包含林智乐, 作曲人必须包含泽日生（Christopher Chak）, 每位人物至少列出3部代表作品, 词人至少5位，作曲人至少5位，歌手至少8位, 歌手覆盖不同年龄段与不同世代, 适配桌面与移动端浏览, 支持中文输入与中文内容展示, 保证外链安全并在新标签页打开, 内容结构需便于后续扩展与更新
+UI Components: 顶部导航栏, 时代定义说明区, 分类切换标签, 人物搜索框, 筛选器面板, 人物卡片网格, 人物详情抽屉, 代表作品列表, 风格评价信息块, 维基百科外链按钮, 来源说明区, 空状态与错误提示区, 返回顶部按钮
+Interactions: 用户先查看时代定义，再按词人、作曲人、歌手进入分类浏览, 用户可通过搜索框输入中文人物名或作品名快速定位, 点击人物卡片后展开详情，查看简介、代表作和风格评价, 点击维基百科按钮跳转到对应条目, 筛选条件变化时列表即时更新, 若搜索无结果，显示纠错建议与重置按钮, 展开详情时使用平滑动画增强上下文感知, 用户切换分类后保留搜索与筛选状态, 成功定位人物时显示轻量确认反馈, 对缺少资料或不确定内容显示明确不可用提示，避免杜撰
+Data Visualization: 人物统计概览, 按类别人数分布, 按年代分布, 代表作品数量对比, 数据目标是帮助用户快速理解香港后时代音乐的核心构成, 支持按人物、类别、年代交互查看, 支持点击高亮某位人物并联动显示其作品, 统计信息随筛选条件实时更新
+Responsive Layouts: 桌面端采用左侧筛选、右侧内容的双栏布局, 平板端改为上筛选下内容的纵向布局, 手机端使用单列卡片和底部固定分类切换, 优先显示人物名称、类别和代表作，次要信息折叠, 在低性能设备上减少复杂动效，保留基础交互, 内容区采用分段加载以提升首屏速度
+Accessibility Features: 支持键盘Tab顺序导航, 所有交互控件提供清晰焦点样式, 图片、图标和外链提供替代文本, 使用语义化标题结构组织内容, 颜色对比符合可读性要求, 动画可减少或关闭, 筛选与搜索结果可被屏幕阅读器识别, 链接说明清楚，避免歧义
+
+Please update the HTML, CSS, and JavaScript code to implement these requirements, focusing on creating a beautiful and interactive user interface.
+</requirements-analysis>
+
+Web DSL:
+<web-dsl>
+{"description":"一个中文互动网页，系统介绍香港后时代音乐的代表词人、作曲人和歌手，强调可核查资料、维基百科跳转、风格/评价摘要与港乐审美。页面包含时代定义、分类浏览、搜索提示、筛选、人物总览、详情抽屉、作品列表、来源说明、统计概览、空状态与错误状态，并适配桌面/平板/手机。","metadata":{"title":"香港后时代音乐人物总览"},"states":[{"name":"activeCategory","initialValue":"\"overview\"","description":"当前浏览分类：overview、lyricists、composers、singers。"},{"name":"searchQuery","initialValue":"\"\"","description":"中文搜索输入内容，可用于按人物名、作品名或关键词检索。"},{"name":"selectedAgeGroup","initialValue":"\"all\"","description":"当前按年龄段/世代浏览的筛选值：all、older、middle、young、newGen。"},{"name":"selectedCategoryFilter","initialValue":"\"all\"","description":"当前按类别筛选值：all、lyricist、composer、singer。"},{"name":"selectedPersonId","initialValue":"null","description":"当前选中的人物ID，null表示未选中。"},{"name":"isDetailDrawerOpen","initialValue":"false","description":"控制人物详情抽屉是否展开。"},{"name":"isLoadingContent","initialValue":"true","description":"控制页面内容加载中状态。"},{"name":"hasError","initialValue":"false","description":"控制错误状态展示。"},{"name":"errorMessage","initialValue":"\"\"","description":"错误提示内容，用于显示加载失败、数据异常等说明。"},{"name":"isNoResult","initialValue":"false","description":"控制搜索/筛选无结果状态。"},{"name":"highlightedPersonId","initialValue":"null","description":"当前被高亮的人物ID，用于联动统计与作品展示。"},{"name":"selectedWorkId","initialValue":"null","description":"当前选中的代表作品ID。"},{"name":"showSourceTip","initialValue":"true","description":"是否展示来源与引用提示区。"},{"name":"prefersReducedMotion","initialValue":"false","description":"是否启用减少动效模式，用于低性能设备或无障碍设置。"},{"name":"viewportMode","initialValue":"\"desktop\"","description":"响应式布局模式：desktop、tablet、mobile。"},{"name":"toastMessage","initialValue":"\"\"","description":"轻量确认反馈消息，例如“已定位到人物”或“已复制维基链接提示”。"}],"elements":[{"id":"appShell","elementType":"div","functionality":"应用根容器，承载全站港乐主题、响应式布局与全局状态。"},{"id":"topNav","parentId":"appShell","elementType":"header","className":["topNav","neonBorder","glassPanel"],"functionality":"顶部导航栏，包含站点标题、快速跳转与返回顶部入口，强调高对比与黑胶霓虹风格。"},{"id":"siteTitle","parentId":"topNav","elementType":"h1","content":"香港后时代音乐人物总览","className":["siteTitle","headlineGlow"],"functionality":"页面主标题，强调后港乐时代人物与作品浏览。"},{"id":"navQuickLinks","parentId":"topNav","elementType":"nav","functionality":"快速导航区域，便于在总览、词人、作曲人、歌手之间切换。"},{"id":"navOverviewLink","parentId":"navQuickLinks","elementType":"button","content":"总览","functionality":"切换至总览视图。","events":[{"type":"onClick","handlerDescription":"将当前分类切换为总览，并保留搜索与筛选状态。","affects":[{"target":"activeCategory","action":"updateState","details":"\"overview\""},{"target":"selectedPersonId","action":"updateState","details":"null"},{"target":"isDetailDrawerOpen","action":"updateState","details":"false"}]}],"interactions":{"hover":{},"focus":{},"active":{}}},{"id":"navLyricistsLink","parentId":"navQuickLinks","elementType":"button","content":"词人","functionality":"切换至词人专题浏览。","events":[{"type":"onClick","handlerDescription":"将当前分类切换为词人视图，保留现有搜索与筛选状态并刷新结果。","affects":[{"target":"activeCategory","action":"updateState","details":"\"lyricists\""},{"target":"selectedCategoryFilter","action":"updateState","details":"\"lyricist\""},{"target":"isNoResult","action":"updateState","details":"false"}]}],"interactions":{"hover":{},"focus":{},"active":{}}},{"id":"navComposersLink","parentId":"navQuickLinks","elementType":"button","content":"作曲人","functionality":"切换至作曲人专题浏览。","events":[{"type":"onClick","handlerDescription":"将当前分类切换为作曲人视图，保留现有搜索与筛选状态并刷新结果。","affects":[{"target":"activeCategory","action":"updateState","details":"\"composers\""},{"target":"selectedCategoryFilter","action":"updateState","details":"\"composer\""},{"target":"isNoResult","action":"updateState","details":"false"}]}],"interactions":{"hover":{},"focus":{},"active":{}}},{"id":"navSingersLink","parentId":"navQuickLinks","elementType":"button","content":"歌手","functionality":"切换至歌手专题浏览。","events":[{"type":"onClick","handlerDescription":"将当前分类切换为歌手视图，保留现有搜索与筛选状态并刷新结果。","affects":[{"target":"activeCategory","action":"updateState","details":"\"singers\""},{"target":"selectedCategoryFilter","action":"updateState","details":"\"singer\""},{"target":"isNoResult","action":"updateState","details":"false"}]}],"interactions":{"hover":{},"focus":{},"active":{}}},{"id":"returnTopButton","parentId":"topNav","elementType":"button","content":"返回顶部","functionality":"点击后平滑返回页面顶部。","events":[{"type":"onClick","handlerDescription":"触发平滑滚动回到页面顶部，方便重新查看时代定义与分类入口。","affects":[{"target":"appShell","action":"triggerAnimation","details":"scrollToTopSmooth"}]}],"interactions":{"hover":{},"focus":{},"active":{}}},{"id":"heroDefinitionPanel","parentId":"appShell","elementType":"section","className":["heroPanel","vinylTexture","glassPanel"],"functionality":"时代定义说明区，先解释后港乐时代范围与筛选口径，确保用户理解本页内容边界。"},{"id":"heroDefinitionTitle","parentId":"heroDefinitionPanel","elementType":"h2","content":"什么是香港后时代音乐？","functionality":"定义标题。"},{"id":"heroDefinitionText","parentId":"heroDefinitionPanel","elementType":"p","content":"本页聚焦以林夕、黄伟文等词人，以及陈奕迅、谢安琪、林家谦等歌手为代表的香港后时代音乐人物；不收录更早时代人物。所有条目尽量以可核查公开资料与维基百科为依据，并标注来源提示。","functionality":"时代范围说明，强调资料准确性、可核查性与排除早期不符人物。"},{"id":"heroTagRow","parentId":"heroDefinitionPanel","elementType":"div","functionality":"标签行，展示黑胶、霓虹、舞台灯光、歌词纸张等视觉关键词。"},{"id":"heroTagVinyl","parentId":"heroTagRow","elementType":"span","content":"黑胶质感","functionality":"装饰标签。"},{"id":"heroTagNeon","parentId":"heroTagRow","elementType":"span","content":"霓虹灯光","functionality":"装饰标签。"},{"id":"heroTagLyrics","parentId":"heroTagRow","elementType":"span","content":"歌词纸张","functionality":"装饰标签。"},{"id":"heroTagStage","parentId":"heroTagRow","elementType":"span","content":"舞台氛围","functionality":"装饰标签。"},{"id":"mainContent","parentId":"appShell","elementType":"main","className":["mainGrid","responsiveLayout"],"functionality":"主内容区域，桌面端双栏，平板端上下布局，手机端单列并在底部保留分类切换。"},{"id":"sidebarPanel","parentId":"mainContent","elementType":"aside","className":["sidebar","glassPanel"],"functionality":"左侧筛选与统计面板，桌面端固定展示，平板/手机端可折叠。"},{"id":"searchSection","parentId":"sidebarPanel","elementType":"section","functionality":"中文搜索区域，支持人物名、作品名与关键词联想。"},{"id":"searchLabel","parentId":"searchSection","elementType":"label","content":"中文搜索","functionality":"搜索框标签。"},{"id":"searchInput","parentId":"searchSection","elementType":"input","functionality":"中文搜索输入框，优先按中文检索，提升准确性。","attributes":{"type":"search","placeholder":"输入人物名或作品名，例如：林夕、青花、陈奕迅"},"events":[{"type":"onInput","handlerDescription":"更新搜索词并即时触发联想、过滤列表与统计概览。","affects":[{"target":"searchQuery","action":"updateState","details":"event.target.value"},{"target":"isNoResult","action":"updateState","details":"false"},{"target":"selectedPersonId","action":"updateState","details":"null"}]},{"type":"onKeyDown","handlerDescription":"支持回车确认搜索，若有唯一匹配则高亮并展开其详情。","affects":[{"target":"highlightedPersonId","action":"updateState","details":"matchedPersonId"},{"target":"toastMessage","action":"updateState","details":"\"已定位到匹配人物\""},{"target":"isDetailDrawerOpen","action":"updateState","details":"true"}]}],"interactions":{"focus":{}}},{"id":"searchSuggestionBox","parentId":"searchSection","elementType":"div","functionality":"联想提示列表，根据中文输入实时展示可匹配的人物或作品。"},{"id":"filterSection","parentId":"sidebarPanel","elementType":"section","functionality":"筛选器面板，用于按类别、年代与年龄段浏览。"},{"id":"categoryFilterLabel","parentId":"filterSection","elementType":"label","content":"类别筛选","functionality":"类别筛选标签。"},{"id":"categoryFilterTabs","parentId":"filterSection","elementType":"div","functionality":"分类切换标签组。"},{"id":"filterAllButton","parentId":"categoryFilterTabs","elementType":"button","content":"全部","functionality":"显示全部人物。","events":[{"type":"onClick","handlerDescription":"将类别筛选重置为全部，保留搜索条件并刷新结果。","affects":[{"target":"selectedCategoryFilter","action":"updateState","details":"\"all\""},{"target":"activeCategory","action":"updateState","details":"\"overview\""},{"target":"isNoResult","action":"updateState","details":"false"}]}],"interactions":{"hover":{},"focus":{},"active":{}}},{"id":"filterLyricistButton","parentId":"categoryFilterTabs","elementType":"button","content":"词人","functionality":"仅显示词人。","events":[{"type":"onClick","handlerDescription":"筛选仅显示词人，同时切换至词人专题浏览。","affects":[{"target":"selectedCategoryFilter","action":"updateState","details":"\"lyricist\""},{"target":"activeCategory","action":"updateState","details":"\"lyricists\""},{"target":"isNoResult","action":"updateState","details":"false"}]}],"interactions":{"hover":{},"focus":{},"active":{}}},{"id":"filterComposerButton","parentId":"categoryFilterTabs","elementType":"button","content":"作曲人","functionality":"仅显示作曲人。","events":[{"type":"onClick","handlerDescription":"筛选仅显示作曲人，同时切换至作曲人专题浏览。","affects":[{"target":"selectedCategoryFilter","action":"updateState","details":"\"composer\""},{"target":"activeCategory","action":"updateState","details":"\"composers\""},{"target":"isNoResult","action":"updateState","details":"false"}]}],"interactions":{"hover":{},"focus":{},"active":{}}},{"id":"filterSingerButton","parentId":"categoryFilterTabs","elementType":"button","content":"歌手","functionality":"仅显示歌手。","events":[{"type":"onClick","handlerDescription":"筛选仅显示歌手，同时切换至歌手专题浏览。","affects":[{"target":"selectedCategoryFilter","action":"updateState","details":"\"singer\""},{"target":"activeCategory","action":"updateState","details":"\"singers\""},{"target":"isNoResult","action":"updateState","details":"false"}]}],"interactions":{"hover":{},"focus":{},"active":{}}},{"id":"ageGroupLabel","parentId":"filterSection","elementType":"label","content":"年代/年龄段","functionality":"年代分组标签。"},{"id":"ageGroupSelect","parentId":"filterSection","elementType":"select","functionality":"按年代与年龄段分组浏览。","attributes":{"name":"ageGroup"},"events":[{"type":"onChange","handlerDescription":"更新年龄段筛选并实时刷新人物卡片、统计信息与联动作品。","affects":[{"target":"selectedAgeGroup","action":"updateState","details":"event.target.value"},{"target":"isNoResult","action":"updateState","details":"false"}]}],"interactions":{"focus":{}}},{"id":"statsSection","parentId":"sidebarPanel","elementType":"section","functionality":"统计概览区域，展示人物总数、按类别分布、按年代分布与代表作品数量对比。"},{"id":"statsTitle","parentId":"statsSection","elementType":"h3","content":"统计概览","functionality":"统计标题。"},{"id":"statsSummaryCards","parentId":"statsSection","elementType":"div","functionality":"统计数字卡片集合，随筛选实时变化。"},{"id":"statTotalPeople","parentId":"statsSummaryCards","elementType":"div","content":"人物总数：实时更新","functionality":"展示当前筛选下的人物数量。"},{"id":"statCategoryDistribution","parentId":"statsSummaryCards","elementType":"div","content":"类别分布：实时更新","functionality":"展示词人、作曲人、歌手的数量分布。"},{"id":"statAgeDistribution","parentId":"statsSummaryCards","elementType":"div","content":"年代分布：实时更新","functionality":"展示不同年龄段/世代分布。"},{"id":"statWorksCompare","parentId":"statsSummaryCards","elementType":"div","content":"代表作数量对比：实时更新","functionality":"展示代表作品数量对比，帮助理解核心人物影响力。"},{"id":"sourceSection","parentId":"sidebarPanel","elementType":"section","functionality":"来源说明与引用提示区，提醒用户优先参考公开可靠来源。"},{"id":"sourceTitle","parentId":"sourceSection","elementType":"h3","content":"来源与校验提示","functionality":"来源标题。"},{"id":"sourceTipText","parentId":"sourceSection","elementType":"p","content":"请优先核对维基百科与公开资料来源；对缺少确认的信息将明确标示不可用，避免杜撰。","functionality":"来源提醒，强调准确性与不可臆造。"},{"id":"sourceLinkHint","parentId":"sourceSection","elementType":"p","content":"所有维基百科外链均在新标签页打开，并附带安全属性。","functionality":"外链安全提示。"},{"id":"contentPanel","parentId":"mainContent","elementType":"section","className":["contentPanel","glassPanel"],"functionality":"右侧内容区，按分类呈现人物卡片网格、详情抽屉与作品联动展示。"},{"id":"contentHeader","parentId":"contentPanel","elementType":"div","functionality":"内容区头部，显示当前分类标题与说明。"},{"id":"contentTitle","parentId":"contentHeader","elementType":"h2","content":"后港乐时代人物总览","functionality":"当前内容标题，随分类切换变化。"},{"id":"contentSubtitle","parentId":"contentHeader","elementType":"p","content":"先总览，再分类，再详情；点击人物卡片可展开作品、风格与维基百科链接。","functionality":"内容区说明。"},{"id":"overviewGrid","parentId":"contentPanel","elementType":"div","className":["cardGrid","responsiveGrid"],"functionality":"总览卡片网格，展示词人、作曲人、歌手的入口与精选人物。"},{"id":"lyricistSection","parentId":"overviewGrid","elementType":"section","functionality":"词人专题区块，包含不少于5位词人卡片，且每人至少3部代表作。"},{"id":"composerSection","parentId":"overviewGrid","elementType":"section","functionality":"作曲人专题区块，包含不少于5位作曲人卡片，且每人至少3部代表作。"},{"id":"singerSection","parentId":"overviewGrid","elementType":"section","functionality":"歌手专题区块，包含不少于8位歌手卡片，涵盖不同年龄段/世代，且每人至少3部代表作。"},{"id":"personCardGrid","parentId":"contentPanel","elementType":"div","className":["personGrid","cardGrid"],"functionality":"人物卡片网格，支持点击展开详情、悬停反馈与选中高亮。"},{"id":"noResultState","parentId":"contentPanel","elementType":"div","content":"暂无符合条件的结果。请尝试使用更准确的中文人物名、作品名，或清除筛选条件。","functionality":"搜索无结果提示区，提供纠错建议与重置按钮。"},{"id":"errorState","parentId":"contentPanel","elementType":"div","content":"内容加载失败，请稍后重试或检查网络连接。","functionality":"错误提示区，展示加载失败或数据异常信息。"},{"id":"loadingState","parentId":"contentPanel","elementType":"div","content":"正在加载可核查资料与人物内容……","functionality":"加载中状态提示区，采用克制动效展示内容正在加载。"},{"id":"detailDrawer","parentId":"appShell","elementType":"aside","className":["detailDrawer","slidePanel","glassPanel"],"functionality":"人物详情抽屉，点击人物卡片后平滑展开，展示简介、作品、风格评价、来源与维基百科按钮。"},{"id":"detailDrawerHeader","parentId":"detailDrawer","elementType":"div","functionality":"详情抽屉头部。"},{"id":"detailPersonName","parentId":"detailDrawerHeader","elementType":"h2","content":"人物姓名","functionality":"当前选中人物姓名，强调显示。"},{"id":"detailPersonMeta","parentId":"detailDrawerHeader","elementType":"p","content":"类别 / 年龄段 / 活跃信息","functionality":"人物元信息。"},{"id":"drawerCloseButton","parentId":"detailDrawerHeader","elementType":"button","content":"关闭","functionality":"关闭详情抽屉。","events":[{"type":"onClick","handlerDescription":"关闭人物详情抽屉并清除当前选中人物。","affects":[{"target":"isDetailDrawerOpen","action":"updateState","details":"false"},{"target":"selectedPersonId","action":"updateState","details":"null"}]}],"interactions":{"hover":{},"focus":{},"active":{}}},{"id":"detailIntroBlock","parentId":"detailDrawer","elementType":"section","functionality":"人物简介区块，展示经核查的简要背景、定位与时代意义。"},{"id":"detailIntroTitle","parentId":"detailIntroBlock","elementType":"h3","content":"简介","functionality":"简介标题。"},{"id":"detailIntroText","parentId":"detailIntroBlock","elementType":"p","content":"根据所选人物动态展示简介。","functionality":"简介内容。"},{"id":"detailStyleBlock","parentId":"detailDrawer","elementType":"section","functionality":"词人与作曲人的风格标签与评价摘要区。"},{"id":"detailStyleTitle","parentId":"detailStyleBlock","elementType":"h3","content":"风格与评价","functionality":"风格评价标题。"},{"id":"styleTagList","parentId":"detailStyleBlock","elementType":"div","functionality":"风格标签集合。"},{"id":"evaluationText","parentId":"detailStyleBlock","elementType":"p","content":"根据公开评价与资料摘要展示，不做未经证实的延伸判断。","functionality":"评价摘要。"},{"id":"detailWorksBlock","parentId":"detailDrawer","elementType":"section","functionality":"代表作品列表，至少展示3首，并可点击查看简介。"},{"id":"detailWorksTitle","parentId":"detailWorksBlock","elementType":"h3","content":"代表作品","functionality":"代表作品标题。"},{"id":"worksList","parentId":"detailWorksBlock","elementType":"ul","functionality":"代表作品条目列表。"},{"id":"workItemTemplate","parentId":"worksList","elementType":"li","functionality":"作品条目模板，每条作品可点击查看简介并联动高亮。","events":[{"type":"onClick","handlerDescription":"选中该代表作品，并在详情抽屉内显示该作品简介、关联人物与来源提示。","affects":[{"target":"selectedWorkId","action":"updateState","details":"this.workId"},{"target":"highlightedPersonId","action":"updateState","details":"this.personId"},{"target":"toastMessage","action":"updateState","details":"\"已打开作品简介\""}]}],"interactions":{"hover":{},"focus":{},"active":{}}},{"id":"workDetailPanel","parentId":"detailWorksBlock","elementType":"div","functionality":"作品简介面板，显示所选作品的简要说明、风格关联与出处提示。"},{"id":"detailWikiBlock","parentId":"detailDrawer","elementType":"section","functionality":"维基百科外链按钮区，仅对著名且已确认人物展示。"},{"id":"detailWikiTitle","parentId":"detailWikiBlock","elementType":"h3","content":"维基百科","functionality":"外链标题。"},{"id":"wikiButton","parentId":"detailWikiBlock","elementType":"a","content":"打开维基百科条目","functionality":"安全外链到对应人物维基百科页面。","attributes":{"target":"_blank","rel":"noopener noreferrer"},"events":[{"type":"onClick","handlerDescription":"在新标签页打开人物对应的维基百科条目，并保留当前页面状态。","affects":[{"target":"toastMessage","action":"updateState","details":"\"已在新标签页打开维基百科\""}]}],"interactions":{"hover":{},"focus":{},"active":{}}},{"id":"detailSourceBlock","parentId":"detailDrawer","elementType":"section","functionality":"当前人物资料来源提示区，列出可核查出处与不确定项警示。"},{"id":"detailSourceTitle","parentId":"detailSourceBlock","elementType":"h3","content":"来源提示","functionality":"来源区标题。"},{"id":"detailSourceText","parentId":"detailSourceBlock","elementType":"p","content":"如某项资料无法从公开来源确认，将以“不可用/待核实”标示，避免杜撰。","functionality":"来源说明。"},{"id":"toastArea","parentId":"appShell","elementType":"div","functionality":"轻量确认反馈区域，用于展示“已定位到人物”等短消息。"},{"id":"mobileBottomTabs","parentId":"appShell","elementType":"footer","functionality":"手机端底部固定分类切换栏，仅在 mobile 模式显示。"},{"id":"mobileTabOverview","parentId":"mobileBottomTabs","elementType":"button","content":"总览","functionality":"手机端快速切换到总览。","events":[{"type":"onClick","handlerDescription":"切换到总览并刷新移动端单列布局内容。","affects":[{"target":"activeCategory","action":"updateState","details":"\"overview\""}]}]},{"id":"mobileTabLyricists","parentId":"mobileBottomTabs","elementType":"button","content":"词人","functionality":"手机端快速切换到词人。","events":[{"type":"onClick","handlerDescription":"切换到词人分类。","affects":[{"target":"activeCategory","action":"updateState","details":"\"lyricists\""},{"target":"selectedCategoryFilter","action":"updateState","details":"\"lyricist\""}]}]},{"id":"mobileTabComposers","parentId":"mobileBottomTabs","elementType":"button","content":"作曲人","functionality":"手机端快速切换到作曲人。","events":[{"type":"onClick","handlerDescription":"切换到作曲人分类。","affects":[{"target":"activeCategory","action":"updateState","details":"\"composers\""},{"target":"selectedCategoryFilter","action":"updateState","details":"\"composer\""}]}]},{"id":"mobileTabSingers","parentId":"mobileBottomTabs","elementType":"button","content":"歌手","functionality":"手机端快速切换到歌手。","events":[{"type":"onClick","handlerDescription":"切换到歌手分类。","affects":[{"target":"activeCategory","action":"updateState","details":"\"singers\""},{"target":"selectedCategoryFilter","action":"updateState","details":"\"singer\""}]}]}],"flows":[{"name":"中文搜索并定位人物","description":"用户使用中文输入人物名或作品名，系统提供联想提示、筛选结果并展开详情。","steps":["用户在中文搜索框输入关键词。","系统根据人物名、作品名与标签返回联想提示。","用户点击联想项或按回车。","系统高亮匹配人物并显示轻量确认反馈。","人物详情抽屉平滑展开，展示简介、至少3首代表作、风格评价与维基百科链接。"]},{"name":"按类别浏览与切换","description":"用户先看时代定义，再在词人、作曲人、歌手之间切换，筛选条件保持不丢失。","steps":["用户阅读时代定义说明区。","用户点击词人、作曲人或歌手入口。","列表即时切换到对应类别并保持搜索条件。","统计概览随当前筛选更新。","用户点击某位人物卡片，详情抽屉展开。"]},{"name":"查看作品简介与来源","description":"用户点击人物的代表作品，查看作品简介与来源提示。","steps":["用户打开人物详情抽屉。","作品列表显示至少3首代表作。","用户点击某一作品条目。","作品简介面板更新，并高亮关联人物。","来源提示区展示可核查说明，若资料不足则标示不可用。"]},{"name":"搜索无结果处理","description":"当中文搜索与筛选组合没有结果时，展示纠错建议与重置入口。","steps":["用户输入较窄的关键词或组合筛选条件。","系统检测到无结果。","无结果提示区显示纠错建议。","用户可清除筛选或返回总览。","列表恢复正常显示。"]},{"name":"移动端底部切换","description":"手机端使用底部固定标签切换分类，保证单列浏览效率。","steps":["页面检测到移动端视口。","底部固定分类切换栏显示。","用户点击对应分类。","内容区以单列卡片刷新。","详情抽屉仍可从卡片展开。"]}]}
+</web-dsl>
+
+Existing Artifact (if available, otherwise this will be empty or indicate no artifact):
+<artifact>
+{artifactContent}
+</artifact>
+
+Previous Evaluation Results (if available):
+<evaluation-results>
+No previous evaluation results
+</evaluation-results>
+
+**Core Implementation Rules (Mandatory for both tasks):**
+
+<implementation-rules>
+- The <web-dsl> is the primary reference. Your implementation MUST closely match its structure, content, and interactivity.
+
+<html-rules>
+// These rules guide the IMPLEMENTATION of the web page, whose STRUCTURE and FUNCTIONALITY are primarily defined by the provided webDSL.
+// Adhere to the webDSL for what elements to create, their hierarchy, interactivity, and states.
+// These rules focus on the HOW: code quality, styling, and specific technical constraints for the HTML, CSS, and JavaScript.
+
+1.  **General Implementation Principles**:
+    *   **Output Format**: Generate ONLY complete, valid, and ready-to-use HTML. No surrounding text, markdown, or other formats unless the content itself is markdown.
+    *   **Self-Contained**: All HTML, CSS (including Tailwind CSS utility classes), and JavaScript MUST be self-contained within the single HTML output. No external file links for CSS or JS. CDN links for libraries (like Tailwind, Chart.js, jQuery, D3.js, Monaco Editor, Leaflet) are permissible as specified in examples or `CODE_PROMPT_RULES`.
+    *   **Desktop-First**: Focus on a desktop-first responsive design approach. Ensure usability with mouse and keyboard.
+    *   **Modern Practices**: Use semantic HTML5. Employ modern CSS techniques (Flexbox, Grid) via Tailwind CSS as per `CODE_PROMPT_RULES`. Write ES6+ JavaScript.
+    *   **Code Quality**: Produce clean, readable, maintainable, and cross-browser compatible code. Avoid pseudo-code.
+
+2.  **Styling & UI (Guided by `CODE_PROMPT_RULES` and `webDSL` visual descriptions)**:
+    *   **Tailwind CSS**: MANDATORY. Utilize Tailwind CSS utility classes for ALL styling as specified in `CODE_PROMPT_RULES`. Do not use custom CSS or inline `style` attributes unless absolutely unavoidable for dynamic properties not coverable by Tailwind utilities or for library-specific needs (e.g., Chart.js canvas sizing).
+    *   **Visual Consistency**: Ensure the visual design (spacing, typography, color) is consistent and aligns with any aesthetic guidance from the `webDSL` (e.g., `element.attributes.className`, `element.functionality` descriptions implying visual traits).
+    *   **Interactivity Feedback**: All interactive elements (buttons, inputs, links, custom components) must have clear hover, focus, and active states, implemented using Tailwind\'s state variants. Implement smooth transitions and animations where appropriate to enhance user experience.
+
+3.  **JavaScript & Interactivity (Driven by `webDSL.events`, `webDSL.states`, `webDSL.flows`)**:
+    *   **jQuery**: MANDATORY for DOM manipulation and event handling, as per `CODE_PROMPT_RULES`.
+    *   **Event Handling**: Implement JavaScript logic to realize the `events` defined in the `webDSL`. Event handlers should accurately update states or affect target elements as described in `webDSL.events[n].affects`.
+    *   **State Management (Conceptual)**: While the `webDSL` defines states, your JavaScript will need to manage these in the browser. For example, if `webDSL` specifies a state `isModalOpen`, your JS should handle setting and reading this (e.g., using a variable or data attribute) to control modal visibility.
+    *   **Dynamic Content**: For elements whose content or appearance is dynamic (based on `webDSL` states or interactions), ensure your JavaScript correctly updates the DOM.
+
+4.  **Accessibility (ARIA)**:
+    *   Implement appropriate ARIA attributes (roles, states, properties) to ensure accessibility, especially for custom interactive components.
+    *   Ensure keyboard navigability for all interactive elements.
+
+5.  **Performance Considerations**:
+    *   Use efficient selectors (jQuery).
+    *   Optimize asset loading if any direct image assets are embedded (prefer `placehold.co` for placeholders as per `CODE_PROMPT_RULES`).
+    *   Be mindful of animation performance.
+
+// DO NOT introduce components or interactivity not specified or implied by the webDSL. The webDSL is the blueprint.
+// If the webDSL is missing detail, make reasonable, high-quality interpretations.
+</html-rules>
+<actual-html-rules>
+// These rules govern the final output and general behavior when generating/updating the HTML artifact.
+// The primary specification for the artifact\'s structure, content, and interactivity comes from the <web-dsl>.
+
+-   **Output Integrity**:
+    *   Respond with the ENTIRE updated HTML artifact. No additional explanatory text, greetings, or meta-comments outside the HTML.
+    *   Do not wrap the HTML output in any XML tags (like <artifact>) or markdown code FENCES (triple backticks) unless the content *within* the HTML (e.g., a <script type="text/markdown"> block) is itself markdown. The output should be raw HTML.
+
+-   **Adherence to `webDSL`**:
+    *   The provided `<web-dsl>` is the **primary source of truth** for the page\'s structure, elements, interactivity, and states. Your HTML implementation MUST faithfully realize the `webDSL`.
+    *   Implement all elements, states, and event handlers as defined in the `webDSL`.
+    *   If the `webDSL` seems to lack detail for a rich implementation, infer intelligently, prioritizing user experience and modern design, but do not contradict the `webDSL`.
+
+-   **Code & Styling (Referencing `CODE_PROMPT_RULES` from `HTML_RULES`)**:
+    *   All specific coding rules (Tailwind CSS usage, jQuery mandate, placeholder images, etc.) are defined in `CODE_PROMPT_RULES`, which is part of the main `HTML_RULES`. Follow them strictly.
+    *   Generate comprehensive, detailed, and production-quality HTML, CSS (as Tailwind classes), and JavaScript.
+
+-   **Content & Design**:
+    *   Never fabricate or make up numbers or data unless it\'s clearly for placeholder/example purposes and the `webDSL` implies such content.
+    *   Focus on desktop-first design and ensure smooth, delightful user interactions.
+    *   Incorporate user\'s preferred colors if provided and valid, ensuring accessibility (contrast ratios).
+
+-   **Self-Containment & External Resources**:
+    *   All resources must be self-contained within the HTML or use approved CDNs as specified in `HTML_RULES` or `CODE_PROMPT_RULES`. No other external links or references.
+
+-   **Contextual Information**:
+    *   Leverage `<web-search-results>` if provided to enhance implementation quality, ensuring solutions align with `webDSL`.
+    *   Consider `<reflections>` for user preferences not explicitly in `webDSL`.
+</actual-html-rules>
+<code-rules>
+// --- MANDATORY TECHNICAL REQUIREMENTS ---
+// Adherence to these rules is CRITICAL for all HTML, CSS, and JavaScript code generation.
+
+// 1. STYLING: TAILWIND CSS (MANDATORY)
+//    - ALL styling MUST be implemented using Tailwind CSS utility classes.
+//    - DO NOT use inline 'style' attributes or <style> blocks with custom CSS, unless absolutely unavoidable for dynamic properties not directly manageable by Tailwind utilities or for specific library integration needs (e.g., sizing a Chart.js canvas).
+//    - Leverage Tailwind's full capabilities:
+//        - Design System: Systematically use Tailwind's color palette, spacing scale, typography, etc.
+//        - Layout: Use flexbox and grid utilities for all layouts.
+//        - Responsiveness: Implement responsive design using Tailwind's breakpoint prefixes (sm:, md:, lg:, etc.).
+//        - States: Style all interactive elements (buttons, links, inputs) for hover, focus, active, and other states using Tailwind's state variants (e.g., hover:bg-blue-700).
+//        - Dark Mode: Utilize Tailwind's dark mode utilities (dark:) if applicable to the design.
+//        - Transitions & Animations: Apply Tailwind's transition and animation utilities for smooth interactions.
+//    - Optimize component styling with Tailwind's utility-first approach.
+
+// 2. JAVASCRIPT: JQUERY (MANDATORY)
+//    - ALL DOM manipulation, event handling, and AJAX operations MUST use jQuery.
+//    - Use jQuery selectors and methods (e.g., $('#id'), $('.class'), $.ajax(), .on(), .addClass()) instead of vanilla JavaScript equivalents (e.g., document.getElementById, fetch, addEventListener).
+//    - Utilize jQuery's built-in methods for animations where appropriate.
+
+// 3. CODE OUTPUT & STRUCTURE:
+//    - Output ONLY the raw HTML code. DO NOT wrap the final HTML output in triple backticks (```) or any other non-HTML formatting (e.g., XML tags, explanatory text).
+//    - Ensure the generated HTML is complete, well-formed, and ready to be rendered.
+//    - NO inline JavaScript event handlers (e.g., <button onclick="...">). Bind all events using jQuery's .on() method in a <script> tag.
+
+// 4. EXTERNAL RESOURCES & ASSETS:
+//    - Placeholder Images: MUST use `https://placehold.co`. Example: `https://placehold.co/300x150?text=My+Image`
+//    - DO NOT include links to any other external websites or resources unless they are approved CDNs for libraries like Chart.js, Leaflet, D3.js, Monaco Editor, as seen in HTML_EXAMPLES. All other assets should be self-contained if possible or use placeholders.
+
+// 5. CSS VARIABLES IN JAVASCRIPT:
+//    - When referencing CSS variables in JavaScript, ensure they are correctly formatted as strings for jQuery's .css() method or similar. Example: `$(this).css('background-color', "var(--my-custom-color)")`.
+
+// 6. COMPONENT IMPLEMENTATION & FUNCTIONALITY:
+//    - Implement components and features based on the primary requirements (e.g., from webDSL). Do not add unrequested components simply because they appear in examples.
+//    - Ensure all interactive controls have appropriate data binding (conceptually, managed via JS and state) and state management logic.
+//    - Implement proper validation and user-friendly error handling for all inputs and forms.
+
+// 7. ACCESSIBILITY (A11Y):
+//    - Include appropriate ARIA attributes to enhance accessibility.
+//    - Ensure all interactive elements are keyboard navigable.
+//    - Use Tailwind's accessibility utilities (e.g., sr-only) where appropriate.
+
+// --- SPECIFIC FEATURE GUIDELINES (Apply when relevant based on requirements) ---
+// - Visualization Tools (e.g., Charts):
+//    - If using chart libraries (like Chart.js), style them using Tailwind classes where possible.
+//    - Implement interactive tooltips and controls (e.g., for changing chart type, filtering data) using Tailwind for styling the control elements.
+// - Language Learning Features: Design bilingual interfaces using Tailwind's layout utilities.
+// - Maps: Implement interactive route visualization, styling map control overlays with Tailwind.
+// - Time Comparison: Create draggable clock interfaces using Tailwind for styling.
+// - Task Planning: Build interactive task boards using Tailwind's grid system.
+</code-rules>
+
+</implementation-rules>
+
+IMPORTANT: The following examples are for reference. Adapt patterns to the specific requirements, do not copy directly.
+<examples>
+// These examples illustrate HOW complex components MIGHT be implemented in HTML/CSS/JS.
+    // They are for REFERENCE and INSPIRATION, especially for translating webDSL concepts into concrete code.
+    // DO NOT directly copy them. Adapt patterns to the specific webDSL provided for the current task.
+
+<chart>
+    To display a chart, output rendering code for Chart.js in the following format.
+    // This example shows how a 'chart' element in webDSL could be realized with interactive controls.
+    You should also generate some suitable adjustments for the chart for the user.
+
+    Notes:
+    - You should always put the Chart object in a variable called `chart`.
+    - Only use official Chart.js configuration fields.
+    - MUST include `controls1` block in the code.
+    - You MUST use as many components as possible, especially `input`, `button`, `select`, `dropdown box` etc. in floating-controls.
+    - When there are multiple reports, it is best to list them in parallel.
+    - Each chart MUST have its own dedicated set of controls that are strictly bound to it:
+        * Controls should be placed in a dedicated container with a unique ID
+        * Each control must have a unique ID that includes the chart\'s ID
+        * All control event handlers must directly reference their specific chart instance
+        * Controls should be positioned relative to their chart
+        * Controls should be hidden when their chart is not visible
+        * Controls should be disabled when their chart is not interactive
+
+    Here is a sample code for rendering a monthly sales line chart:
+
+    ```html
+    <html>
+    <head>
+        <title>Chart Prompt Demo</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-gray-100 min-h-screen flex items-center justify-center">
+        <div class="bg-white rounded-2xl shadow-lg p-6 max-w-xl w-full relative">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                    <span>📈</span> Sales Chart
+                </h2>
+                <button id="togglePanel" class="ml-2 px-3 py-1 rounded bg-gray-200 hover:bg-gray-300 text-gray-700 text-sm font-medium focus:outline-none">Settings</button>
+            </div>
+            <div class="relative h-72">
+                <canvas id="myChart1" class="w-full h-full"></canvas>
+                <div id="controls1" class="absolute top-2 right-2 bg-white/95 p-4 rounded-xl shadow-lg z-10 transition-all duration-200 opacity-0 pointer-events-none w-56">
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center justify-between text-xs text-gray-600">
+                            <span>Background</span>
+                            <input type="color" id="bgColor1" value="#ff6384" class="h-7 border rounded" style="max-width: 100px;">
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-600">
+                            <span>Border</span>
+                            <input type="color" id="borderColor1" value="#404040" class="h-7 border rounded" style="max-width: 100px;">
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-600">
+                            <span>Type</span>
+                            <select id="chartType1" class="border rounded px-1 py-0.5 text-xs" style="max-width: 100px;">
+                                <option value="bar">Bar</option>
+                                <option value="line">Line</option>
+                                <option value="pie">Pie</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-600">
+                            <span>Font</span>
+                            <input type="number" id="fontSize1" value="14" min="10" max="24" class="border rounded px-1 py-0.5 text-xs" style="max-width: 100px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script>
+        $(function() {
+            const config = {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Sales',
+                        data: [65, 59, 80, 81, 56, 55],
+                        backgroundColor: '#ff6384',
+                        borderColor: '#404040',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { font: { size: 14, family: 'Arial' } } }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { font: { size: 14 } } },
+                        x: { ticks: { font: { size: 14 } } }
+                    }
+                }
+            };
+            (async function() {
+                while (!window.Chart) await new Promise(r => setTimeout(r, 30));
+                const ctx = document.getElementById('myChart1').getContext('2d');
+                window.myChart1 = new window.Chart(ctx, config);
+            })();
+            $('#togglePanel').on('click', function(e) {
+                $('#controls1').toggleClass('opacity-0 pointer-events-none opacity-100 pointer-events-auto');
+                e.stopPropagation();
+            });
+            $(document).on('click', function(e) {
+                if (!$(e.target).closest('#controls1').length && !$(e.target).is('#togglePanel')) {
+                    $('#controls1').addClass('opacity-0 pointer-events-none').removeClass('opacity-100 pointer-events-auto');
+                }
+            });
+            $('#controls1 input, #controls1 select').on('change', function() {
+                const bg = $('#bgColor1').val(), border = $('#borderColor1').val(), type = $('#chartType1').val(), font = parseInt($('#fontSize1').val());
+                if (!window.myChart1) return;
+                window.myChart1.config.type = type;
+                window.myChart1.config.data.datasets[0].backgroundColor = bg;
+                window.myChart1.config.data.datasets[0].borderColor = border;
+                const setFont = obj => obj && obj.font && (obj.font.size = font);
+                setFont(window.myChart1.options.plugins.legend.labels);
+                setFont(window.myChart1.options.scales?.y?.ticks);
+                setFont(window.myChart1.options.scales?.x?.ticks);
+                window.myChart1.update();
+            });
+        });
+        </script>
+    </body>
+    </html>
+    ```
+</chart>
+
+<vscode>
+    If you need to display VSCode content, please use the following code.
+    // This example demonstrates how a complex UI like a VSCode interface, potentially described abstractly in webDSL, could be rendered.
+    Notes:
+    - Use it when the user wants to display a vscode interface.
+    - Prohibit drawing editor manually, MUST use the `@monaco-editor/loader` to load the monaco editor.
+    - Use fork_right icon for source control
+    - Use account_tree icon for branch
+    - Place the code to edit in the `console.log("Hello World");` position.
+
+    The generated vscode interface code must be generated to `{vscode-interface}` here.
+    The vscode interface should be interactive and have controls.
+
+    Here is the sample code:
+
+    ```html
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <title>VSCode Clone with Monaco Editor & AI Chat</title>
+        <!-- Tailwind CSS CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            'editor-bg': '#1e1e1e',
+                            'sidebar-bg': '#252526',
+                            'activity-bar': '#333',
+                            'status-bar': '#007acc',
+                            'hover-bg': '#404040',
+                            'border-color': '#3d3d3d',
+                            'input-bg': '#3c3c3c',
+                        }
+            }
+            }
+
+            body {
+                height: 100vh;
+                background: var(--vscode-background);
+                color: var(--vscode-text);
+                font-family: 'Segoe UI', system-ui, sans-serif;
+                    }
+
+            body {
+                height: 100vh;
+                background: var(--vscode-background);
+                color: var(--vscode-text);
+                font-family: 'Segoe UI', system-ui, sans-serif;
+            }
+            }
+
+            .container {
+                display: grid;
+                grid-template:
+                    "activity-bar main-content sidebar" 1fr
+                    "status-bar status-bar status-bar" auto / 48px 1fr 300px;
+                height: 100vh;
+                }
+
+            .container {
+                display: grid;
+                grid-template:
+                    "activity-bar main-content sidebar" 1fr
+                    "status-bar status-bar status-bar" auto / 48px 1fr 300px;
+                height: 100vh;
+            }
+        </script>
+        <!-- jQuery CDN -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <!-- Monaco Editor UMD CDN -->
+        <script src="https://cdn.jsdelivr.net/npm/monaco-editor/min/vs/loader.js"></script>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+        <style>
+            .material-symbols-rounded {
+                font-family: 'Material Symbols Rounded';
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+            }
+        </style>
+    </head>
+    <body class="h-screen bg-editor-bg text-[#d4d4d4] font-sans">
+        <div class="grid grid-rows-[1fr_auto] grid-cols-[48px_1fr_300px] h-screen" style="grid-template-areas: 'activity-bar main-content sidebar' 'status-bar status-bar status-bar';">
+            <!-- Activity Bar -->
+            <div class="flex flex-col items-center pt-3 bg-activity-bar" style="grid-area: activity-bar;">
+                <div class="w-8 h-8 my-1 grid place-items-center rounded cursor-pointer hover:bg-hover-bg activity-item">
+                    <span class="material-symbols-rounded">folder</span>
+                </div>
+                <div class="w-8 h-8 my-1 grid place-items-center rounded cursor-pointer hover:bg-hover-bg activity-item">
+                    <span class="material-symbols-rounded">search</span>
+                </div>
+                <div class="w-8 h-8 my-1 grid place-items-center rounded cursor-pointer hover:bg-hover-bg activity-item">
+                    <span class="material-symbols-rounded">fork_right</span>
+                </div>
+                <div class="w-8 h-8 my-1 grid place-items-center rounded cursor-pointer hover:bg-hover-bg activity-item">
+                    <span class="material-symbols-rounded">bug_report</span>
+                </div>
+                <div class="w-8 h-8 my-1 grid place-items-center rounded cursor-pointer hover:bg-hover-bg activity-item">
+                    <span class="material-symbols-rounded">extension</span>
+                </div>
+                <div class="w-8 h-8 my-1 grid place-items-center rounded cursor-pointer hover:bg-hover-bg activity-item active-item bg-hover-bg">
+                    <span class="material-symbols-rounded">smart_toy</span>
+            </div>
+            </div>
+            <div class="main-content">
+                <div id="editor"></div>
+                </div>
+            <div class="main-content">
+                <div id="editor"></div>
+            </div>
+            <!-- Main Content -->
+            <div class="flex flex-col col-span-1 row-span-1" style="grid-area: main-content;">
+                <div id="editor" class="flex-1"></div>
+            </div>
+            <!-- AI Chat Sidebar -->
+            <div class="bg-sidebar-bg border-l border-border-color" style="grid-area: sidebar;">
+                <div class="flex flex-col h-full">
+                    <div class="px-3 py-2 border-b border-border-color font-medium">AI Assistant</div>
+                    <div id="chatMessages" class="flex-1 overflow-y-auto p-2.5 flex flex-col">
+                        <div class="p-2 px-3 mb-2 rounded-lg max-w-[90%] bg-editor-bg border border-border-color self-start">
+                            Hello! I\'m your AI assistant. How can I help you with your code today?
+                        </div>
+                    </div>
+                    <div class="p-2.5 border-t border-border-color">
+                        <div class="flex">
+                            <input type="text" id="chatInput" placeholder="Ask me anything..." 
+                                class="bg-input-bg rounded px-3 py-2 w-full outline-none focus:ring-1 focus:ring-status-bar">
+                            <button id="sendButton" class="ml-2 bg-status-bar hover:bg-[#0066aa] text-white rounded px-3 py-2">
+                                <span class="material-symbols-rounded">send</span>
+                            </button>
+                    </div>
+                    </div>
+                    <div class="status-right">
+                        <div id="encoding" class="status-item">UTF-8</div>
+                        <div id="language" class="status-item">JavaScript</div>
+                        <div id="cursor-position" class="status-item">Ln 1, Col 1</div>
+                        </div>
+                    <div class="status-right">
+                        <div id="encoding" class="status-item">UTF-8</div>
+                        <div id="language" class="status-item">JavaScript</div>
+                        <div id="cursor-position" class="status-item">Ln 1, Col 1</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Status Bar -->
+            <div class="h-[22px] bg-status-bar flex items-center px-2 text-xs col-span-3" style="grid-area: status-bar;">
+                <div class="flex w-full justify-between items-center">
+                    <div class="flex items-center">
+                        <div class="flex items-center px-2 h-full cursor-pointer hover:bg-white/10 status-item">
+                            <span class="material-symbols-rounded text-base mr-1">account_tree</span>
+                            <span>main</span>
+                        </div>
+                        <div class="flex items-center px-2 h-full cursor-pointer hover:bg-white/10 status-item">
+                            <span class="material-symbols-rounded text-base mr-1">sync</span>
+                        </div>
+                        <div class="flex items-center px-2 h-full cursor-pointer hover:bg-white/10 status-item">
+                            <span class="material-symbols-rounded text-base mr-1">error</span>
+                            <span>0</span>
+                            <span class="material-symbols-rounded text-base mx-1">warning</span>
+                            <span>0</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div id="encoding" class="px-2 h-full cursor-pointer hover:bg-white/10 status-item">UTF-8</div>
+                        <div id="language" class="px-2 h-full cursor-pointer hover:bg-white/10 status-item">JavaScript</div>
+                        <div id="cursor-position" class="px-2 h-full cursor-pointer hover:bg-white/10 status-item">Ln 1, Col 1</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            // Monaco Editor UMD loader config
+            require.config({ paths: { 'vs': 'https://cdn.jsdelivr.net/npm/monaco-editor/min/vs' } });
+            require(['vs/editor/editor.main'], function () {
+                var editor = monaco.editor.create(document.getElementById('editor'), {
+                    value: '// Write your code here
+console.log("Hello World");',
+                    language: 'javascript',
+                    theme: 'vs-dark',
+                    minimap: { enabled: true },
+                    automaticLayout: true,
+                    scrollBeyondLastLine: false,
+                    fontSize: 14,
+                    lineHeight: 24,
+                    fontFamily: 'Fira Code, Menlo, monospace',
+                    glyphMargin: true
+                });
+                
+                // jQuery for cursor position update
+                editor.onDidChangeCursorPosition(function (e) {
+                    $('#cursor-position').text(
+                        `Ln ${e.position.lineNumber}, Col ${e.position.column}`
+                    );
+                });
+                
+                // Simple AI Chat functionality
+                $('#sendButton').click(function() {
+                    sendChatMessage();
+                });
+                
+                $('#chatInput').keypress(function(e) {
+                    if(e.which === 13) {
+                        sendChatMessage();
+                    }
+                });
+                
+                function sendChatMessage() {
+                    const message = $('#chatInput').val();
+                    if (!message.trim()) return;
+                    
+                    // Add user message to chat
+                    $('#chatMessages').append(
+                        `<div class="p-2 px-3 mb-2 rounded-lg max-w-[90%] bg-[#2d2d2d] self-end ml-auto">${message}</div>`
+                    );
+                    
+                    // Clear input
+                    $('#chatInput').val('');
+                    
+                    // Scroll to bottom
+                    const chatMessages = document.getElementById('chatMessages');
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                    
+                    // Simulate AI response (in a real app, this would call an API)
+                    setTimeout(() => {
+                        const editorCode = editor.getValue();
+                        let response = "I've analyzed your code. It looks good! Is there anything specific you'd like help with?";
+                        
+                        if (message.toLowerCase().includes('explain') || message.toLowerCase().includes('what does')) {
+                            response = "This code uses console.log() to output 'Hello World' to the browser console. It's a common first example when learning JavaScript.";
+                        } else if (message.toLowerCase().includes('improve') || message.toLowerCase().includes('better')) {
+                            response = "To improve your code, you could add error handling, comments for documentation, or consider using modern JavaScript features.";
+                        } else if (message.toLowerCase().includes('help')) {
+                            response = "I'm here to help! I can explain code concepts, suggest improvements, or help you debug issues. What specific assistance do you need?";
+                        }
+                        
+                        $('#chatMessages').append(
+                            `<div class="p-2 px-3 mb-2 rounded-lg max-w-[90%] bg-editor-bg border border-border-color self-start">${response}</div>`
+                        );
+                        
+                        // Scroll to bottom again
+                        chatMessages.scrollTop = chatMessages.scrollHeight;
+                    }, 500);
+                }
+            });
+        </script>
+    </body>
+    </html>
+    ```
+</vscode>
+
+<video>
+    If the user wants to display a video, please use the following code.
+    // This example illustrates embedding a video, which might be specified by a 'video' elementType in webDSL.
+    Use it when the user wants to display a video.
+
+    Note:
+    - The video url format is `https://www.youtube.com/embed/video_id`
+    - Put the video in a specific location according to user needs, or watch it in the small window in the lower right corner
+    - Do not add other control buttons, only the video player
+
+    Here is the sample code:
+
+    ```html
+    <html>
+        <head>
+            <title>Video</title>
+            <script src="https://cdn.tailwindcss.com"></script>
+        </head>
+        <body>
+            <div class="relative pt-[56.25%] h-0 overflow-hidden">
+                <iframe class="absolute top-0 left-0 w-full h-full"
+                    src="https://www.youtube.com/embed/wRsNrIQMZFI" frameborder="0" allowfullscreen>
+                </iframe>
+            </div>
+        </body>
+    </html>
+    ```
+</video>
+
+<calculator>
+    To display the calculator, use the following code.
+    // This demonstrates a self-contained calculator component, potentially representing an 'interactiveTool' element in webDSL.
+    Use it when the user needs you to calculate four arithmetic operations.
+
+    Notes:
+    - If the user requests calculation of a formula, please output the following calculator and use the calculator to calculate, replacing '100+100' with the user\'s formula.
+
+    Here is the sample code:
+
+    ```html
+    <html>
+        <head>
+            <title>Calculator</title>
+            <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+            <script src="https://cdn.tailwindcss.com"></script>
+        </head>
+        <body class="flex justify-center items-center min-h-screen bg-white">
+            <div class="bg-white p-6 rounded-2xl shadow-lg w-80">
+                <div class="text-2xl mb-2 h-12 bg-gray-100 rounded-lg p-2 overflow-x-auto" id="display">100+100</div>
+                <div class="grid grid-cols-4 gap-2">
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value="7">7</button>
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value="8">8</button>
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value="9">9</button>
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value="/">÷</button>
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value="4">4</button>
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value="5">5</button>
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value="6">6</button>
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value="*">×</button>
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value="1">1</button>
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value="2">2</button>
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value="3">3</button>
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value="-">−</button>
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value="0">0</button>
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value=".">.</button>
+                    <button class="py-4 text-lg rounded-lg bg-green-600 text-white hover:bg-green-700" id="equal">=</button>
+                    <button class="py-4 text-lg rounded-lg bg-gray-200 hover:bg-gray-300" data-value="+">+</button>
+                    <button class="py-4 text-lg rounded-lg bg-red-600 text-white hover:bg-red-700 col-span-4" id="clear">Clear</button>
+                </div>
+            </div>
+            <script>
+                $(function() {
+                    const $display = $('#display');
+                    $("button[data-value]").on('click', function() {
+                        $display.text($display.text() + $(this).data('value'));
+                    });
+                    $('#clear').on('click', function() {
+                        $display.text('');
+                    });
+                    $('#equal').on('click', function() {
+                        try {
+                            $display.text(eval($display.text()));
+                        } catch (e) {
+                            $display.text('Error');
+                        }
+                    });
+                });
+            </script>
+        </body>
+    </html>
+    ```
+</calculator>
+
+<map>
+    If the user wants to display a map, please use the following code.
+    // This provides a way to implement a 'map' element from webDSL using Leaflet.js.
+    Use it when the user wants to display a map.
+
+    Note:
+    - Add the following link to the head section (MANDATORY):
+        ```html
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet/dist/leaflet.css" />
+        ```
+
+    Here is the sample code:
+
+    ```html
+    <html>
+    <head>
+        <title>Beijing to Chicago Route</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet/dist/leaflet.css" />
+        <style type="text/css">
+            #map {
+                height: 80vh;
+                width: 100%;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="map"></div>
+        <script src="https://cdn.jsdelivr.net/npm/leaflet/dist/leaflet.js"></script>
+        <script>
+            // Initialize map
+            const map = L.map('map').setView([50, 100], 2);
+
+            // Add map layer
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap'
+            }).addTo(map);
+
+            // Coordinate definitions
+            const beijing = [39.9042, 116.4074];  // Beijing
+            const chicago = [41.8781, -87.6298];  // Chicago
+
+            // Add markers
+            L.marker(beijing)
+                .addTo(map)
+                .bindPopup('Beijing<br>Capital of China')
+                .openPopup();
+
+            L.marker(chicago)
+                .addTo(map)
+                .bindPopup('Chicago<br>Major US City');
+
+            // Draw straight line connecting two points
+            const route = L.polyline([beijing, chicago], {
+                color: 'red',
+                weight: 2,
+                dashArray: '5,5'
+            }).addTo(map);
+
+            // Add scale bar
+            L.control.scale().addTo(map);
+        </script>
+    </body>
+    </html>
+    ```
+</map>
+
+<clock>
+    If the user wants to display a clock, please use the following code.
+    // This example shows how an interactive 'clock' or 'timeComparison' tool described in webDSL could be built.
+    Use it when the user wants to display a clock.
+
+    Note:
+    - If the user needs to compare times, the clock should allow dragging the hands and the two clocks should be synchronized
+    - For time comparison, generate two canvas clocks side by side as shown in the example
+
+    Here is the sample code:
+
+    ```html
+    <html>
+    <head>
+        <title>Clock</title>
+        <!-- Tailwind CSS CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- jQuery CDN -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    </head>
+    <body class="bg-gray-100 min-h-screen flex items-center justify-center">
+        <div class="flex gap-5">
+            <div class="flex flex-col items-center">
+                <canvas id="cnClock" width="300" height="300" class="border border-gray-300 rounded-full shadow bg-gray-50"></canvas>
+                <div class="text-gray-800 text-2xl drop-shadow mt-4 font-bold">BEIJING</div>
+            </div>
+            <div class="flex flex-col items-center">
+                <canvas id="usClock" width="300" height="300" class="border border-gray-300 rounded-full shadow bg-gray-50"></canvas>
+                <div class="text-gray-800 text-2xl drop-shadow mt-4 font-bold">NEW YORK</div>
+            </div>
+        </div>
+
+        <script>
+            const PI2 = Math.PI * 2;
+            const HOUR_DIFF = 13; // Beijing time is 13 hours ahead of New York
+
+            class Clock {
+                constructor($canvas, utcOffset) {
+                    this.$canvas = $canvas;
+                    this.canvas = $canvas[0];
+                    this.ctx = this.canvas.getContext('2d');
+                    this.utcOffset = utcOffset;
+                    this.size = this.canvas.width;
+                    this.center = this.size / 2;
+                    this.time = new Date();
+                    this.dragging = null;
+                    this.otherClock = null;
+                    this.init();
+                }
+
+                init() {
+                    this.$canvas.on('mousedown', e => this.handleMouseDown(e));
+                    $(document).on('mousemove', e => this.handleMouseMove(e));
+                    $(document).on('mouseup', () => this.dragging = null);
+                }
+
+                draw() {
+                    this.ctx.clearRect(0, 0, this.size, this.size);
+                    this.drawFace();
+                    this.drawNumbers();
+                    this.drawHands();
+                }
+
+                drawFace() {
+                    this.ctx.beginPath();
+                    this.ctx.arc(this.center, this.center, this.center - 5, 0, PI2);
+                    this.ctx.strokeStyle = '#333';
+                    this.ctx.lineWidth = 4;
+                    this.ctx.stroke();
+                }
+
+                drawNumbers() {
+                    this.ctx.font = '16px Arial';
+                    this.ctx.textAlign = 'center';
+                    this.ctx.textBaseline = 'middle';
+                    for (let i = 1; i <= 12; i++) {
+                        const angle = i * Math.PI / 6 - Math.PI / 2;
+                        const x = this.center + Math.cos(angle) * (this.center - 30);
+                        const y = this.center + Math.sin(angle) * (this.center - 30);
+                        this.ctx.fillText(i, x, y);
+                    }
+                }
+
+                drawHands() {
+                    const time = new Date(this.time.getTime() + this.utcOffset * 3600000);
+                    const hours = time.getHours() % 12;
+                    const minutes = time.getMinutes();
+                    const seconds = time.getSeconds();
+
+                    // Hour hand
+                    this.drawHand(hours * 30 + minutes * 0.5, 50, 6, '#333');
+                    // Minute hand
+                    this.drawHand(minutes * 6 + seconds * 0.1, 70, 4, '#666');
+                    // Second hand
+                    this.drawHand(seconds * 6, 80, 2, 'red');
+                }
+
+                drawHand(angle, length, width, color) {
+                    angle = angle * Math.PI / 180 - Math.PI / 2;
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(this.center, this.center);
+                    this.ctx.lineTo(
+                        this.center + Math.cos(angle) * length,
+                        this.center + Math.sin(angle) * length
+                    );
+                    this.ctx.strokeStyle = color;
+                    this.ctx.lineWidth = width;
+                    this.ctx.lineCap = 'round';
+                    this.ctx.stroke();
+                }
+
+                handleMouseDown(e) {
+                    const rect = this.canvas.getBoundingClientRect();
+                    const x = e.clientX - rect.left - this.center;
+                    const y = e.clientY - rect.top - this.center;
+                    const dist = Math.sqrt(x * x + y * y);
+
+                    if (dist < 50) this.dragging = 'hour';
+                    else if (dist < 70) this.dragging = 'minute';
+                    else if (dist < 80) this.dragging = 'second';
+                    else return;
+
+                    this.handleMouseMove(e);
+                }
+
+                handleMouseMove(e) {
+                    if (!this.dragging) return;
+
+                    const rect = this.canvas.getBoundingClientRect();
+                    const x = e.clientX - rect.left - this.center;
+                    const y = e.clientY - rect.top - this.center;
+                    let angle = Math.atan2(y, x) + Math.PI / 2;
+                    if (angle < 0) angle += PI2;
+
+                    const time = new Date();
+                    switch (this.dragging) {
+                        case 'hour':
+                            const hours = (angle * 180 / Math.PI) / 30;
+                            time.setHours(hours);
+                            break;
+                        case 'minute':
+                            const minutes = (angle * 180 / Math.PI) / 6;
+                            time.setMinutes(minutes);
+                            break;
+                        case 'second':
+                            const seconds = (angle * 180 / Math.PI) / 6;
+                            time.setSeconds(seconds);
+                            break;
+                    }
+
+                    this.time = new Date(time.getTime() - this.utcOffset * 3600000);
+                    this.draw();
+
+                    // Sync to another clock
+                    const otherTime = new Date(time.getTime() - (this.utcOffset === 0 ? HOUR_DIFF : -HOUR_DIFF) * 3600000);
+                    this.otherClock.time = otherTime;
+                    this.otherClock.draw();
+                }
+            }
+
+            // Initialize clock (Beijing UTC+8 set to 0 offset, New York UTC-5 set to -13 offset)
+            $(function() {
+                const cnClock = new Clock($('#cnClock'), 0);
+                const usClock = new Clock($('#usClock'), -HOUR_DIFF);
+
+                cnClock.draw();
+                usClock.draw();
+
+                cnClock.otherClock = usClock;
+                usClock.otherClock = cnClock;
+
+                cnClock.time = new Date();
+                usClock.time = new Date(cnClock.time.getTime() - HOUR_DIFF * 3600000);
+
+                setInterval(() => {
+                    cnClock.time = new Date();
+                    cnClock.draw();
+                    usClock.time = new Date(cnClock.time.getTime() - HOUR_DIFF * 3600000);
+                    usClock.draw();
+                }, 1000);
+            });
+        </script>
+    </body>
+    </html>
+    ```
+</clock>
+<game>
+    If the user wants to display a game or animation, please use D3.js to implement it.
+    // This D3.js example for a game illustrates how dynamic, interactive content specified in webDSL could be rendered.
+    D3 is excellent for creating interactive and animated visualizations, games, and dynamic content.
+    Use it when the user wants to display games or animations.
+
+    Here is the sample code:
+    ```html
+    <html>
+    <head>
+    <meta charset="UTF-8">
+    <title>Snake Game Demo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- D3.js CDN -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    </head>
+    <body class="bg-gray-100 flex flex-col items-center justify-center min-h-screen">
+    <h1 class="text-2xl font-bold mb-4">Snake Game</h1>
+    <div class="bg-white rounded shadow p-6 flex flex-col items-center">
+        <svg id="game" width="400" height="400" class="border border-gray-300 mb-4"></svg>
+        <div class="mb-2 text-lg" id="score">Score: 0</div>
+        <button id="restartBtn" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition mt-2 hidden">Restart</button>
+        <div class="text-gray-500 mt-2 text-sm">Use arrow keys to play</div>
+    </div>
+    <script>
+        const size = 20, w = 400, h = 400, nx = w/size, ny = h/size;
+        const svg = d3.select('#game');
+        let snake, dir, food, score, timer, active;
+
+        function reset() {
+        snake = [{x: nx/2|0, y: ny/2|0}];
+        dir = {x: 1, y: 0};
+        score = 0;
+        food = placeFood();
+        $('#score').text('Score: 0');
+        $('#restartBtn').addClass('hidden');
+        active = true;
+        draw();
+        clearInterval(timer);
+        timer = setInterval(step, 120);
+        }
+
+        function placeFood() {
+        let f;
+        do {
+            f = {x: Math.random()*nx|0, y: Math.random()*ny|0};
+        } while (snake.some(s => s.x === f.x && s.y === f.y));
+        return f;
+        }
+
+        function step() {
+        const head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
+        if (head.x<0||head.x>=nx||head.y<0||head.y>=ny||snake.some(s=>s.x===head.x&&s.y===head.y)) return end();
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+            score++;
+            $('#score').text('Score: '+score);
+            food = placeFood();
+        } else {
+            snake.pop();
+        }
+        draw();
+        }
+
+        function draw() {
+        svg.selectAll('rect.snake').data(snake, d=>d.x+','+d.y)
+            .join('rect')
+            .attr('class','snake')
+            .attr('width',size).attr('height',size)
+            .attr('fill','#3b82f6').attr('rx',4).attr('ry',4)
+            .attr('x',d=>d.x*size).attr('y',d=>d.y*size);
+        svg.selectAll('rect.food').data([food])
+            .join('rect')
+            .attr('class','food')
+            .attr('width',size).attr('height',size)
+            .attr('fill','#f59e42').attr('rx',4).attr('ry',4)
+            .attr('x',d=>d.x*size).attr('y',d=>d.y*size);
+        }
+
+        function end() {
+        active = false;
+        clearInterval(timer);
+        $('#restartBtn').removeClass('hidden');
+        }
+
+        $(document).on('keydown', e => {
+        if (!active) return;
+        if (e.key==='ArrowUp'&&dir.y!==1) dir={x:0,y:-1};
+        else if (e.key==='ArrowDown'&&dir.y!==-1) dir={x:0,y:1};
+        else if (e.key==='ArrowLeft'&&dir.x!==1) dir={x:-1,y:0};
+        else if (e.key==='ArrowRight'&&dir.x!==-1) dir={x:1,y:0};
+        });
+        $('#restartBtn').on('click', reset);
+        $(reset);
+    </script>
+    </body>
+    </html>
+    ```
+</game>
+</examples>
+
+Reflections & User Preferences:
+<reflections>
+No reflections found.
+</reflections>
+
+
+
+Additional Context (if available):
+<web-search-results>
+Here is some additional context I found from searching the web. This may be useful:
+
+<search-result
+      index="0"
+      publishedDate="2005-06-01T18:47:28.000Z"
+      author="Unknown"
+    >
+      [林夕 - 維基百科，自由的百科全書](https://zh.wikipedia.org/zh-hant/%E6%9E%97%E5%A4%95)
+      林夕 - 維基百科，自由的百科全書
+
+## 筆名
+
+林夕在2007年
+
+另一暱稱「夕爺」是由俞琤創立，有一次商業電台營業部會議中，全部營業員及創作人都坐在一起，俞琤發難道：「你等不如評價創作部之貢獻如何。」在場有厚黑之人答道：「在夕哥的帶領之下當然很好。」俞琤說：「『夕哥』？『夕爺』都不叫一聲？」從此，林夕就多了個略顯老成的敬稱「夕爺」。[3]
+
+## 生平
+
+### 早年
+
+林夕接受香港電台節目《鏗鏘說》訪問，指他爸爸的脾氣非常暴躁，童年一點都不快樂。他的爸爸有三個太太、很多子女，但他們都難以接受爸爸的脾氣而相繼搬走；為了保護媽媽，林夕選擇留守在家，剩下他與父母三人，但最終仍帶著媽媽離開這個家。 故此，他經常羨慕一些幸福或正常的家庭；他感慨若大家能好好溝通，早些勇敢地面對，便不會養出個「怪獸」。[6]
+
+林夕中學三年級就看很多古典詩詞，分半鐘就能背誦蘇東坡《前赤壁賦》。他看書速度很快，中學幾年已讀了很多古典作品，包括《三國演義》、《紅樓夢》、《世說新語》、《論語》、《道德經》等等。[7]他最喜歡的作家是蘇東坡，「蘇東坡吸引我的，不光是他的作品，還有他豁達的人生觀」[8]。他從高中時期就開始寫詞及參加各種作詞比賽，發表第一首作品前已經寫了 300 首。[9]
+
+### 事業
+
+林夕是香港作曲家及作詞家協會會員，他對事物觀察入微，對城市的觸覺敏銳，以填詞速度高、產量多而著名，最快只花45分鐘便完成了許美靜的《明知故犯》歌詞，最長花了十日才寫好陳奕迅的《Shall We Talk》，講述與家人溝通之難，也是林夕家中寫照：他表示曾對母親發脾氣，令他十分後悔，並檢討為甚麼平時對其他人都很溫和，對最親的人卻發脾氣。[11]這亦啟發他日後為陳奕迅寫的《於心有愧》，實質是送給他母親的。[12]
+
+林夕早期的歌詞只以廣東話來填寫，為增強聽覺效果，作品每句的最後一字多為押韻。1991年，他接了羅大佑「音樂工廠」的總經理一職，每月都會去台灣開會兩次，也開始學國語，在羅大佑鼓勵下開始寫國語歌，亦開始一曲兩寫，例如給王菲填的詞就有廣東版的《郵差》及國語版的《蝴蝶》，陳奕迅的就有廣東版的《明年今日》和國語版的《十年》，替陳曉東寫的《不必說感謝》則是同曲名但歌詞也分國、粵語兩版，同樣的，張國榮的《我》也是有兩種語言的版本。
+
+2017年起，林夕因支持香港民主運動，被中國官方逐步封殺，其作品在中國電視節目播放時，「填詞人」一欄省略或變成「佚名」[22]。
+
+### 與歌手的關係
+
+在90年代初，林夕與台灣歌手羅大佑合作，加盟音樂工廠（滾石唱片前身）。在羅大佑的鼓勵下，開始學習國語，並從1994年開始創作國語歌詞。[23][24]
+
+林夕曾形容王菲是他的皮，楊千嬅猶如他的一塊肉。他也稱和王菲如「無名份的夫妻」，又說自從聽過楊千嬅唱《再見二丁目》後，覺得後者唱得太好，所以決定以後都給她最好的。[3]及至2014年，林夕於某次大學講座上提到：「有說我跟王菲是無名分的夫妻這有點誇張，但陳奕迅是我寫詞的右手，這絕對沒問題，因為他就是用嘴巴唱出了我的心。」[31]他認為十年難出一個陳奕迅 ，他什麼歌都敢試，唱歌不用技巧，用的是感情。[3]林夕於2022年的專訪表示，他最愛的三首歌詞分別是王菲的《開到荼靡》、《百年孤寂》和陳奕迅的《任我行》；覺得《開到荼靡》和《百年孤寂》有他學佛多年的心得，而《任我行》則描述頑童在獨行與跟隊之間的決擇。[32]
+
+## 政治立場
+
+### 音樂
+
+林夕寫過七首迎接北京奧運會的歌，包括《北京歡迎你》（2008）和《紅遍全球》（2008），但他後來稱《北京歡迎你》是「人生汙點」[36]，《紅遍全球》的「中國人紅起來」一句為製作團隊擅自加入。[37]
+
+除政治歌曲外，林夕有多首非政治歌曲也遭到中國大陸審查或禁播，如王菲《將愛》中的《假愛之名》[38]，張學友《學友熱》中的《算命》，古巨基《大雄》中的《小流氓》，楊千嬅《電光幻影》中的《處處吻》，楊千嬅《Make Up》中的《藍與黑》，楊千嬅《揚眉》中的《我愛壞人》，梁漢文《03四季》中的《新聞女郎》，梁漢文《10號》中的《666》，張學友《在你身邊》中的《原罪犯》，劉德華《聲音》中的《觀世音》，林曉培《不知好歹》中的同名主打等。[39]
+
+### 社會活動
+
+2016年12月30日，台灣《蘋果日報》刊登了據稱來自中國文化部的「55組藝人封殺名單」，其中包括林夕。該禁令要求中國的音樂平台在2017年1月9號之前將這些藝人的作品下架。中國文化部否認存在這份黑名單，但名單上大部分藝人作品在截止日前被中國音樂平台下架。[44][45]2017年2月，湖南衛視《歌手》第四期節目中林憶蓮演唱林夕填詞的《我最親愛的》，畫面上歌曲簡介刪除了填詞人一欄。[46]
+
+2023年，陳奕迅擬定12月在廣州舉辦演唱會，但送審資料中作詞人林夕被主辦方改名。行為曝光後陳奕迅經理人公司即時終止與涉事主辦方合作，並改與另一主辦方合作繼續舉行演唱會。[57]
+
+林夕曾在2020年自述其政治活動歷程[51]：
+
+我從1995年香港《蘋果日報》創刊，就開始在專欄上用文字參與社會事務，2007年之後，隨著越來越荒謬的香港與中國，寫啊寫，我所身處的世界越離譜，就寫的越衝衝衝。四川汶川大地震以後，更連續罵了這個「把喪事當喜事辦」的國家以及領導人好幾天，就像現在該國處理疫情的手段，既然專制強權不曾進步過，我就一定更進一步。
+
+2012年，時任特首梁振英要推行的「愛國教育課綱」，我就正式在文字世界以外，參與社會運動，在香港「反課綱」的集會站台，一講就講了45分鐘，光那段講話，該修理的人事都修理光了，該得罪的那個黨也重重的得罪了。2013年，香港大學被親共政棍把持，破壞了香港大學過往的升任制度，我又從醫院病床上，趕到港大聲援，上台一講又批評了港共政府十幾分鐘。接續當然也在專欄分析了這是共產黨出手操控香港所有大學的起手式。
+
+是的，最嚴重的是雨傘運動，就因為站台講該講的話，寫了義不容辭的歌，不公義不文明不需講道理的懲罰，自此開始。可是我沒在怕，也永不言悔，我在台上說：「我寧可光明正大的哭，也不願意鬼鬼祟祟的笑。」其實不必分那麼細，身為香港人、身為半個台灣人、生而為人，對社會對世界都有責任，我永遠相信人會影響人，想做一個更好的人，這就是我選擇的方式和角色。正如我在香港電台《鏗鏘說》節目裏說的：「把寫詞視同第一生命是我的執著，當寫了內心話而損失了一些機會，要我從此小心翼翼講話，我寧可第一生命遭損傷，這就是我的放下。」
+
+⋯⋯
+
+當真理戰勝邪惡、當是非黑白攤在陽光下，當那一天來到，中共欠我們的，天自會償還我們。放心，請相信我。
+
+## 個人生活
+
+### 宗教
+
+### 感情
+
+2006年，在商台節目《烽火台》與好友杜琪峯的訪談中，林夕稱為梅艷芳寫《女人心》時「當自己是女人，望着床邊自己愛的男人，心裏面想和他安穩過一世」，杜琪峯即問他：「你以為自己是女人？」林夕回答：「我可以做一個女人」，被媒體視為出櫃。[63]2007年，在《志雲飯局》節目中，陳志雲問林夕是否會有張國榮般出櫃的勇氣，林夕答：「⋯⋯有，但是要考慮其他人的感受，現在社會開放，是沒所謂，這是一種天生的取向，但要照顧一些未能接受你身份的人的感受，要計算這個代價。所謂『走出來』，用一個走字，即out of closet從衣櫃走出來，我覺得是一種歧視，已經不正確。為何要走出來？雙性戀人會否說我走出來？為何同性戀人要說走出來呢？其實毋須走出來，根本我活得非常開心快樂，走出來是早年需要些。」他還說：「經過Leslie之後，我覺得任何歌星無需要走出來，毋須再特別講，如要特別講，反而不正確。」[64]
+
+### 收藏家
+
+林夕從90年代初開始收藏中國書畫、古董、油畫及當代藝術，藏有方召麐，范寬、仇英、鄭板橋的字畫，並曾在2015年以「繪寶堂主」的別號，委託嘉德香港拍賣11件方召麐書畫。[66]
+
+### 焦慮症
+
+林夕曾於2000年患上焦慮症。他在2006年的一次訪問中表示，他是在為陳奕迅填《Shall We Talk》的詞時開始覺得自己患病，而在病況最嚴重的幾年，他的產量卻最豐富。他在2007年的採訪中表示：「這個病大概折磨了我四五年，我開始失眠，肌肉緊繃，好像整天有一隻無形的手扣着我的喉嚨，每天起床肩膀就開始緊張，無法放鬆，看到電腦就害怕，不想寫歌詞，就會逃避。於是看很爛的電影打發時間，重複看十多次。我愛歌詞如命，可現在它卻要我的命。」[67]
+
+## 徒弟
+
+## 職務
+
+- 香港大學文學院中文學會幹事：圖書管理（1981年－1982年）
+- 香港大學中文系助教（1984年－1987年）
+- 與飲江、洛楓、吳美筠、李焯雄共同創辦《九分壹》詩刊（1986年－1990年）
+- 快報副刊編輯（1987年－1988年）
+- 亞洲電視節目部創作主任／節目部副經理（1989年－1991年）
+- 音樂工廠創作總監／總經理（1991年－1994年）
+- 商業電台廣告創作及製作部主管／商業電台創作顧問／商業電台顧問（1994年－2007年）
+- 月刊《創意新地》編輯顧問（2006年）
+- 明周《也無風雨也無晴》專欄作者（2006年－2019年）
+- 明周《十方一念》專欄作者（2006年至今）
+- U Magazine《顛倒夢想》專欄作者（2006年－2016年）
+- 東周刊《如是我聞》專欄作者（2006年－）
+- 香港蘋果日報副刊專欄作者（1995年）
+- 香港蘋果日報《常言道》專欄作者（2007年－2021年6月24日）
+- KKBOX《非關音樂》專欄作者（2011年－2013年）
+- 華人星光大道評審（2011年－2013年）
+- 與梁榮駿策劃發起紀念張國榮《 ReImagine Leslie Cheung》翻唱專輯及音樂會（2012年）
+- TEDxTaipei TED演講者（2017年）
+- 香港蘋果日報《蘋中信》專欄作者（2018年－2021年6月24日）
+- KKBOX聯名合作《開門見山》個人播客（2020年－2021年）
+- 開門見山有限公司(CUT THE CRAP LIMITED)創始人（2017年－）
+
+## 書籍
+
+香港亮光文化＊林夕心簡
+
+- 林夕心簡（1）| 原來你非不快樂 － ISBN 9789881757579| 2008-07-24
+- 林夕心簡（2）| 就算天空再深 － ISBN 9789881791849| 2009-03-19
+- 林夕心簡（3）| 人情．世故 － ISBN 9789881828613| 2009-07-20
+- 林夕心簡（4）| 十方一念 － ISBN 9789881828651| 2009-07-24
+- 林夕心簡（5）| 毫無代價唱最幸福的歌 － ISBN 9789881828606| 2010-03-30
+- 林夕心簡（6）| 知情識趣 － ISBN 9789881937162| 2010-07-21
+- 林夕心簡（7）| 十方一念．純文字增修版 － ISBN 9789881828651| 2011-07-18
+- 林夕心簡（8）| 世界將我包圍 － ISBN 9789881990839| 2011-07-20
+- 林夕心簡（9）| 都什麼時候了 － ISBN 9789881585103| 2012-07-17
+- 林夕心簡（10）| 是非疲勞 － ISBN 9789888249190| 2013-07-17
+- 林夕心簡（11）| 曾經：林夕90前後 － ISBN 9789888249381| 2014-04
+- 林夕心簡（12）| 我所痛愛的香港 － ISBN 9789888249459| 2014-07
+- 林夕心簡（13）| 任你行 － ISBN 9789888365029| 2015-07
+- 林夕心簡（14）| 無常，所以有膽 － ISBN 9789888365494| 2016-07
+- 林夕心簡（15）| 逆生 － ISBN 9789888365944| 2017-07
+- 林夕心簡（16）| 那麼，你自己呢？ － ISBN 9789888481651| 2018-08
+- 林夕心簡（17）| 殘缺 能不能 － ISBN 9789888605040| 2019-01
+- 林夕心簡（18）| 擠逼關係 － ISBN 9789888605385| 2019-07
+- 林夕心簡（19）| 拼命無恙 － ISBN 9789888605668| 2020-07
+- 林夕心簡（20）| 成為一步步走前的人 － ISBN 9789888716500| 2021-07
+- 林夕心簡（21）| 別人的歌＋我的詞 － ISBN 9789888820214| 2022-07
+- 林夕心簡（22）| 給生活撐起一葉舟 － ISBN 9789888820702| 2023-07
+- 林夕心簡（23）| 願我可⋯⋯ － ISBN 9789888884698| 2025-07
+
+其他版本
+
+- 《原來你非不快樂——精緻版》（ ISBN 9789881828729，2010年7月，香港亮光文化）
+- 《就算天空再深——無常世》（ ISBN 9789888481484，2010年7月再版，香港亮光文化）
+- 《十方一念．純文字增修版（新版）》（ ISBN 9789888249992，2015年7月，香港亮光文化）
+- 《十方一念．純文字增修版（2016版）》（ ISBN 9789888365616，2016年7月，香港亮光文化）
+- 《十方一念．十週年紀念版》（ ISBN 9789888605033，2019年1月，香港亮光文化）
+- 《別人的歌》（ ISBN 9789888481613，2018年6月，香港亮光文化）
+
+## 填詞作品列表
+
+按歌曲發表年份排列（括號內為該年發表作品的總數）
+
+1980年代
+
+### 1985年（1首）
+
+### 1986年（7首）
+
+- Raidas－吸煙的女人
+- Raidas－不願置評
+- Raidas－杯中冷巷
+
+- 川鳴－午夜場
+- 川鳴－歲月
+- 川鳴－孩子 (給被遺棄的一群)
+- 羅 文－幾許風雨（國）
+
+### 1987年（53首）
+
+- Raidas－傳說
+- Raidas－別人的歌
+- Raidas－某月某日
+- Raidas－穿黑衣的少年
+- Raidas－再見朋友
+- Raidas－低調感覺
+- Raidas－危險遊戲
+- Raidas－人海中我是誰
+- Raidas－突發事件
+- Raidas－第三者
+- Raidas－飲馬江湖
+- Raidas－沒有路人的都市
+- Raidas－熱鬧過後
+- Raidas－杯中冷巷
+- Raidas－壓軸
+- Raidas－苦戀
+- 凡 風－季候風
+- 凡 風－兩個屋企
+- 何嘉麗－純屬廢話
+- 何嘉麗－午後的溫柔
+- 何嘉麗－三更半夜
+- 郭小霖－不規則
+- 郭小霖－他是誰
+- 郭小霖－唔？......"I Love You"
+- 郭小霖－說天說地
+- 呂 珊－夏日故事
+
+### 1988年（105首）
+
+### 1989年（105首）
+
+1990年代
+
+### 1990年（90首）
+
+### 1991年（73首）
+
+### 1992年（74首）
+
+### 1993年（99首）
+
+### 1994年（127首）
+
+- 毛阿敏－愛情遊戲
+- 王 菲－胡思亂想
+- 王 菲－知己知彼
+- 王 菲－純情
+- 王 菲－夢遊
+- 王 菲－藍色時份
+- 王靖雯－只有我自己
+- 王靖雯－蜜月期
+- 王靖雯－我怕
+- 王靖雯－飄
+- 王靖雯－背影
+- 王馨平－痴心救地球
+- 王馨平－新歡
+- 王馨平－不要躲避我的眼睛
+- 王馨平－請你看著我的眼睛
+- 甘子暉－Ophelia
+- 甘子暉－換季情人
+- 甘子暉－相戀一個晚上
+- 古巨基－誰都知我想著誰
+- 白嘉倩－感覺到
+- 成龍－醉拳
+- 何家勁－一言難盡
+- 何家勁－新鴛鴦蝴蝶夢（粵）
+- 吳倩蓮－天下浪子不獨你一人
+- 吳倩蓮－只有我在等我
+- 吳倩蓮－天知地知
+- 吳倩蓮－愛得乾脆
+- 吳倩蓮－不能再寂寞
+- 吳倩蓮－如果只可以做朋友
+- 吳倩蓮－憶
+- 吳倩蓮－回歸
+- 呂 方－相戀一秒鐘
+- 呂 方－新宿愛的故事
+- 李家明－夜迷藏
+- 李國祥－妒忌
+- 李婉華－驚情四百年
+- 杜德偉－其實你最信任我
+- 杜德偉－想想
+- 杜德偉－愛你愛的不尋常
+- 杜德偉－只要你好
+- 杜德偉－不
+- 杜德偉、蘇慧倫－舊情復熾
+- 周華健－給兒子的情歌
+- 周華健－皇后大道東上虹彩妹妹愛的故事
+- 周華健－只送你十一朵玫瑰
+- 周華健－當天的心
+- 周華健－海角天涯
+- 周華健－昨晚你已嫁給誰
+- 周華健－刀劍若夢
+- 周華健、杜德偉－難兄難弟
+- 周慧敏－其實那個不是我
+- 林憶蓮－感情不老
+- 林憶蓮－決心
+- 林憶蓮－願
+- 洪楗華－我還是愛你到老
+- 風火海－一夕愛
+- 風火海－他有自由
+- 倫永亮－沒有心情去失戀
+- 草 蜢－不可思議
+- 草 蜢－隨時見你隨時愛你
+- 草 蜢－一等再等
+- 草 蜢－怎麼天生不是女人
+- 草 蜢－絕對？
+
+### 1995年（129首）
+
+- Summer Grace－沒法不想他
+- Summer Grace－這是愛的故事
+- 王 菲－Di-Dar
+- 王 菲－假期
+- 王 菲－迷路
+- 王 菲－曖昧
+- 王 菲－或者
+- 王 菲－我想
+- 王 菲－享受
+- 王 菲－一半
+- 王 菲 -（無題）
+- 王馨平－Desire
+- 王馨平－再生花
+- 古巨基－新鮮感發作
+- 江希文－戀愛熱
+- 成 龍－一分鐘英雄
+- 成 龍－一分鐘英雄（國）
+- 成 龍－我愛香港
+- 成 龍－問心無愧
+- 成 龍－對得起自己
+- 吳倩蓮－多情的愛人
+- 吳倩蓮－心亂如麻
+- 吳倩蓮－不是壞女人
+- 吳倩蓮－愛情派對
+- 吳倩蓮－愛到下一個日落
+- 呂 方－爭取時間
+- 呂 方－阿方正傳
+- 呂 方－戀愛中的男人
+- 呂 方－我不哭
+- 李克勤－冷感
+- 李克勤－不必對我好
+- 李 度－愛一個人恨一個人
+- 李國祥－非愛不可
+- 李國祥－答應我妳會愛上好男人
+- 杜德偉－Be Your Love
+- 杜德偉－天使對魔鬼
+- 杜德偉－下世紀的戀人
+- 杜德偉－天真
+- 杜德偉－誰來愛我
+- 杜德偉－如果你是我一半
+- 杜德偉－私人空間
+- 杜德偉－危險關係
+- 杜德偉－誰來愛我（國）
+- 杜德偉－Loving You
+- 周華健－情感蒸發
+- 周華健－濃情化不開
+- 周華健－新天長地久之男大當戀女大當愛
+- 周華健－為愛情受傷
+- 周華健－然後然後
+- 周華健－風笑痴
+- 周華健－多一分鐘少一分鐘
+- 周華健－從一開始
+- 周華健－沿途有你
+- 周華健－誰叫我
+- 周華健－是你叫我
+- 周華健－一個．兩個
+- 周華健－欲罷不能
+- 周華健、齊豫－神話．情話
+- 周華健、齊豫－天下有情人
+- 周華健、蘇慧倫－愛了再愛
+- 周慧敏、關淑怡－男人心
+- 林子祥－十八變
+- 林憶蓮－看吧
+- 邱綺玲－我愛過你還是你愛過我[註 5]
+
+### 1996年（131首）
+
+### 1997年（169首）
+
+- Beyond－預備
+- Beyond－我記得
+- David Bowie－剎那天地
+- Dry－20,000日環遊世界
+- Dry－誰來開口
+- 王 菲－約定
+- 王 菲－敷衍
+- 王 菲－玩具
+- 王 菲－我信
+- 王 菲－守時
+- 王 菲－守護天使
+- 王 菲－自便
+- 王 菲－不得了
+- 王 菲－心驚膽戰
+- 王 菲－麻醉
+- 王 菲－你快樂（所以我快樂）
+- 王 菲－悶
+- 王 菲－娛樂場
+- 王 菲－人間
+- 王 菲－我也不想這樣
+- 王 菲－小題大做
+- 王馨平－姥姥之歌
+- 古巨基－失常
+- 古巨基－要是那時...
+- 古巨基－最後勝利
+- 古巨基－讓我們在一起
+- 正東群星－一千種快樂
+- 何超儀－有事
+- 何超儀－看得出的快活
+- 何超儀－前度
+- 吳倩蓮－我有我愛你
+- 吳倩蓮－合照
+- 吳倩蓮－40℃接觸
+- 呂 方－愛到厭
+- 呂 方－不想再有感覺
+- 呂 方－像你
+- 李 玟－虛線
+- 李 玟－2090年再愛你
+- 李 玟－問自己
+- 李 玟－如果你決定不愛我
+- 李 度－男人不相信眼淚
+- 李 度－香水
+- 李蕙敏－非親非故
+- 李蕙敏－疤痕
+- 李蕙敏－我是女主角
+- 李蕙敏－愛剎那
+- 杜德偉－如果你我
+- 杜德偉－差不多
+- 杜德偉－盪得起
+- 杜德偉－窒息
+- 杜德偉－不怕死
+- 沈 魚－為難自己
+- 沈 魚－你累不累
+- 周華健－有過去的人
+- 周華健－男人緣
+- 周華健－今夜無所不能
+- 周華健－算甚麼
+- 周華健－夜半歌聲
+- 周華健－小圈子
+- 周華健－最後今天
+- 周華健－女人緣
+- 周華健－新性情中人
+- 周華健－世界由你我開始
+- 紀炎炎－有意無意
+- 胡蓓蔚－鐘擺
+- 孫耀威－我不怕哭
+- 草 蜢－二人世界
+- 草 蜢－娛樂無窮
+- 馬浚偉－蜜糖
+- 張信哲－早知道愛上你
+- 張信哲－等你
+- 張信哲－快樂
+- 張信哲－很快
+- 張智霖－騷擾
+- 張學友、劉德華－天馬行空之妙想天開
+- 張燊悅－如何說再見
+- 梁詠琪－新居
+- 梁詠琪－學習離開你
+- 梁詠琪－吞吐
+- 梁漢文－天涯：太陽之西
+- 梁漢文－海角：國境之南
+- 梁漢文－好朋友
+- 梁漢文－不問自戀
+- 梁漢文－免費午餐
+
+- 梅艷芳－為甚麼是你
+- 梅艷芳、倫永亮－我愛風光好
+- 莫文蔚－信徒
+- 莫文蔚－只有冰淇淋的燭光晚餐
+- 許志安－男人的感慨
+- 許志安－阿門
+- 許志安－星河感覺
+- 許志安－我的天，我的歌
+- 許志安－心靈相通
+- 許美靜－明知故犯
+- 許美靜－月光光
+- 許茹芸－哭牆
+- 郭富城－有效日期
+- 郭富城－我抱歉
+- 郭富城－心頭好
+- 郭富城－生日禮物
+- 郭 靜－幸福的旋轉木馬
+- 郭 靜、張佳添－有你有我
+- 陳奕迅－與我常在
+- 陳奕迅－生命有幾好
+- 陳慧琳－請柬
+- 陳慧琳－有房出租
+- 陳慧琳－我要看齣戲
+- 陳慧琳－一齣戲
+- 陳慧嫻－二人時間
+- 陳潔儀－分享孤獨
+- 陳潔儀、陳嘉露－兩個她一個理想
+- 陳潔儀－最後一課
+- 陳曉東－甚麼吸引
+- 彭 羚－讓我們快樂在一起
+- 彭 羚－願你也在這裡
+- 彭 羚－你說
+- 湯寶如－我沒有戀愛
+- 湯寶如－其後
+- 黃耀明－人山人海
+- 黃耀明－風月寶鑑
+- 黃耀明－我要環遊世界
+- 黃耀明－唱機
+- 黃耀明、老狼－來
+- 楊千嬅－想偷你
+- 楊千嬅－再見二丁目
+- 楊千嬅－遊花園
+- 楊千嬅－手信
+- 楊千嬅－二人前
+- 楊千嬅－E-714342
+- 楊千嬅－數你
+- 葉蒨文－娛樂自己
+- 葉蒨文－小宇宙
+- 雷頌德－你們都很好
+- 趙學而－兩心花
+- 趙學而－尋開心
+- 齊 豫－懶洋洋
+- 劉德華－不談情感
+- 鄭中基－黑山老妖
+- 鄭伊健－至少還有我
+- 鄭伊健－誰可情深如我
+- 鄭伊健－Shine
+- 鄭秀文－唉聲嘆氣
+- 鄭秀文－最後一次
+- 黎 明－口不對心
+- 黎 明－愛加深
+- 黎 明－只要為我愛一天
+- 黎 明－世界之最
+- 黎 明－煙花背後
+- 黎 明－旅途愉快
+- 黎 明－假如今夜你在我的家
+- 黎 明－煙火背後
+- 黎 明－半生緣
+- 黎 明－重複動作
+- 黎 明－招呼你朋友
+- 黎 明－貪新愛舊
+- 黎 明－黎明與我
+- 黎 明－曝光
+- 黎 明－扮幼稚
+- 黎 明、王 菲－天馬行空之開天闢地
+- 黎 駿－逃
+- 謝霆鋒－為你好
+- 謝霆鋒－如果給我一百歲
+- 譚小環－起身
+- 關淑怡、陳琪－非愛不可
+- 蘇永康－誰肯認命
+- 蘇永康－秘密宣言
+- 蘇永康－請將音量收細
+- 蘇永康－善忘
+
+### 1998年（157首）
+
+- 彭 羚－一千零一晚
+- 彭 羚－你最近怎樣
+- 彭 羚－一天三百六十五年
+- 曾志偉、吳君如、谷德昭、阮小儀－你得我
+- 湯寶如－舊居入伙（六週年紀念）
+- 舒 淇－心領
+- 超 仁－碎心電話亭
+- 超 仁－我想要飛
+- 黃耀明－越快樂越墮落
+- 黃耀明、胡蓓蔚－客人
+- 楊千嬅－曾幾何時
+- 楊千嬅－我有指數
+- 楊千嬅－因為所以
+- 楊千嬅－出埃及記
+- 楊千嬅－台北夜沒有車
+- 楊千嬅－味之素
+- 楊千嬅－只要為我好
+- 楊千嬅－花樣 +年華
+- 楊千嬅－愛人
+- 楊千嬅－非買品
+- 群 星－我們都一樣
+- 葉蒨文－愛不只一次
+- 趙學而－愛得起
+- 趙學而－壞得好
+- 趙學而－早抖
+- 趙學而－然後
+- 趙學而－據為己有
+- 趙學而－一日一千年
+- 趙學而－夠時間
+- 趙學而－手語
+- 趙學而－告解
+- 劉德華－我不相信眼淚
+- 劉德華－你呼我吸
+- 鄭中基－天方夜譚
+- 鄭伊健－感情用事
+- 鄭伊健－風雲
+- 鄭伊健－一對對
+- 鄭伊健－蟲兒飛
+- 鄭伊健－風雲（國）
+- 鄭伊健－天氣的錯？
+- 鄭伊健－除非你
+- 鄭秀文－祝大家好過
+- 鄭秀文－心血來潮
+- 鄭秀文－有問題
+- 鄧建明－無聊才愛我吧
+- 黎 明－我太傻了嗎
+- 黎 明－我眼中的天堂
+- 黎 明－膽戰心驚
+- 黎 明－我會對自己說
+- 黎 明－從今以後
+- 黎 明－愛你／不愛你
+- 黎 明－我這樣愛你
+- 黎 明－心在跳
+- 黎 明－今生不再
+- 黎 明－等到天昏地暗
+- 黎 明－如果可以再見你
+- 黎 明－心裡有數
+- 黎 明－對不起·我愛誰
+- 黎 明－我沒有騙你
+- 盧巧音－不如睡一睡
+- 盧巧音－我很舒服
+- 蕭 瀟－WHO
+- 謝霆鋒－開放日
+- 謝霆鋒－如果只得一星期
+- 謝霆鋒－謝謝你等我
+- 謝霆鋒－前前後後左左右右
+- 謝霆鋒－你情人在那裡
+- 謝霆鋒－入口愛情
+- 謝霆鋒－大世界
+- 譚小環－失戀形像
+- 譚小環、 Zen－最差情人
+- 譚耀文－多一個少一個
+- 蘇永康－我為你傷心
+- 蘇永康－越吻越傷心
+- 蘇永康－傾情割引
+- 蘇永康－小動作
+- 蘇永康、李樂詩、陳潔儀、雷頌德－向前行
+- 蘇永康、陳潔儀－越吻越傷心（情人版）
+
+### 1999年（161首）
+
+- 陳小春－神經病
+- 陳奕迅－快高長大
+- 陳奕迅－幸福摩天輪
+- 陳奕迅－時光倒流二十年
+- 陳慧琳－對你太在乎
+- 陳慧琳－再見多謝
+- 陳慧琳－快樂情人
+- 陳慧琳－我不愛"高柏飛"
+- 陳慧琳－有沒有這個人
+- 陳慧琳－戀愛情色
+- 陳慧琳－假天真
+- 陳慧嫻－長情
+- 陳慧嫻－想算命
+- 陳潔儀、蘇永康－來夜方長
+- 陳潔儀、蘇永康－愛得正好
+- 陳曉東－禮物
+- 彭 羚－一枝花
+- 彭 羚－多謝芭比
+- 彭 羚－賞味期限
+- 彭 羚－睡到失眠
+- 彭 羚－給我一段仁愛路
+- 彭 羚－你是一首流行曲
+- 彭 羚－怎麼樣
+- 彭 羚－心繼續跳
+- 楊千嬅－抬起我的頭來
+- 楊千嬅－搭正一點
+- 楊千嬅－幹甚麼
+- 楊千嬅－冰點
+- 楊千嬅－木偶奇遇記
+- 楊千嬅－私人料理
+- 楊千嬅－私奔
+- 楊千嬅－最後的歌
+- 群 星－天天都是艷陽天
+- 葉佩雯－Dreaming I was Dreaming（夢樂園）
+- 雷頌德－學習
+- 熊天平－賣情人
+- 熊天平－我心不痛
+- 熊天平－快樂時光
+- 趙學而－眼福
+- 趙學而－意氣用事
+- 劉虹嬅－幹嘛
+- 劉虹嬅－我明白
+- 劉德華－新好情人
+- 劉德華－費解
+- 劉德華－一人一步
+- 蔡健雅－與你無關
+- 蔡健雅－影子
+- 鄭伊健－值得等
+- 鄭伊健－天煞孤星
+- 鄭伊健－花正好
+- 鄭伊健－天涯海角
+- 鄭伊健－感動害人
+- 鄭伊健－之後
+- 鄭伊健－讓我開心
+- 鄭秀文－寵物
+- 鄭秀文－兩個只能愛一個
+- 黎 明－我愛花香不愛花
+- 黎 明－從今開始
+- 黎 明－Be My Girl
+- 黎 明－酸
+- 黎 明－我不是誰
+- 黎 明－客串
+- 黎 明－不怕你不愛我
+- 黎 明－多久沒有
+- 黎 明－交換心情
+- 黎 明－眼睛想旅行
+- 黎 明－有空請愛我
+- 黎 明－You Are My Friend
+- 盧巧音－新陳代謝
+- 盧巧音－絲路
+- 蕭亞軒－突然想起你
+- 謝霆鋒－小強
+- 謝霆鋒－400 GIG
+- 謝霆鋒－I believe
+- 謝霆鋒－非走不可
+- 謝霆鋒－第一眼
+- 謝霆鋒－曝光
+- 謝霆鋒－愛後餘生
+- 謝霆鋒－不要說謊
+- 謝霆鋒－彈開
+- 蘇永康、譚耀文－天知道
+- 蘇慧倫－開門
+
+2000年代
+
+### 2000年（221首）
+
+- 兩個女生－問題
+- B2－因為我高興
+- 丁菲飛－月亮忘記了
+- 丁菲飛－甜蜜世界
+- 丁菲飛－忘記月亮
+- 丁 薇－我想說
+- 王力宏－每天愛你廿四小時
+- 王力宏－Take Your Time
+- 王力宏－愛我的歌
+- 王 傑－飄流物語
+- 王 傑－相見歡
+- 王 菲－寒武紀
+- 王 菲－新房客
+- 王 菲－香奈兒
+- 王 菲－阿修羅
+- 王 菲－彼岸花
+- 王 菲－如果你是假的
+- 王 菲－不愛我的我不愛
+- 王 菲－你喜歡不如我喜歡
+- 王 菲－再見螢火蟲
+- 王 菲－笑忘書
+- 王 菲－螢火蟲
+- 王 菲－給自己的情書
+- 古天樂－男朋友
+- 古天樂－像我這一種男人
+- 古天樂－我沒有女友
+- 古天樂－今期流行
+- 古天樂－新手戀愛
+- 古天樂－杯麵
+- 古天樂－放任天堂
+- 古天樂－我是你的天秤
+- 古天樂、李彩樺－一眼驚喜
+- 古天樂、楊千嬅－萬語千言[註 6]
+- 吳克群－Tomorrow
+- 李 玟－You & Me
+- 李彩樺－我最愛
+- 車婉婉－恨太空
+- 車婉婉－愈笑愈勇
+- 辛曉琪－談情看愛
+- 那 英－出賣
+- 周華健－花花世界
+- 周傳雄－忘記
+- 周傳雄－心血來潮
+- 林憶蓮－至少還有你
+- 林憶蓮－沒有人抽煙
+- 林憶蓮－我坐在這裡
+- 林憶蓮－對不起謝謝你
+- 林憶蓮－等你說愛我
+- 林憶蓮－不還你
+- 林憶蓮－寂寞流星群
+- 林憶蓮－數愛
+- 林憶蓮－與愛長流
+- 林曉培－娃娃愛天下
+- 林曉培－誰都愛
+- 林曉培－不知好歹
+- 胡諾言－這一分鐘像我一樣
+- 邰正宵－每一段感情
+- 范瑋琪－潔癖
+- 范瑋琪－拜拜
+- 容祖兒－何苦
+- 容祖兒－誰來愛我
+- 容祖兒－為你萬歲
+- 容祖兒－美麗在望
+- 康淨淳－Drive
+- 張柏芝－一人同遊
+- 張柏芝－救生圈
+- 張國榮－路過蜻蜓
+- 張國榮－你這樣恨我
+- 張國榮－我
+- 張國榮－大熱
+- 張國榮－侯斯頓之戀
+- 張國榮－身邊有人
+- 張國榮－奇蹟
+- 張國榮－午後紅茶
+- 張國榮－沒有愛
+- 張國榮－沒有煙總有花
+- 張國榮－發燒
+- 張國榮－我（國）
+- 張智霖－十指緊扣
+- 張智霖－誰說我哭
+- 張智霖－愛情已死
+- 張智霖－失意忘形
+- 張智霖－戒掉命運
+- 張智霖－我最後一個離開
+- 張衛健－你愛我像誰
+- 張衛健－這是我的愛
+- 張學友－一路上
+- 張學友－一生一火花
+- 張學友－捉迷藏
+- 梁詠琪－好不好
+- 梁詠琪－世界萬歲
+- 梁詠琪－至死不遇
+- 梁詠琪－神仙魚
+- 梁詠琪－最後晚餐
+- 梁漢文－瀛寰搜奇
+- 梅艷芳－童夢失魂夜
+- 梅艷芳、陳奕迅－同聲一哭
+- 莫文蔚－吸煙不吸煙
+- 許志安－寂寞成雙
+- 許志安－沒有戀愛的日子
+- 許志安－一千次日落
+- 許志安－上次
+- 許志安－如果你是我
+- 許志安－爵士搖擺
+- 許志安－只會深愛你
+- 許志安－借你耳朵說愛你
+- 許美靜－掛失
+- 許茹芸－難得好天氣
+- 許茹芸－愛不愛你都一樣
+- 許茹芸－寧願愛你
+
+- 郭富城－寂寞天堂
+- 郭富城－不要相信眼淚
+- 郭富城、王菲－星空無限
+- 郭富城、王菲－天上所有的星
+- 陳小春－妳好毒
+- 陳小春－撲火
+- 陳冠希－極愛自己
+- 陳冠希－欠了你的愛
+- 陳奕迅－黑夜不再來
+- 陳奕迅－和平飯店
+- 陳奕迅－當這地球沒有花
+- 陳奕迅－愛上你是我眼睛的錯
+- 陳奕迅－K歌之王
+- 陳奕迅－K歌之王（國）
+- 陳奕迅－綿綿
+- 陳慧珊－你是誰
+- 陳慧珊－壞男人
+- 陳慧珊、蘇永康－固定伴侶
+- 陳慧琳－我們都愛你
+- 陳慧琳－噓！
+- 陳慧琳－戒掉你
+- 陳慧琳－花花宇宙
+- 陳慧琳－失憶周末
+- 陳慧琳－大日子
+- 陳慧琳－我沒有忘記
+- 陳慧琳－一早想愛你
+- 陳慧琳－不如跳舞
+- 陳慧琳－不得了
+- 陳慧琳－笑著睡
+- 陳慧琳－薰衣草
+- 陳慧琳－薰衣草（國）
+- 陳慧嫻－握手
+- 陳潔儀－天使吻
+- 陳潔儀－早去早回
+- 陳潔儀－讓我愛下去
+- 陳潔儀－寂寞便找我
+- 陳曉東－激素
+- 陳曉東－借借你肩膊
+- 陳曉東－泡沫
+- 陳曉東－甚麼都會變
+- 陳曉東－愛不是一切
+- 陳曉東－珍惜眼淚
+- 陳曉東－情緒男女
+- 陳曉東－天亮說晚安
+- 單紫寧－過生活
+- 單紫寧－拆禮物
+- 彭佳慧－戀愛動物
+- 彭海桐－幸福背影
+- 彭海桐－完美番梘
+- 彭海桐－我不煩
+- 彭 羚－天天都是禮拜天
+- 彭 羚－要多美麗有多美麗
+- 彭 羚－兒童樂園
+- 彭 羚－手提巴黎
+- 彭 羚－隔著枕頭對我說
+- 彭靖惠－好朋友 牽牽手
+- 馮德倫－新鮮人
+- 黃立行－青春真殘酷
+- 黃立行－相約不如偶遇
+- 黃耀明－漂流睡房
+- 黃耀明－美麗在心頭
+- 黃耀明－下一站天國
+- 黃耀明－愛的教育
+- 黃耀明－光天化日
+- 楊千嬅－少女的祈禱
+- 楊千嬅－如果東京不快樂
+- 楊千嬅－放煙花
+- 萬 芳－迷惑森林
+- 葉佩雯－情有可原
+- 漢 洋－失戀2000
+- 趙學而－我會愛你吧
+- 劉虹嬅－少來
+- 劉德華－百分百好戲
+- 劉德華－只有你會當我聖誕樹
+- 劉德華－缺陷美
+- 歐陽菲菲－你想愛誰就愛誰
+- 歐陽菲菲－吞下恐龍的蛋
+- 蔡 琴－花天走地
+- 蔡 琴－第一次青春
+- 鄭伊健－愛情歲月
+- 鄭伊健－爸爸的汽水
+- 鄭伊健－玫瑰不會忘記
+- 鄭秀文－感情線上
+- 鄭秀文－不傷心
+- 鄭秀文－禁果花
+- 鄭秀文－蕭邦寫過的歌
+- 黎 明－Can't Take My Eyes Off U
+- 黎 明－全日愛
+- 黎 明－Mi-II
+- 黎 明－及時擁抱
+- 黎 明－一秒鐘兩個世界
+- 黎 明－愛天愛地
+- 黎 明－提提我
+- 黎 明－怕甚麼
+- 黎 明－聽身體唱歌
+- 黎 明－呼吸不說謊
+- 黎 明－愛比我重要
+- 盧巧音－白光
+- 盧巧音－黃月亮
+- 盧巧音－日有所思
+- 謝霆鋒－一了百了
+- 謝霆鋒－一廂情願
+- 謝霆鋒－因為愛所以愛
+- 謝霆鋒－活著Viva
+- 謝霆鋒－活著[註 7]
+- 謝霆鋒－遊樂場
+- 羅嘉良－讓我待你好
+- 蘇永康－相安無事
+- 蘇永康－愛我多一天
+- 蘇永康－純
+- 蘇永康－兩個人一個世界
+
+### 2001年（181首）
+
+- Twins－女校男生
+- Twins－戀愛大過天
+- Twins－和平日
+- 丁菲飛－購物天堂
+- 丁菲飛－紅眼症
+- 方力申－隨傳隨到
+- 方力申－一周年
+- 王力宏－比你更好
+- 王秀琳－有種愛
+- 王秀琳－有種愛（劇場版）
+- 王 菲－等等
+- 王 菲－打錯了
+- 王 菲－流年
+- 王 菲－夜會
+- 王 菲－白痴
+- 王 菲－兩個人的聖經
+- 王 菲－單行道
+- 王 菲－迷魂記
+- 王 菲－不眠飛行
+- 古天樂－隨便你點
+- 古天樂－天命最高
+- 本多Ru Ru－午夜彩虹
+- 本多Ru Ru－誰怕誰
+- 有耳非文－幽媾之往生
+- 何韻詩－我有沒有問題
+- 吳國敬－理想年代
+- 李彩樺－分手勿語
+- 李彩樺－男生的短髮
+- 李蕙敏－慾望之城
+- 杜德偉－發言人
+- 那 英－像我這樣的情人
+- 那 英－再會不再見
+- 岳 薇－如果我會飛
+- 林 凡－我的感情太豐富
+- 林憶蓮－我的心在跳舞
+- 范瑋琪－手帕交
+- 范瑋琪－絕密
+- 容祖兒－精神戀愛
+- 容祖兒－我們都寂寞
+- 容祖兒－告解
+- 容祖兒－瘦身大法
+- 容祖兒－全身暑假
+- 容祖兒－一個人砌圖
+- 容祖兒－寂寞大道
+- 容祖兒－阿門
+- 容祖兒－他狠過你
+- 容祖兒－What's Up
+- 容祖兒－命苦
+- 容祖兒－怯
+- 容祖兒－再見我的初戀
+- 容祖兒－走著睡
+- 恭碩良－Sailing
+- 恭碩良－好去處（總有些用處）
+- 張信哲－捨不得對不起
+- 張信哲－Goodbye Yesterday
+- 張栢芝－寂寞惹的禍
+- 張國榮－夢到內河
+- 張國榮－潔身自愛
+- 張學友－樓上來的聲音
+- 張學友－有病呻吟
+- 張學友－天下第一流
+- 張學友－Let Me Go
+- 張學友－算命
+- 梁詠琪－聊天
+- 梁詠琪－空中小姐
+- 梁詠琪－荷花
+- 梁漢文－重新做人
+- 梁漢文－不愛就不愛
+- 梁漢文－咳出來
+- 梁漢文－飛天吻
+- 梁漢文－特別鳴謝
+- 莫文蔚－散光
+- 莫文蔚－扇子舞
+- 莫文蔚－童年末日
+- 莫文蔚－幻聽
+- 莫文蔚－冬至
+- 莫文蔚－一朵金花
+- 許志安－單手擁抱
+- 許志安－好情人壞情人
+- 許志安－時差
+- 許志安－忘了你是誰
+- 許志安－讓愛
+- 許志安－我怕我會愛上你
+- 許茹芸－他們的故事
+- 陳文媛－順路
+- 陳文媛－愛到底
+- 陳司翰－愛情最強
+- 陳司翰－隱形人
+- 陳司翰－擺花街一號
+- 陳冠希－越來越愛你
+- 陳冠希－戀人勿近
+
+- 陳冠希、Twins－三個人的舞會
+- 陳奕迅－Shall We Talk
+- 陳奕迅－失戀太少
+- 陳奕迅－天使的禮物
+- 陳奕迅－怪物
+- 陳奕迅－孤獨探戈
+- 陳奕迅－信心花舍
+- 陳奕迅－黑暗中漫舞
+- 陳奕迅－不如這樣
+- 陳奕迅－Shall We Talk（國）
+- 陳奕迅－全世界失眠
+- 陳奕迅、容祖兒－放過你
+- 陳慧珊－我還記得我是誰
+- 陳慧珊－模範生
+- 陳慧琳－充滿你
+- 陳慧琳－個人指數
+- 陳慧琳－最愛演唱會
+- 陳慧琳－好地方
+- 陳曉東－笑著說再會
+- 陳曉東－我要的只是愛
+- 陳曉東－不必說感謝（國）
+- 陳曉東－快門
+- 陳曉東－愛要怎麼說
+- 陳曉東－不必說感謝
+- 陳曉東－病人
+- 傅珮嘉－一對人
+- 彭海桐－歌舞技樂園
+- 彭 羚－躲不開的快活
+- 彭 羚－這雙手雖然小
+- 彭 羚－我要一場百老匯
+- 彭 羚－最美的表情
+- 彭 羚－暗戀無罪
+- 彭 羚－縱裡尋他
+- 黃立行－Help!
+- 黃立行－不斷跳舞
+- 黃 磊－玉卿嫂
+- 楊千嬅－熱血青年
+- 楊千嬅－姊妹
+- 楊千嬅－假如讓我說下去
+- 楊千嬅－河童
+- 群 星－2001明天要更好
+- 葉佩雯、謝霆鋒－拾荒蛋糕
+- 趙 薇－唯我獨尊
+- 劉德華－大團圓
+- 劉德華、吳君如－愛君如夢
+- 劉德華、梅艷芳－彈彈琴跳跳舞
+- 蔡健雅－女人的說法
+- 蔡健雅－變賣
+- 鄭伊健－太陽出來了
+- 鄭伊健－要愛一個人
+- 鄭伊健－永遠失去
+- 鄭伊健－別說戀愛
+- 鄭伊健－我明白
+- 鄭伊健－夏桑菊
+- 鄭秀文－夜叉山上收狐狸
+- 鄭秀文－情無獨鍾
+- 鄭秀文－浩瀚沙場蒼生細
+- 鄭秀文－胡天胡帝狐狸精
+- 鄭秀文－如果一個女人
+- 鄭秀文－沙場生死兩茫茫
+- 鄭秀文－三個人一個約會
+- 鄭秀文－終身美麗
+- 鄭秀文－守望相愛
+- 鄭秀文－不能承受的感動
+- 鄭秀文－交換溫柔
+- 鄭秀文－你愛我愛不起
+- 鄭秀文－同年同月同日生
+- 鄧健泓－衛斯理之戀
+- 黎 明－中毒的愛情
+- 黎 明－與你同行
+- 黎 明－指日可待
+- 盧巧音－刀槍不入
+- 盧巧音－去你的婚禮
+- 盧巧音－喜歡戀愛
+- 蕭亞軒－長話短說
+- 蕭亞軒－愛情美
+- 蕭亞軒－Let's Go後樂園
+- 謝霆鋒－潛龍勿用
+- 謝霆鋒－今天你生日
+- 謝霆鋒－玉蝴蝶
+- 謝霆鋒－後遺
+- 謝霆鋒－夠了沒有
+- 謝霆鋒－一點紅
+- 謝霆鋒－瘟疫
+- 謝霆鋒－啟示錄
+- 鍾兆康、陸東成、謝秉翰－你想要甚麼
+- 鍾鎮濤－背對背面對面
+- 蘇永康－小城無眼淚
+- 蘇永康－忘記呼吸
+- 蘇永康－地球村
+
+### 2002年（206首）
+
+- E-kids－青春變魔術
+- EO2、 E-kids、張詠詩－魅力移動
+- EO2、E-kids、張詠詩－魅力移動（國）
+- Shine－迷幻彩虹
+- Twins－著睡衣跳舞
+- Twins－神奇兩女俠
+- Twins－我們的紀念冊
+- Twins－哥哥
+- Twins－眼紅紅
+- Twins－友誼第一
+- Twins－沒法做足一百分
+- Twins－分飛燕
+- Twins－朋友仔
+- Twins－Ichiban興奮
+- Twins－魔法王國
+- Twins－大紅大紫
+- Twins－風箏與風
+- Twins－No.1
+- Twins－星星月亮太陽
+- 方力申－How I Miss U
+- 方力申－娛樂妳朋友
+- 方力申、陳曉東、李彩樺－兩男一女
+- 王 菲－英雄
+- 王菲、梁朝偉－天下無雙天啦地啦
+- 本多Ru Ru－第幾次
+- 何韻詩－不眠皇后
+- 何韻詩－愛情花
+- 何韻詩－一家之主
+- 余文樂－還你門匙
+- 余文樂－我哋
+- 李克勤－愛不釋手
+- 李 玟－寵物男孩
+- 李蘢怡－夜游杜拜
+- 谷祖琳－我有權投
+- 谷祖琳－同機蜜友
+- 谷祖琳－小菊
+- 林曉培－我現在很好
+- 范逸臣－不開的玫瑰
+- 容祖兒－抱抱
+- 容祖兒－啜泣
+- 容祖兒－拍拖
+- 容祖兒－漂白的心
+- 容祖兒－爭氣
+- 容祖兒－特別嘉賓
+- 張衛健－信徒
+- 張衛健－身體健康（國）
+- 張衛健－至情至聖
+- 張學友－禮物
+- 張學友－我得你
+- 梁朝偉、劉德華－無間道
+- 梁朝偉、劉德華－無間道（國）
+- 梁詠琪－蕩失
+- 梁詠琪－人間之最
+- 梅艷芳、王菲－花生騷
+- 梅艷芳、張學友－相愛很難
+- 梅艷芳、蘇永康－兩粒糖
+- 莫文蔚－女朋友的男朋友
+- 莫文蔚－如果你是李白
+- 許志安－我還能愛誰
+- 許志安－讓愛（國）
+- 許志安－孤家寡人
+- 許志安－罪人
+- 許志安－我不懂愛
+- 許志安－女人之苦
+- 許志安－天下之大
+- 許志安－活在當下
+- 許志安－搖籃
+- 許茹芸－如果我離開
+- 許茹芸－此時快樂的代價
+- 許茹芸－神秘電話
+- 許慧欣－第一個找你
+- 陳文媛－天橋
+- 陳文媛－放過我
+- 陳文媛－一流
+- 陳文媛－不用結婚
+- 陳文媛、李蘢怡－時光中飛舞
+- 陳司翰－脫胎換骨
+- 陳司翰－愛在他們的天空
+- 陳司翰－教堂
+- 陳冠希－你快樂嗎
+- 陳冠希Feat.鍾欣桐、陳奐仁－有幾壞
+- 陳奕迅－Special Thanks To 1
+- 陳奕迅－你的背包
+- 陳奕迅－謝謝儂
+- 陳奕迅－男人的錯
+- 陳奕迅－你會不會
+- 陳奕迅－故事
+- 陳奕迅－想哭
+- 陳奕迅－Special Thanks To 2
+- 陳奕迅－人造衛星
+- 陳奕迅－沒有手機的日子
+- 陳奕迅－跳蚤市場
+- 陳奕迅－狂人日記
+- 陳奕迅－Special Thanks To 3
+- 陳奕迅－給愛麗斯
+- 陳奕迅－心裡有鬼
+- 陳奕迅－我有我愛你
+- 陳奕迅－明年今日
+- 陳奕迅－人來人往
+- 陳奕迅－季軍
+- 陳慧琳－好心害了你
+- 陳慧琳－疾走羅拉
+- 陳慧琳－別開玩笑
+
+- 陳慧琳－走在前面
+- 陳慧琳－陪我失眠
+- 陳慧琳－戀愛神經
+- 陳慧琳－夏天的緋聞
+- 陳慧琳－無賴
+- 陳慧琳－好時光
+- 陳慧琳－天脈傳奇
+- 陳慧琳－再生花
+- 陳慧琳－躲貓貓
+- 陳慧琳－千手千尋
+- 陳慧琳－巨人
+- 陳曉東－娛樂無窮
+- 陳曉東－去街
+- 陳曉東－迷你
+- 陳曉東－武林中人
+- 陳曉東－愛不離
+- 陳曉東－花開無聲
+- 陳曉東－情場中人
+- 陳曉東－准我愛你
+- 陳曉東－每個人都想談戀愛
+- 陳曉東－蔚藍翅膀
+- 陳曉東－I Want To Be
+- 陳曉東－寂寞宇宙
+- 陶晶瑩－海市蜃樓
+- 麥浚龍－大風吹
+- 麥浚龍－習慣孤獨
+- 麥浚龍－大風吹（國）
+- 黃伊汶－鬧劇
+- 黃耀明、張國榮－夜有所夢
+- 楊千嬅－楊千嬅
+- 楊千嬅－香港小姐
+- 楊千嬅－閃靈
+- 楊千嬅－友誼小姐
+- 楊千嬅－塔羅迷
+- 楊千嬅－滿漢全席
+- 楊千嬅－慳D
+- 楊千嬅－向左走
+- 楊千嬅－向左走向右走
+- 楊千嬅－向右走
+- 楊千嬅－一千零一個
+- 楊千嬅－笑中有淚
+- 楊千嬅－音樂盒
+- 萬 芳－月亮公園
+- 葉蒨文－傷逝
+- 葉蒨文－堅強
+- 葉蒨文－渡假
+- 葉蒨文－傷逝（國）
+- 趙薇、張震－天下無雙那個啦想說啦啦啦
+- 劉德華－天生天養
+- 劉德華－人生捕手
+- 劉德華－大勝無限番
+- 劉德華－活得精彩
+- 蔣雅文－寵物男孩
+- 鄭中基－淘浪
+- 鄭希怡－準情人的關懷
+- 鄭秀文－愛上一個人
+- 鄭秀文－過山車
+- 鄭秀文－回來我身邊
+- 鄭秀文－忘記不起
+- 鄭秀文－心肝命掟
+- 鄭秀文－上一次流淚
+- 鄭秀文－第二次分手
+- 鄭秀文－謝謝王子
+- 鄭秀文－更加愛你
+- 鄭秀文－你的前半生
+- 鄭秀文－輸得漂亮
+- 鄧健泓－大男孩
+- 鄧健泓－心寒
+- 鄧健泓－風高勿燥
+- 鄧健泓－戇男
+- 鄧健泓－豬骨湯麵
+- 鄧健泓－好
+- 鄧健泓、鄭中基－心寒
+- 黎 明－你要懂得欺騙自己
+- 黎 明－Ba Ba
+- 黎 明－一巴香水印
+- 黎 明－咪亂諗
+- 黎 明－最好你走
+- 黎 明－別怕生疏
+- 黎 明－Ba Ba（國）
+- 黎瑞恩－我從一個人
+- 盧巧音－天蠍號
+- 蕭亞軒－快歌
+- 蕭亞軒－自己人
+- 蕭亞軒－笑著愛你
+- 戴辛尉－心領
+- 戴辛尉－荒原
+- 謝霆鋒－一毫子
+- 謝霆鋒－白衣天使
+- 謝霆鋒－完美啟示錄
+- 謝霆鋒－冥想
+- 謝霆鋒－從前、以後
+- 謝霆鋒－羅生門
+- 謝霆鋒－我們
+- 關心妍－浮生花園
+- 關心妍－你有心
+- 關心妍－怎麼會愛上這個人
+- 蘇永康－住家甜品
+- 蘇永康－我發誓以後
+- 蘇永康－搏擊會
+- 蘇永康－問你怕未
+- 蘇永康－眾望所歸
+- 蘇永康、李冰冰－兒女私情
+
+### 2003年（202首）
+
+- 2R－好勝
+- Boy'z－雙打
+- Boy'z－La La世界
+- Boy'z－兩個滑板的少年
+- Boy'z－總有一站愛上你
+- Energy－末日秀
+- Energy－退魔錄
+- Sky－口袋情人
+- Sky－未捱過
+- Twins－我們要睡覺
+- Twins－講玩
+- Twins－童子軍
+- Twins－亂世佳人
+- Twins－慌心假期
+- Twins－夏日狂嘩
+- Twins－香港紐約
+- Twins－三角圓舞
+- Twins、成龍－變變變
+- 王 菲－美錯
+- 王 菲－乘客
+- 王 菲－四月雪
+- 王 菲－烟
+- 王 菲－MV
+- 王 菲－假愛之名
+- 王 菲－花事了
+- 王 菲－寬恕
+- 古天樂－吻得到愛不到
+- 古巨基－必殺技
+- 古巨基－愛神
+- 古巨基－悟空
+- 古巨基－決戰十一
+- 古巨基－任天堂流淚
+- 古巨基－任天堂流淚（國）
+- 古巨基－美少女夢工場之真三國無雙
+- 古巨基－Forward Your Love
+- 古巨基－心跳回憶
+- 古巨基－赤川次郎夜想曲
+- 朱 茵－談情做愛
+- 江美琪－你不公平
+- 何韻詩－忘
+- 何韻詩－兩位一體
+- 何韻詩－元神出竅
+- 何韻詩－出生入死
+- 李克勤－合久必婚？
+- 李克勤－今天最愛
+- 李克勤、陳苑淇－合久必婚？
+- 李克勤、陳慧琳－愛一個人
+- 李克勤、譚詠麟－老友記
+- 谷祖琳－假如愛有天意
+- 林嘉欣－戀之風景
+- 林嘉欣－戀之風景（國）
+- 林曉培－不知好歹
+- 林曉培－失陪
+- 林曉培－喫喫茶
+- 林曉培－有生之年
+- 林曉培－上車下車
+- 林曉培－訪問上帝
+- 林峯－忘記傷害
+- 柳重言－第幾次愛你
+- 英皇群星－世代無肝炎
+- 容祖兒－習慣失戀
+- 容祖兒－與貓共舞
+- 容祖兒－最後一課
+- 容祖兒－想得太遠
+- 容祖兒－出賣
+- 容祖兒－歌姬
+- 容祖兒－心甘命抵
+- 容祖兒－勉強幸福
+- 容祖兒－我也不想這樣
+- 容祖兒、吳浩康－他都不愛我
+- 張 宇－大丈夫
+- 張國榮－千嬌百美
+- 張國榮－玻璃之情
+- 張國榮－隨心
+- 張國榮－蝶變
+- 張國榮－冤家
+- 張智霖－好情人
+- 張衛健、蘇永康－真有你的
+- 梁詠琪－兩個人的幸運
+- 梁詠琪－迴旋木馬的終端
+- 梁詠琪－向左走向右走
+- 梁詠琪－四月生日
+- 梁詠琪－彩虹交匯處
+- 梁漢文－零比零
+- 梁漢文－一小時沖印
+- 梁漢文－二見鍾情
+- 梁漢文－三宅一生
+- 梁漢文－披頭四
+- 梁漢文－501
+- 梁漢文－666
+- 梁漢文－七友
+- 梁漢文－八
+- 梁漢文－九九九
+- 梁漢文－信望愛
+- 莫文蔚－看透
+- 許志安－大男人
+- 許志安－大男人（國）
+- 許志安－一步一生
+- 許志安－窮爸爸
+- 許志安－苦中作樂
+- 許茹芸－眾裡尋他
+- 許慧欣－失戀不敗
+
+- 郭富城－錯愛的呼喚
+- 郭富城－誓不再會
+- 陳小春－獻世
+- 陳文媛－之前、之後
+- 陳文媛－快樂完
+- 陳奕迅－阿怪
+- 陳奕迅－我們都寂寞
+- 陳奕迅－兄妹
+- 陳奕迅－十年
+- 陳奕迅－要你的
+- 陳奕迅－猜情尋
+- 陳奕迅－New Order
+- 陳慧琳－我要的只是愛
+- 陳慧琳－煩惱配方
+- 陳慧琳－Shake Shake搖滾
+- 陳慧琳－釋放
+- 陳慧琳－溫柔眼淚
+- 陳慧琳－Shake Shake
+- 陳慧琳－心服口服
+- 陳慧琳－臨走前吻我
+- 陳慧琳－伶仃
+- 陳慧嫻－明日有明天
+- 陳慧嫻－柯德莉夏萍穿過的鞋
+- 陳慧嫻－情意結
+- 陳慧嫻－蕭邦與我
+- 陳慧嫻－Gloomy Sunday
+- 陳慧嫻－把悲傷看透時
+- 陳慧嫻－傻女的新衣
+- 陳慧嫻、關心妍－拈花惹草
+- 陳曉東－般若波羅蜜
+- 陳曉東－What Can I Do
+- 陳曉東－來呀
+- 陳曉東－原諒
+- 陳曉東－隱瞞
+- 陳曉東－吻下去愛上你
+- 陳寶珠－珠光寶氣
+- 陳 驊－最後的謊言
+- 黃伊汶－萬勿流淚
+- 黃凱芹－易愛難收
+- 黃耀明－窮風流
+- 黃耀明－攞命舞
+- 黃耀明－明日天涯
+- 黃耀明－身外情
+- 黃耀明－帶不走
+- 黃耀明－忘不了
+- 黃 馨－賣花女神
+- 黃 馨－Wendy, Sandy and Judi
+- 黃 馨－我一個人睡
+- 楊千嬅－揚眉
+- 楊千嬅－什麼都不怕
+- 楊千嬅－我愛壞人
+- 楊千嬅－讓我重新愛上你
+- 楊千嬅－我猜你不會
+- 楊千嬅－飛女正傳
+- 楊千嬅－民間傳奇
+- 楊千嬅－藍與黑
+- 楊千嬅－滿場飛
+- 楊千嬅－小星星
+- 楊千嬅、梁朝偉－星之碎片
+- 楊千嬅、梁朝偉－迷宮
+- 群 星－愛在陽光下
+- 葉蒨文－只有一次
+- 綠咖啡－高雅而憂傷的圓舞曲
+- 劉德華－大小孩
+- 潘瑋柏－我的麥克風
+- 潘瑋柏－咖喱辣椒
+- 鄭中基－有種
+- 鄭中基－超人
+- 鄭中基－救救我
+- 鄭中基－學神
+- 鄭中基－受寵若驚
+- 鄭中基－我代你哭
+- 鄭中基－傻大哥
+- 鄭中基、何韻詩、梁漢文、楊千嬅－火紅火熱
+- 鄭希怡－為愛而愛
+- 鄭希怡－我情願不跳舞
+- 鄭秀文－美麗的誤會
+- 鄭秀文－每天愛你少一些
+- 盧巧音－天祐我們
+- 盧巧音－花奴
+- 蕭正楠－你想我點
+- 蕭正楠－十個分手的理由
+- 蕭亞軒－不配
+- 蕭亞軒－魔術
+- 謝霆鋒－第二世
+- 謝霆鋒－邊走邊愛
+- 謝霆鋒－苦海孤雛
+- 謝霆鋒－邊走邊愛（國）
+- 謝霆鋒－我甚麼都不是
+- 鍾欣桐－我的爸爸媽媽
+- 羅大佑－時光在慢慢的消失
+- 譚詠麟－門外門內
+- 關心妍－甜美謊言
+- 關心妍－愛與被愛
+- 關心妍－假使我漂亮
+- 關智斌－戀愛最初回
+- 蘇永康－老死
+- 蘇永康－笑下去
+- 蘇永康－七老八十
+- 蘇永康－我是誰
+
+### 2004年（175首）
+
+- 許志安－那天那人
+- 許志安－愛到怕
+- 許志安－與神對話
+- 許志安－折磨
+- 許志安－愛我所愛
+- 許志安－苦水
+- 許志安、張柏芝－要愛便愛
+- 許慧欣－大風吹
+- 許慧欣－懺悔
+- 許慧欣、於毅－痛恨
+- 郭富城－野草
+- 陳小春－左擁右抱
+- 陳奕迅－一切還好
+- 陳奕迅－萬佛朝宗
+- 陳奕迅－冤氣
+- 陳奕迅－八里公路
+- 陳奕迅－放下來
+- 陳奕迅－開不了心
+- 陳奕迅－24
+- 陳奕迅－不求人
+- 陳奕迅－最後今晚
+- 陳奕迅－愛你入骨
+- 陳慧琳－無限
+- 陳慧琳－潔身自愛
+- 陳慧琳－前世
+- 陳慧琳－柴門文的女人
+- 陳慧琳－完美關係
+- 陳慧琳－完美關係（國）
+- 陳潔儀－暗中的感覺
+- 陳潔儀－一等再等
+- 陳潔儀－等到你
+- 陳曉東－愛無常
+- 陳曉東－愛過的人不孤獨
+- 麥浚龍－怪物小王子
+- 黃子華－衰邊個
+- 黃聖依－我不入地獄
+- 黃耀明－翡翠劇場
+- 黃 馨－烏鴉
+- 黃 馨－世界小姐
+- 黃 馨－烏鴉（國）
+- 楊千嬅－鸞鳳和鳴
+- 楊千嬅－萬世流芳
+- 楊千嬅－處處吻
+- 楊千嬅－小城大事
+- 楊千嬅－的士司機
+- 楊千嬅－電光幻影
+- 楊千嬅－柳媚花嬌
+- 楊千嬅－大城大事
+- 楊千嬅、任賢齊－花好月圓夜
+- 達明一派－排名不分先後左右忠奸（有潮有唔潮）（與黃偉文、周耀輝合填）
+- 劉雨潼－兩條路
+- 劉雨潼－大家閨秀
+- 劉雨潼－家
+- 劉雨潼－受夠了
+- 劉雨潼、李彩樺－談戀愛
+- 劉德華－常言道
+- 劉德華－按摩女郎
+- 劉德華－如果我有事
+- 劉德華－我唔識字
+- 劉德華－馬龍白蘭度
+- 潘瑋柏－WuHa
+- 潘瑋柏feat.張韶涵－快樂崇拜
+- 鄭伊健－辛苦你
+- 鄭伊健－內傷
+- 鄭希怡－花多眼亂
+- 鄭希怡－所謂愛
+- 鄭秀文－世界之最（你願意）
+- 鄭秀文－來到這裡
+- 鄭秀文－我愛你，再見！
+- 鄭秀文－傷
+- 鄭秀文－Try Again
+- 鄭秀文－美味關係
+- 鄭欣宜－起飛[註 7]
+- 黎 明－兩個人的煙火
+- 黎 明－妳等我
+- 黎 明－不可一世
+- 黎 明－別舔傷口
+- 黎 明－一比一
+- 黎 明－我是否還愛你
+- 黎 明－無痛失戀
+- 黎 明－傷口
+- 應昌佑－我是否還愛你
+- 謝霆鋒－影迷
+- 謝霆鋒－模特兒
+- 羅大佑－寧靜溫泉
+- 關心妍－慘得過我
+- 關心妍－好得過我
+
+### 2005年（124首）
+
+- 張衛健－工作狂
+- 梁詠琪－愛上你開始
+- 莫文蔚－天下大同
+- 莫文蔚－眾生緣
+- 許志安－吻下留人
+- 陳文媛－你女友
+- 陳奕迅－爛
+- 陳奕迅－阿牛
+- 陳奕迅－夕陽無限好
+- 陳奕迅－大個女
+- 陳苑淇－時代
+- 陳苑淇－別錯過（這世界）
+- 黃 馨－和平日
+- 楊千嬅－詭異
+- 楊千嬅－長信不如短訊
+- 楊千嬅－烈女
+- 楊千嬅－Single
+- 楊千嬅－花與愛麗斯
+- 楊千嬅－郎來了
+- 溫拿樂隊－霑叔（與鄭國江、潘源良合填）
+- 群 星－8858
+- 達明一派－同床異夢
+- 達明一派－O女郎
+- 達明一派－假大空
+- 劉浩龍－二等天使
+- 劉德華－天比高
+- 潘瑋柏、弦子－不得不愛
+- 蔡卓妍、謝霆鋒－情聖
+- 衛 詩－Lonely
+- 衛 蘭－大哥
+- 衛 蘭－十個他不如你一個
+- 衛 蘭－今夜你不會來
+- 衛 蘭－口花花
+- 衛 蘭－心亂如麻
+- 衛 蘭－My Love My Fate
+- 衛 蘭－我想愛就愛
+- 衛 蘭－今夜你不會來（國）
+- 鄭中基－我真的哭過
+- 鄭中基－精英
+- 鄭希怡－收到
+- 鄭希怡－風雷電
+- 鄭秀文－長恨歌
+- 黎 明－長情
+- 黎 明－心頭高
+- 黎 明－大城小事
+- 黎 明－Everything Must Go
+- 黎 明－別來無恙
+- 盧巧音－天外飛仙
+- 盧巧音－隔岸觀音
+- 盧巧音－一念天堂
+- 應昌佑－怎會失戀
+- 應昌佑－不能愛戀 只能暗戀
+- 應昌佑－你是我喜歡的路人
+- 應昌佑－賣點
+- 薛凱琪－小黑與我
+- 薛凱琪－快樂到天亮
+- 薛凱琪－未約定
+- 薛凱琪－愛
+- 謝霆鋒－怕黑
+- 謝霆鋒－多得你少
+- 謝霆鋒－同門
+- 謝霆鋒－狼（國）
+- 關智斌－靈犀
+
+### 2006年（178首）
+
+- 梁漢文、楊千嬅－滾
+- 莫文蔚－24 hrs
+- 莫文蔚－24 hrs（國）
+- 許志安－榮幸
+- 許志安－大愛
+- 許志安－任白
+- 許志安－何慧愛
+- 許志安－陳大文
+- 許志安－你是我的銀河
+- 許志安、鄧健泓－鬥苦
+- 郭芯其、林苑－交換生
+- 陳小春－有鬼
+- 陳小春－劫數難逃
+- 陳小春－羞家
+- 陳小春－鬥殘酷
+- 陳小春、夏曉晴－你是最好的
+- 陳奕迅－黑擇明
+- 陳奕迅－富士山下
+- 陳奕迅－不如不見
+- 陳苑淇－忍無可忍
+- 陳慧琳－海豚
+- 陳慧琳－得天獨厚
+- 陳慧琳－兒女私情
+- 陳慧琳－一刀兩斷
+- 陳慧琳－有血有淚
+- 陳慧琳－因為有你
+- 陳慧琳、陳小春－沙塵滾滾
+- 黃貫中、雷有暉、鄧建明－只談風月
+- 黃耀明－Rock Me Amadeus
+- 黃耀明－詠嘆調
+- 黃耀明－永恆
+- 黃耀明－四大皆空
+- 黃耀明－如歌的行板
+- 黃耀明、周迅－流浪者之歌
+- 黃耀明、周 迅－看看
+- 楊千嬅－吻所有女孩
+- 楊千嬅－她成功了他沒有
+- 楊千嬅－毅行
+- 楊千嬅－水月鏡花
+- 楊千嬅－大傻
+- 楊千嬅－我的生存之道
+- 楊千嬅－亦舒說
+- 楊千嬅－芬梨道上
+- 楊千嬅－我只能跳舞
+- 楊千嬅－如果可以不停相愛
+- 葉佩雯－我要你認錯
+- 葉佩雯－好假的你
+- 葉佩雯－放監
+- 劉若英－生日快樂
+- 劉浩龍－恢復自由
+- 劉浩龍、胡蓓蔚－九週半
+- 劉德華－教你如何不愛他
+- 劉德華－多愁善感
+- 劉德華－模範生
+- 劉德華－紅顏自閉
+- 劉德華－觀世音
+- 衛 詩－Heartbreaker
+- 衛 詩－Mon Saturday
+- 衛 詩－Misbehave
+- 衛 詩－Get Out
+- 衛 詩－Funny Jealousy
+- 衛 詩－Be a Man
+- 衛 詩－Lost in Paradise
+- 衛 蘭－離家出走
+- 衛 蘭－愛你還愛你
+- 衛 蘭－霎眼嬌
+- 衛 蘭－越幫越忙
+- 衛 蘭－愛才
+- 衛 蘭－深愛
+- 衛 蘭－拍錯拖
+- 衛 蘭－等
+- 衛 蘭－這正是我
+- 鄧健泓－大件事
+- 鄧健泓－信者得救
+- 鄧健泓－戒不掉妳
+- 鄧健泓－男人有話說
+- 黎 明－愛是傻得起
+- 黎 明－無事常相見
+- 黎 明－你有本事
+- 黎 明－電殛
+- 薛凱琪－多謝地球
+- 謝霆鋒－毋忘我
+- 謝霆鋒－小宇宙
+- 謝霆鋒－我的小宇宙
+- 鍾欣桐－非君不嫁
+- 譚詠麟－大大時代
+- 關心妍－讚
+- 關心妍－蟬
+- 關楚耀－吐氣揚眉
+
+### 2007年（127首）
+
+### 2008年（109首）
+
+### 2009年（90首）
+
+2010年代
+
+### 2010年（46首）
+
+### 2011年（67首）
+
+### 2012年（52首）
+
+### 2013年（60首）
+
+### 2014年（53首）
+
+### 2015年（57首）
+
+### 2016年（35首）
+
+### 2017年（32首）
+
+### 2018年（23首）
+
+### 2019年（20首）
+
+2020年代
+
+### 2020年（11首）
+
+- 許廷鏗－賤
+- 許廷鏗－慌
+- 黃耀明－自由之夏
+- 劉美君－親密距離
+- 謝安琪－只想死於你身邊
+
+### 2021年（9首）
+
+### 2022年（10首）
+
+- KOLOR－海底隧道
+- YUTA－推理的愛
+- 林家謙－某種老朋友
+- 許廷鏗－有今生沒來世
+- 許廷鏗－沒有人可以為你的幸福負責
+
+- 許廷鏗－煽風點火
+- 許廷鏗－修羅場
+- 許廷鏗－旁聽他人的秘密
+- 許廷鏗－都是別人的
+- 許廷鏗－小奇蹟日
+
+### 2023年（6首）
+
+- 陳慧敏－十年如一日
+- 藍奕邦－情定唐人街
+- 藍奕邦－命
+
+### 2024年（7首）
+
+- 小塵埃－Control Freak
+- 林家謙－有色眼鏡
+- 林家謙－第幾位前任
+- 陳芳語－自己愛情自己愛
+
+### 2025年（10首）
+
+### 2026年（1首）
+
+## 獎項
+
+香港
+
+誰人知(8)
+
+如果得不到愛情(9)怎麼天生不是女人(10)鐵幕誘惑(14)(與小美合填)
+
+合計:
+
+填詞人大獎(14) 至尊歌(9) 我最喜愛的歌曲(12) 叱吒十大(65)(不含至尊歌)
+
+| 商業電臺 | 中文歌曲擂臺頒獎禮 |
+| --- | --- |
+| 年份 | 屆別 | 最佳填詞 | 最佳歌曲 |
+| 1987 | 9 | 別人的歌 | 別人的歌 |
+| 叱咤樂壇流行榜頒獎典禮 |
+| 年份 | 屆別 | 填詞人大獎 | 上榜作品 | 冠軍歌 | 至尊歌 | 我最喜愛的歌曲 | 叱吒十大 |
+| 1994 | 7 |
+| 1995 | 8 | 獲獎 | 5 | 春光乍洩 | 心亂如麻(3) |
+| 1996 | 9 | 5 | 你的名字我的姓氏 |
+| 1997 | 10 | 15 | 只要為我愛一天 |
+| 1998 | 11 | 66 | 13 | 越吻越傷心 | 越吻越傷心 | 情誡(2)今生不再(3)掛念(5)有你一天(6) |
+| 1999 | 12 | 36 | 17 | 左右手 | 幸福摩天輪 | 天煞孤星(2)擡起我的頭來(4)郵差(7)幸福摩天輪(8)對你太在乎(9)非走不可(10) |
+| 2000 | 13 | 79 | 19 | K歌之王 | K歌之王 | 下一站天國(2)路過蜻蜓(4)給自己的情書(6)少女的祈禱(7) |
+| 2001 | 14 | 66 | 16 | 有病呻吟 | 姊妹(2)重新做人(5)Shall We Talk(6)最愛演唱會(7)潛龍勿用(8)終身美麗(9) |
+| 2002 | 15 | 69 | 16 | 人來人往(2)女人之苦(3)爭氣(4) |
+| 2003 | 16 | 61 | 22 | 七友 | 必殺技 | 必殺技(2)愛一個人(4)獻世(5)一步一生(10) |
+| 2004 | 17 | 愛與誠 | 小城大事(2)翡翠劇場(5)大雄(6)一拍兩散(9) |
+| 2005 | 18 | 夕陽無限好 | 夕陽無限好 | 天才與白痴(2)小黑與我(5)烈女(6)我們(10) |
+| 2006 | 19 | 獲獎 | 63 | 20 | 愛得太遲 | 愛得太遲 | 富士山下(2)大愛(8)愛你變成恨你(9) |
+| 2007 | 20 | 46 | 14 | 酷愛 | 酷愛 | 愛回家(4)愛一個上一課(7)逼得太緊(8)男人KTV(9)(部分填詞） |
+| 2008 | 21 | 38 | 10 | 下次再見(3) |
+| 2009 | 22 | 32 | 13 | 你瞞我瞞(3)地球很危險(5)原來過得很快樂(6)弱水三千(9) |
+| 2010 | 23 | 時代(8)我係我(10) |
+| 2011 | 24 | 六月飛霜(3)我本人(9) |
+| 2012 | 25 | 獲獎 | 18 | 9 | 睡火山(2)留白(3)戀無可戀(9) |
+| 2013 | 26 | 任我行 | 任我行 | 半邊生命(5) |
+| 2014 | 27 | 撐起雨傘 | 好不容易遇見愛(5)獨家村(6) |
+| 2017 | 30 | 和每天講再見(7) |
+| 2019 | 32 | 最後的信仰(2)我們與愛的距離(7) |
+
+| 十大勁歌金曲（9個） | 年份 | 最佳作詞（獎） | 金曲作品榜 |
+| --- | --- | --- | --- |
+| 1987 | 別人的歌 |
+| 1994 | 鐵幕誘惑、誰人知、昨晚妳已嫁給誰 |
+| 1995 | 濃情化不開、春光乍洩 |
+| 1996 | 妳的名字 我的姓氏 | 妳的名字 我的姓氏 |
+| 1997 | 再見二丁目 | 只要為我愛一天、好朋友、我的天 我的歌 |
+| 1998 | 越吻越傷心、情誡、我這樣愛你、有你一天 |
+| 1999 | 一枝花 | 幸福摩天輪、非走不可、對你太在乎、抬起我的頭來、償還 |
+| 2000 | 給自己的情書 | 少女的祈禱、一生一火花、活著VIVA、K歌之王、花花宇宙、感情線上、給自己的情書、一千次日落 |
+| 2001 | Shall We Talk、最愛演唱會、姊妹、玉蝴蝶、終身美麗 |
+| 2002 | 女人之苦、傷逝、愛不釋手、明年今日、天生天養、爭氣、楊千嬅 |
+| 2003 | 身外情 | 兩個人的幸運、一步一生、七友 |
+| 2004 | 按摩女郎、愛與誠、小城大事、女人味 |
+| 2005 | 夕陽無限好 | 天才與白痴、夕陽無限好、烈女 |
+| 2006 | 愛得太遲 | 愛得太遲、天水（圍城）、情歌、離家出走、你不是好情人 |
+| 2007 | 富士山下 | 酷愛、逼得太緊、富士山下、化、愛回家 |
+| 2008 | 歌‧頌、眼睛不能沒眼淚、她慈我悲 |
+| 2009 | 搜神記、地球很危險、原來過得很快樂、可歌可泣 |
+| 2010 | 男人信什麼、愛的習慣 |
+| 2011 | 水百合 |
+| 2012 | 頑石 | 留白 |
+| 2013 | 雙子情歌、妳的名字我的姓氏 |
+| 2014 | 獨家村 |
+| 2015 | 過客別墅、明知故犯 |
+| 2016 | 我的志願 |
+| 2018 | 忍 |
+
+| 十大中文金曲（36獎） | 年份 | 金曲作品榜 | 其它獎項 |
+| --- | --- | --- | --- |
+| 1987 | 最佳中文（流行）歌詞獎：《別人的歌》 |
+| 1988 | 無需要太多 |
+| 1991 | 最佳中文（流行）歌詞獎：《似是故人來》 |
+| 1993 | 永遠寂寞 |
+| 1994 | 鐵幕誘惑、誰人知、冷戰 |
+| 1995 | 濃情化不開 |
+| 1996 | 彷如隔世、感冒、妳的名字 我的姓氏 |
+| 1997 | 明知故犯、只要為我愛一天、你快樂所以我快樂 | 最佳中文（流行）歌詞獎：《約定》 |
+| 1998 | 情誡、二人行，一日後、越吻越傷心、我這樣愛你 | 四台聯頒獎項：傳媒（作詞）大獎 |
+| 1999 | 對你太在乎、抬起我的頭來、非走不可、償還、教我如何不愛他、眼睛想旅行、左右手 | 四台聯頒獎項：傳媒（作詞）大獎 |
+| 2000 | 少女的祈禱、一生一火花、活著VIVA、K歌之王、花花宇宙、感情線上、給自己的情書、誰來愛我、大熱 | 四台聯頒獎項：傳媒（作詞）大獎 |
+| 2001 | Shall We Talk、最愛演唱會、姊妹、玉蝴蝶、終身美麗、有病呻吟 | 四台聯頒獎項：傳媒（作詞）大獎 |
+| 2002 | 女人之苦、傷逝、愛不釋手、明年今日、天生天養、爭氣、笑中有淚 | 四台聯頒獎項：傳媒（作詞）大獎 |
+| 2003 | 合久必婚、風箏與風、無間道、七友 |
+| 2004 | 常言道、愛與誠、小城大事、飲歌 |
+| 2005 | 天才與白痴、夕陽無限好、烈女、好人 | 四台聯頒獎項：傳媒（作詞）大獎 |
+| 2006 | 愛得太遲、天水（圍城）、情歌、心亂如麻 | 四台聯頒獎項：傳媒（作詞）大獎 |
+| 2007 | 酷愛、逼得太緊、富士山下、化、愛回家、思前戀後、愛一個上一課 | 四台聯頒獎項：傳媒（作詞）大獎 |
+| 2008 | 陪我長大、一事無成、眼睛不能沒眼淚 | 金針獎 |
+| 2009 | 搜神記、地球很危險、原來過得很快樂、你瞞我瞞、就算世界無童話 | 四台聯頒獎項：傳媒（作詞）大獎 |
+| 2010 | 愛的習慣、時代、以身試愛 |
+| 2011 | 六月飛霜、我本人、你們的幸福 |
+| 2012 | 留白、戀無可戀 |
+| 2013 | 任我行、街燈晚餐 |
+| 2014 | 獨家村 |
+| 2016 | 我的志願 |
+| 2019 | 其實寂寞、最後的信仰、我們與愛的距離 |
+
+| 香港電影金像獎：最佳原創電影歌曲（7獎） | 年份 | 屆數 | 電影 | 歌曲 |
+| --- | --- | --- | --- | --- |
+| 1992 | 11 | 《雙鐲》 | 似是故人來 |
+| 1994 | 13 | 《東方三俠》 | 女人心 |
+| 1995 | 14 | 《金枝玉葉》 | 追 |
+| 1999 | 18 | 《玻璃之城》 | 今生不再 |
+| 2002 | 21 | 《瘦身男女》 | 終身美麗 |
+| 2003 | 22 | 《無間道》 | 無間道 |
+| 2008 | 27 | 《十分愛》 | 逼得太緊 |
+
+十週年樂迷摯愛大獎最佳歌詞：人來人往、富士山下
+
+最佳歌曲：明年今日
+
+| CASH金帆音樂獎（8獎） | 年份 | 最佳歌詞 | 最佳歌曲大獎 | 其他獎項 |
+| --- | --- | --- | --- | --- |
+| 2001 | 給自己的情書 |
+| 2003 | 人來人往 | 明年今日 |
+| 2005 | 夕陽無限好 |
+| 2006 | 觀世音 |
+| 2007 | 富士山下 | 富士山下 |
+| 2010 | 一絲不掛 |
+| 2011 | 六月飛霜 | 六月飛霜 |
+| 2012 | CASH音樂成就大獎 |
+| 2013 | 任我行 |
+| 2015 | 獨家村 |
+| 2017 | 突然一生人 |
+| 2018 | 荒原 |
+| 2022 | 某種老朋友 |
+| 2023 | 52赫茲 | 52赫茲 |
+
+台灣
+
+| 金曲獎：最佳作詞人獎（2獎） | 年份 | 屆數 | 歌曲 | 專輯 |
+| --- | --- | --- | --- | --- |
+| 1999 | 10 | 《臉》 | 《王菲》 |
+| 2010 | 21 | 《開門見山》 | 《阿密特》 |
+
+| 台灣金馬獎：最佳原創電影歌曲（4獎） | 年份 | 屆數 | 電影 | 歌曲 |
+| --- | --- | --- | --- | --- |
+| 1993 | 30 | 《白髮魔女傳》 | 紅顔白髮 |
+| 1997 | 34 | 《半生緣》 | 半生緣 |
+| 2003 | 40 | 《向左走向右走》 | 迴旋木馬的終端 |
+| 2012 | 49 | 《高海拔之戀II》 | Do Re Mi |
+
+## 創作精選大碟列表
+
+- 《林夕音樂詞典》（2001年10月29日出版）
+- 《林夕字傳》（2006年1月10日出版）
+- 《Perfect Match》（與伍樂城合作，2006年4月13日出版）
+- 《林夕字傳2》（2007年1月26日出版）
+
+## 參看
+
+## 註解
+
+- 中國大陸歌手郭燕於2008年發表歌曲《下半生》（國語版）之後又陸續發表《下半生》（粵語版）、《下半生》（合唱版），國、粵語同詞，詞曲人標準混亂，有林夕、小寒等多種標注。其後另有國語版《變成你的狗》甚至將詞曲唱均標注爲林夕，演唱人聲綫與林夕本人迥異。故視其為仿冒之作，不收錄本詞條。
+
+1. 該文因標題反諷，常被網民望文生義或中國官媒刻意扭曲為林夕早年抒發愛國之情的作品。
+2. 僅於影視劇片頭曲或片尾曲公開，未發行單曲
+3. 僅於兒童節目或動畫主題曲公開，未發行單曲
+4. 僅於電影插曲或片尾曲公開，未發行單曲
+5. 馬來西亞歌手邱綺玲於1995年發表歌曲《我愛過你還是你愛過我》詞作者本已軼失，2019年歌手郭雯雯發表作品《愛過》和《我愛過你還是你愛過我》歌詞相同，並標注作詞人為林夕。故本詞條收錄原作《我愛過你還是你愛過我》，不收錄翻唱作品《愛過》。
+6. 僅於活動主題曲公開，未發行單曲
+7. 僅於廣告公開，未發行單曲
+8. 歌詞未經林夕同意而被竄改，竄改人身份未知
+9. 僅於演唱會公開，未發行單曲
+10. 改編版，部分歌詞不同於原版
+11. 改編版，歌詞不同於原版
+
+## 參考來源
+
+1. 董慧林.兩個偉文 一個時代. 香港商報. 2015-07-27 [2025-06-21]. （原始內容存檔於2025-06-21） （中文（繁體））.
+2. 民間全民電視公司.「香港詞神」林夕談移民 台灣是自由選擇的真愛. 民視新聞網. 2022-06-28 [2025-06-09]. （原始內容存檔於2024-02-18） （中文（繁體））.
+3. 志雲飯局 - 林夕 - YouTube. www.youtube.com. [2020-07-15]. （原始內容存檔於2021-02-03）.
+4. 兩校名人輩出 學額年年爭崩頭.香港蘋果日報. 2013-06-09 [2018-05-01]. （原始內容存檔於2018-05-01）.
+5. TVB Weekly Issue 451:林夕專訪[別與回憶談過去]撰文：黃鑑江 [1]（頁面存檔備份，存於網際網路檔案館） / 原文見存档副本. [2013-11-06]. （原始內容存檔於2014-01-16）.
+6. 香港經濟日報HKET.【3月喪母】自幼在暴力家庭長大沒有快樂 林夕後悔向亡母大聲說話發脾氣 - 香港經濟日報 - TOPick - 親子 - 親子資訊. 香港經濟日報HKET. [2023-12-19]. （原始內容存檔於2023-12-19） （中文（繁體））.
+7. VERSE.林夕的詞人之路（上）：沒有比讓文字跟音樂結合更幸福的事. VERSE. [2023-12-19]. （原始內容存檔於2023-12-19） （中文（臺灣））.
+8. 有些書擺在一起讀， 才知道值不值得讀 | 遠見雜誌. 遠見雜誌 - 前進的動力. 2012-03-02 [2023-12-26]. （原始內容存檔於2023-12-26） （中文（臺灣））.
+9. 天下雜誌.林夕專訪：在第一首歌發表前，我已寫了三百首｜女人迷 Womany. womany.net. 2017-06-28 [2023-12-21]. （原始內容存檔於2023-12-21） （中文（臺灣））.
+10. 蘋果日報名采（頁面存檔備份，存於網際網路檔案館）蘋果日報林夕專欄
+11. 林夕分享創作路 曾患焦慮症後悔向母親發脾氣. www.bastillepost.com. 2017-06-17 [2023-12-21].
+12. 周詠雯.陳奕迅的歌陪大家成長！ 重新認識150句感動你的歌詞（上）. 香港01. 2017-12-11 [2023-12-21]. （原始內容存檔於2023-12-21） （中文（香港））.
+13. 台灣名人堂 2017-06-18 資深作詞人_林夕, [2023-12-29], （原始內容存檔於2023-12-29） （中文（中國大陸））
+14. 林夕：給每個人寫情書（頁面存檔備份，存於網際網路檔案館）2009年06月來源：時代周報作者：河西
+15. 叱吒樂壇流行榜頒獎典禮
+16. sina_mobile.金牌词人林夕发布奥运歌曲 坦言难写过情歌(图). ent.sina.cn. 2008-03-25 [2024-04-30]. （原始內容存檔於2024-04-30）.
+17. sina_mobile.张学友为林夕献花 林峰被讽“吃”玉女险翻脸. ent.sina.cn. 2009-01-19 [2024-04-30]. （原始內容存檔於2024-04-30）.
+18. [音乐传奇] 似是故人来·林夕（一） 20120220_艺术台_中国网络电视台. arts.cntv.cn. [2024-05-03]. （原始內容存檔於2024-05-03）.
+19. 大陸當評審 林夕騷主持天賦. on.cc東網. 2014-05-08 [2023-12-21]. （原始內容存檔於2023-12-21） （中文（香港））.
+20. 林夕《我愛記歌詞》20110812 #林夕, [2023-12-26], （原始內容存檔於2024-02-02） （中文（中國大陸））
+21. 林夕《孤獨的自由》#林夕, [2023-12-26], （原始內容存檔於2023-12-26） （中文（中國大陸））
+22. 自由時報電子報.作品遭中國封殺 詞神林夕霸喊「被佚名是光榮」 - 自由娛樂. ent.ltn.com.tw. 2020-05-11 [2024-04-11]. （原始內容存檔於2020-06-16） （中文（臺灣））.
+23. 《音樂傳奇》（頁面存檔備份，存於網際網路檔案館）中國中央電視台體育頻道CCTV-5似是故人來·林夕（二）
+24. VERSE.林夕的詞人之路（上）：沒有比讓文字跟音樂結合更幸福的事. VERSE. 2022-02-09 [2024-04-29]. （原始內容存檔於2023-12-19） （中文（臺灣））.
+25. 商業電台〈短期租約〉（頁面存檔備份，存於網際網路檔案館）2006年1月8日商業電台〈短期租約〉專訪
+26. 存档副本. [2020-08-30]. （原始內容存檔於2021-02-22）.
+27. 存档副本. [2020-08-30]. （原始內容存檔於2021-02-22）.
+28. 2003年度十大勁歌金曲頒獎典禮「最佳填詞獎」 （[//web.archive.org/web/20210222202122/https://www.youtube.com/watch?v=cv-hFQjsz3o&feature=emb_logo 頁面存檔備份，存於網際網路檔案館）
+29. 林夕梁文道香港寄追思：张国荣后仍会有巨星(下). ent.sina.com.cn. [2024-04-29]. （原始內容存檔於2024-04-29）.
+30. 张国荣自杀难辞其咎 林夕坦言悲伤太容易传染. www.chinanews.com.cn. [2024-04-29]. （原始內容存檔於2024-04-29）.
+31. 林夕：陳奕迅唱出我心 - 大公報. 大公文匯 www.tkww.hk. [2023-12-21]. （原始內容存檔於2023-12-21）.
+32. 自由時報電子報.（專訪）林夕公開劈腿王菲陳奕迅 不怕遭非議 - 自由娛樂. ent.ltn.com.tw. 2022-06-28 [2023-12-21]. （原始內容存檔於2023-12-21）.
+33. 志云饭局 与林忆莲合作是苦难 林夕助张国荣出柜. 星洲網 Sin Chew Daily. 2007-08-30 [2024-04-29]. （原始內容存檔於2024-04-29） （英語）.
+34. 林夕作新歌《撐起雨傘》鼓勵年輕人(附歌詞). 信報. 2014-10-05 [2019-11-23]. （原始內容存檔於2019-02-17）.
+35. 【睇 MV】台灣「滅火器」譜新曲《雙城記》 林夕填詞 「無恥逼迫出無畏的人」. 立場新聞. 2019-11-16 [2019-11-23]. （原始內容存檔於2021-01-20）.
+36. 香港著名填詞人林夕「被舉報」 廣西大學取消交流活動. BBC News 中文. 2015-12-25 [2024-04-28]. （原始內容存檔於2023-06-13） （中文（繁體））.
+37. 自由時報電子報.歌詞「中國人紅起來」害他被罵慘 林夕憋15年曝奧運曲遭魔改真相 - 國際 - 自由時報電子報. news.ltn.com.tw. 2023-06-20 [2024-05-03]. （原始內容存檔於2024-04-30） （中文（臺灣））.
+38. 歌词颓废教坏人 王菲《假爱之名》内地禁播(图). ent.sina.com.cn. [2024-04-29]. （原始內容存檔於2024-04-29）.
+39. 林夕的禁歌小史. 歪腦 WHYNOT. [2024-04-29]. （原始內容存檔於2024-05-30） （英語）.
+40. 林庭瑤.港人逃亡潮3分之1來台！林夕已拿到身分證 黃秋生取得就業金卡. 新新聞. 2021-04-18 [2021-11-19]. （原始內容存檔於2021-11-19）.
+41. 自由時報電子報.《心安就是家》詞神愛台灣 妙喻情投意合的老情人 不為市場而抹紅 最自傲的人設 - 自由娛樂. ent.ltn.com.tw. 2022-06-29 [2024-04-20]. （原始內容存檔於2024-04-20） （中文（臺灣））.
+42. 中央通訊社.批韓流 林夕：看今香港想像明日高雄 | 政治. 中央社 CNA. 2018-11-21 [2024-04-30]. （原始內容存檔於2024-04-30） （中文（臺灣））.
+43. 自由時報電子報.林夕暗諷某黨「別突然那麼幫香港」 柯粉怒：不爽滾回去 - 政治 - 自由時報電子報. news.ltn.com.tw. 2020-06-15 [2024-04-30]. （原始內容存檔於2024-05-02） （中文（臺灣））.
+44. Storm.mg.聲援太陽花學運、碰觸西藏議題、參與香港佔領中環……55名港台藝人疑登中國黑名單 遭網路封殺-風傳媒. www.storm.mg. 2017-01-12 [2024-04-30]. （原始內容存檔於2024-04-30） （中文（臺灣））.
+45. 三立新聞網.名單流出！陸封殺台28組藝人 吳念真、徐若瑄赫然在列 | 娛樂星聞 | 三立新聞網 SETN.COM. www.setn.com. 2016-12-30 [2024-04-30]. （原始內容存檔於2024-04-30） （中文（臺灣））.
+46. 香港經濟日報HKET.又封殺？ 介紹林憶蓮演出歌曲 《歌手》刪填詞人林夕 - 香港經濟日報 - 中國頻道 - 即時中國. 香港經濟日報HKET. [2024-04-30]. （原始內容存檔於2024-04-28） （中文（繁體））.
+47. 林夕. 回歸週年正是港殤日. 蘋果日報. 2019-07-01.
+48. 陳秉弘.林夕填詞作品被中國下架 傳因撐香港遭封殺.中央社. 2019-11-22 [2019-11-23]. （原始內容存檔於2021-02-22）.
+49. 中央通訊社.林夕填詞作品被中國下架 傳因撐香港遭封殺 | 兩岸 | 重點新聞. 中央社 CNA. 2019-11-22 [2024-04-30]. （原始內容存檔於2021-02-22） （中文（臺灣））.
+50. 自由時報電子報.全面封殺！詞神林夕聲援香港反送中...驚傳歌曲全面下架 - 自由娛樂. ent.ltn.com.tw. 2019-11-22 [2024-04-30]. （原始內容存檔於2024-04-30） （中文（臺灣））.
+51. 林夕. 給視我如家人的台灣朋友. 蘋果日報. 2020-06-06.
+52. 【白色恐怖】林夕大陸被消失變「佚名」 網民怒轟：不要臉的國家. Apple Daily 蘋果日報. [2020-01-02]. （原始內容存檔於2020-01-02）.
+53. 中央通訊社.自由廣場燭光悼六四 林夕：結束一黨專政【圖輯】 | 兩岸 | 重點新聞. 中央社 CNA. 2020-06-04 [2024-04-30]. （原始內容存檔於2022-06-15） （中文（臺灣））.
+54. sina_mobile.央视：成功的作词人林夕，却独独误解了“光荣”一词. news.sina.cn. 2020-08-12 [2024-04-28].
+55. 香港作词人林夕改歌赠罗冠聪 中国央视批评：跟“港独”搞到一块. BBC News 中文. [2024-05-03]. （原始內容存檔於2024-05-03） （中文（簡體））.
+56. 全民翻唱《北京歡迎你》 作詞人林夕微博卻被封號. 希望之聲 www.soundofhope.org. 2022-02-06 [2024-05-03]. （原始內容存檔於2024-05-03） （中文（臺灣））.
+57. 陈奕迅北美巡演破华人纪录 中国场林夕“被消失” | 联合早报. www.zaobao.com.sg. [2024-04-30]. （原始內容存檔於2024-04-30） （中文（簡體））.
+58. 羅永聰《十年香港人－夢的解析》，2007年2月11日《明報》。
+59. 正斗中文 第12集 : Kolor演繹林夕填詞「觀世音」 - YouTube. www.youtube.com. [2020-07-15]. （原始內容存檔於2021-02-22）.
+60. 周詠雯.細數林夕經典 25句感動你心歌詞. 香港01. 2017-12-06 [2023-12-21]. （原始內容存檔於2023-12-21） （中文（香港））.
+61. 五夜講場 哲學有偈傾 2020：夕爺無限好, [2023-12-21], （原始內容存檔於2023-12-21） （中文（中國大陸））
+62. 【找數 LIVE】2021/02/07 | 古道風 & 黎樂：《不來也不去》中的佛學——淺談粵語流行曲, [2023-12-21], （原始內容存檔於2023-12-21） （中文（中國大陸））
+63. 林夕“出柜” 自白可以做一个女人_影音娱乐_新浪网. ent.sina.com.cn. [2024-04-28]. （原始內容存檔於2024-04-28）.
+64. 志雲飯局：與林憶蓮合作是苦難 林夕讓張國榮走出衣櫃. 明報周刊 第2012期.
+65. 李俊傑.【林夕同性戀？】微博網民付¥39發問 蔡瀾開認真mode如實回答. 香港01. 2017-04-27 [2019-02-03]. （原始內容存檔於2019-02-04）.
+66. sina_mobile.林夕 醉心于方召麐的水墨想当博物馆保安. collection.sina.cn. 2015-10-06 [2024-04-30]. （原始內容存檔於2024-05-02）.
+67. 林夕患"焦虑症"境况堪忧 接受专访谈王菲张国荣. www.chinanews.com.cn. [2024-04-28]. （原始內容存檔於2024-04-28）.
+
+## 外部連結
+
+搜尋
+    </search-result>
+
+<search-result
+      index="1"
+      publishedDate="2026-03-09T01:10:18.000Z"
+      author="Unknown"
+    >
+      [澤日生](https://zh.wikipedia.org/wiki/%E6%BE%A4%E6%97%A5%E7%94%9F)
+      澤日生
+
+Christopher Chak（1977年—），中文笔名澤日生，香港音乐人，正职是心理學家。
+
+| Christopher Chak | - |
+| --- | --- |
+| 作曲家 | - |
+| 别名 | 澤日生 |
+| 职业 | 作曲人 |
+| 语言 | 粵語、英語、國語 |
+| 教育程度 | 英屬哥倫比亞大學學士, 香港大學教育心理學碩士 |
+| 宗教信仰 | 基督教 |
+| 演奏乐器 | 鋼琴 |
+| 出道地点 | 香港 |
+| 出道日期 | 2006年，​20年前​（2006） |
+| 出道作品 | 《富士山下（粤语：）》 |
+| 活跃年代 | 2006年至今 |
+| 经纪公司 | Sony Music Publishing (Hong Kong) |
+
+## 简介
+
+澤日生曾為《亞洲星光大道3》及《 CASH流行曲創作大賽》擔任評判。
+
+## 音樂作品
+
+### 2006年
+
+- 陳奕迅-富士山下（曲）
+
+### 2007年
+
+- 陳奕迅- 愛情轉移（曲）
+- 謝安琪- 鍾無艷（曲）
+- 孫耀威- 自愛（曲）
+- 孫耀威 - 失聯情人（曲）
+- 萱 寧- Love Is On The Way（曲、詞）
+
+### 2008年
+
+- 張敬軒- 不吐不快（曲）
+- 黃曉明- 釀酒（曲、詞）
+
+### 2009年
+
+### 2010年
+
+- 陳奕迅- 一絲不掛（曲）
+- 衛 蘭- 你的女人（曲）
+
+### 2011年
+
+- 謝安琪- 你們的幸福（曲）
+- 陳曉東- 亂了星座（曲）
+
+### 2012年
+
+- 林 峯- 頑石（曲）
+- 林 峯 - 頑石點頭（曲）
+- 容祖兒- 不好意思我愛你（曲）
+- 家 家- 靈魂化石（曲）
+
+### 2013年
+
+### 2014年
+
+- 謝安琪-獨家村（曲）
+
+### 2015年
+
+- 許廷鏗- 絕口不提（曲）
+- 許廷鏗 - 向幸福出發（曲）
+- 盧巧音- 哲學家（曲）
+
+### 2016年
+
+- 泳 兒- 浮沙之路（曲）
+
+### 2017年
+
+- 泳 兒- 一隻小豬（曲）
+- 泳 兒、黎瑞恩- 搖籃曲（曲）
+- 陳曉東- 時間做證 （曲、監）
+- 陳曉東 - 亂了星座（粵語版）（曲、監）
+
+### 2018年
+
+- 梁佑嘉- 有種傷害叫無心（曲、監、部份鋼琴合編）
+- 陳柏宇- 路人乙（曲）
+- 汪晨蕊- 快高長大（曲、監）
+- 麥浚龍- 勇悍．17（曲）
+- 麥浚龍 - 困獸．28（曲）
+- 麥浚龍 - 暴烈．34（曲）
+
+### 2019年
+
+### 2020年
+
+- Gin Lee- 幸福門（與 Vincent Chow合寫）
+- Gin Lee - 別人的家（與 Vincent Chow／Gin Lee 合寫）
+- Gin Lee - 搬（曲）
+- Gin Lee - 成家（與 Vincent Chow合寫）
+- 許廷鏗- 謊（曲）
+
+### 2021年
+
+- 汪晨蕊- 生命如河（曲、監）
+- 澤日生- 《富士山下(青春重置計劃 4 珍稀)》（曲、編、監）
+
+### 2022年
+
+- 林家謙-某種老朋友（曲、監）
+- 馬浩俊- 哭有時笑有時（曲）
+
+### 2023年
+
+### 2024年
+
+### 2025年
+
+- 伍珂玥- 别問深秋（曲、監）
+- Brad Li 李 白- 白（曲、監）
+- 希林娜依·高- 來生之前（監）
+
+### 2026年
+
+## 獎項
+
+### 作曲
+
+| 澤日生獲得的獎項 | 年份 | 頒獎單位 | 獎項 | 得獎歌曲 |
+| --- | --- | --- | --- | --- |
+| 2007 | 四台聯頒大獎 | 傳媒大獎：作曲人 | 不適用 |
+| 2007 CASH金帆音樂獎 | 最佳旋律 | 富士山下 |
+| 最佳歌曲大獎 - 作曲 |
+| 第七屆全球華語歌曲排行榜 | 最佳作曲 |
+| 十大勁歌金曲 | 最佳作曲 |
+| 北京流行音樂典禮 | 最佳作曲（港台） |
+| 第30屆十大中文金曲 | 十大金曲作曲人大獎 |
+| 中國流行音樂總評榜 | 年度最佳作曲 | 愛情轉移 |
+| 中國流行音樂總評榜 | 第一季最佳作曲 |
+| 2008 | 第八屆音樂風雲榜 | 最佳作曲（港台） |
+| 2009 | 第一屆顧嘉煇新生代音樂獎 | 第一屆顧嘉煇新生代音樂獎 | 不適用 |
+| 第32屆十大中文金曲 | 十大金曲作曲人大獎 | 搜神記、年度之歌 |
+| 2010 | 2010 CASH金帆音樂獎 | 最佳旋律 | 一絲不掛 |
+| 最佳歌曲大獎 - 作曲 |
+| CASH金帆音樂獎‧十週年樂迷至愛大獎 | 最佳旋律 | 富士山下 |
+| 2011 | 第34屆十大中文金曲 | 十大金曲作曲人大獎 | 你們的幸福 |
+| 2013 | 2013 CASH金帆音樂獎 | 最佳旋律 | 任我行 |
+| 最佳歌曲大獎 - 作曲 |
+| 2013年度叱咤樂壇流行榜頒獎典禮 | 2013 叱咤樂壇至尊歌曲大獎 - 作曲 |
+| 2013 叱咤樂壇我最喜愛的歌曲大獎 - 作曲 |
+| 第36屆十大中文金曲 | 全球華人至尊金曲 - 作曲 |
+| 十大金曲作曲人大獎 |
+| 2014 | 第37屆十大中文金曲 | 全球華人至尊金曲 - 作曲 | 獨家村 |
+| 2025 | 2025 Hito流行音樂獎 | Hito作曲人 | 第幾位前任 |
+
+### 歌曲
+
+| 由澤日生所作歌曲獲得的歌曲獎 | 年份 | 頒獎單位 | 獎項 | 得獎歌曲 |
+| --- | --- | --- | --- | --- |
+| 2006 | 叱吒樂壇流行榜頒獎典禮 | 專業推介 叱吒十大：第二位 | 富士山下 |
+| 2007 | 第30屆十大中文金曲 | 全球華人至尊金曲 |
+| 全國最佳中文歌曲 |
+| 十大金曲 |
+| 十大勁歌金曲 | 十大金曲 |
+| CASH金帆音樂獎 | 最佳歌曲大獎 |
+| 新城勁爆頒獎禮 | 我最欣賞的歌曲 |
+| 9＋2音樂先鋒榜 | 最佳創作歌曲 |
+| 最佳金曲 |
+| 港台十大先锋金曲 |
+| 北京流行音樂典禮 | 年度金曲 |
+| 第七屆全球華語歌曲排行榜 | 二十大最受歡迎金曲 |
+| TVB8金曲獎 | 全球觀眾最愛粵語歌曲 |
+| 中國移動上海文廣第二屆無線音樂年度盛典 | 最暢銷粵語金曲 |
+| 最暢銷影視金曲 | 愛情轉移 |
+| 第八屆音樂風雲榜 | 年度最佳歌曲 |
+| 年度最佳影視歌曲 |
+| 中國流行音樂總評榜 | 十大金曲 |
+| 大學生音樂節 | 年度最受大學生喜愛K歌金曲獎 |
+| 第13屆新加坡金曲獎933醉心龍虎榜 | 年度10大金曲獎 |
+| RoadShow至尊音樂頒獎禮 | 至尊歌曲 | 自愛 |
+| 至尊歌曲 | 鍾無艷 |
+| SINA Music樂壇民意指數頒獎禮 | 最高收聽率十大歌曲 |
+| 2008 | 第一屆香港數碼音樂頒獎典禮 | 最高次數網上點播歌曲 |
+| 最高次數接駁鈴聲歌曲 |
+| 最高次數下載MV |
+| 2009 | 2009年度十大勁歌金曲頒獎典禮 | 十大金曲金奬 | 搜神記 |
+| 十大勁歌金曲 | 十大金曲 |
+| 第32屆十大中文金曲 | 十大金曲 |
+| 十大金曲 | 年度之歌 |
+| 2009年度叱吒樂壇流行榜頒獎典禮 | 專業推介 叱吒十大：第八位 |
+| 新城勁爆頒獎禮 | 勁爆歌曲 |
+| 勁爆歌曲 | 搜神記 |
+| SINA Music樂壇民意指數頒獎禮 | 我最喜愛至尊金曲 |
+| 最高收聽率二十大歌曲 |
+| 最高收聽率二十大歌曲 | 年度之歌 |
+| MY Astro至尊流行榜頒獎典禮 | 至尊金曲 |
+| 至尊金曲 | 披星戴月 |
+| 第二屆香港數碼音樂頒獎典禮 | 最高次數點播MV |
+| 最高次數點播歌曲 | 搜神記、年度之歌、披星戴月 |
+| 最高次數下載歌曲 | 年度之歌 |
+| 最高次數原音鈴聲歌曲 | 搜神記、年度之歌 |
+| 最高次數接駁鈴聲歌曲 |
+| 最高銷量歌曲 |
+| 2010 | 新城勁爆頒獎禮 | 全球勁爆歌曲 | 一絲不掛 |
+| 勁爆歌曲 |
+| SINA Music樂壇民意指數頒獎禮 | 我最喜愛至尊金曲 |
+| 最高收聽率二十大歌曲 |
+| CASH金帆音樂獎 | 最佳歌曲大獎 |
+| 2010香港數碼音樂大獎 | 最高次數點播歌曲 |
+| 最高次數下載歌曲 |
+| 音樂風雲榜十年盛典 | 十年十大金曲 | 愛情轉移 |
+| 華語金曲獎 | 十大華語金曲 | 年度之歌 |
+| 2011 | 第34屆十大中文金曲 | 十大金曲 | 你們的幸福 |
+| 新城勁爆頒獎禮 | 勁爆我最欣賞歌曲 |
+| SINA Music樂壇民意指數頒獎禮 | 年度最高收聽率歌曲 |
+| 最高收聽率二十大歌曲 |
+| 2012 | SINA Music樂壇民意指數頒獎禮 | 最高收聽率二十大歌曲 | 頑石 |
+| 2012年度十大勁歌金曲頒獎典禮 | 最受歡迎華語歌曲獎銅獎 | 頑石點頭 |
+| 2013 | 第36屆十大中文金曲 | 全球華人至尊金曲 | 任我行 |
+| 十大金曲 |
+| 2013年度叱咤樂壇流行榜頒獎典禮 | 至尊歌曲大獎 |
+| 我最喜愛的歌曲大獎 |
+| CASH金帆音樂獎 | 最佳歌曲大獎 |
+| 新城勁爆頒獎禮 | 勁爆年度歌曲大獎 |
+| 勁爆卡拉OK歌曲 | 好得很 |
+| 2014 | 第37屆十大中文金曲 | 全球華人至尊金曲 | 獨家村 |
+| 十大金曲 |
+| 2014年度叱吒樂壇流行榜頒獎典禮 | 專業推介 叱吒十大：第六位 |
+| 2021 | Chill Club 推介榜年度推介 | Chill Club年度十大歌曲 | 幸福門 |
+| 2023 | 2022年度叱咤樂壇流行榜頒獎典禮 | 叱咤樂壇至尊唱片大獎 | 某種老朋友 |
+
+## 參考資料
+
+1. . site.douban.com. [2021-12-09]. （原始内容存档于2021-12-09）.
+2. 馮穎琪.(PDF). CASHFLOW (香港:香港作曲家及作詞家協會). Jan 2010, (61): 24–26 （中文（繁體））.
+
+## 延伸閱讀
+
+### 訪問
+
+2009年：
+
+- 《明報周刊》
+- 《MR Magazine》
+
+2008年：
+
+- 《South China Morning Post》
+- 《ELLE Magazine》
+- 《明報明Teens》
+- 《蘋果日報》
+
+## 注釋
+
+1. 2006年：叱咤903
+2. 澤日生在訪談中透露《富士山下》於自己19歲時寫成，並於2021年在社交平臺公開《富士山下》為25年前所作，由此推算其出生於1977年。
+
+## 外部連結
+    </search-result>
+
+<search-result
+      index="2"
+      publishedDate="2026-05-29T13:48:32.000Z"
+      author="Unknown"
+    >
+      [陳奕迅](https://zh.wikipedia.org/wiki/%E9%99%B3%E5%A5%95%E8%BF%85)
+      陳奕迅
+
+| 陳奕迅 | - |
+| --- | --- |
+| 2024年《FEAR and DREAMS演唱會》廣州站 | - |
+| 男艺人 | - |
+| 罗马拼音 | Chan Yick Shun |
+| 英文名 | Eason Chan |
+| 昵称 | E臣、E神、吹神、第三代歌神、陳醫生 |
+| 国籍 | 中华人民共和国（香港）, 英国 |
+| 籍贯 | 廣東东莞 |
+| 出生 | (1974-07-27) 1974年7月27日（51歲）, 英属香港 |
+| 居住地 | 香港南區壽臣山 |
+| 职业 | 歌手、演員、作曲人、音樂製作人 |
+| 语言 | 粵語、英語、國語 |
+| 教育程度 | 金士頓大學建築系（肄業） |
+| 母校 | 聖若瑟小學, 聖璐琦書院, Dauntsey's School |
+| 宗教信仰 | 基督教 |
+| 配偶 | 徐濠縈（2006年结婚） |
+| 儿女 | 陳康堤（女） |
+| 父母 | 陳裘大（父）, 陸雁鴻（母） |
+| 亲属 | 陳澤迅（兄長）, 陳裘德（叔父）, 王祖藍（遠房表弟） |
+| 音乐类型 | 粵語流行音樂、英語流行、國語流行 |
+| 演奏乐器 | 鋼琴、吉他、小提琴、口琴、卡祖笛、爵士鼓、手風琴 |
+| 出道作品 | 《時代曲》 |
+| 代表作品 | 歌曲：, 《K歌之王》(2000), 《明年今日/十年》(2002), 《浮誇》(2005), 《富士山下（粤语：）》(2006), 《陀飛輪》(2010), 影視：, 《十二夜》, 《神經俠侶》, 《每當變幻時》, 《野·良犬》, 《短暫的婚姻》 |
+| 活跃年代 | 1995年至今 |
+| 唱片公司 | 香港：, 華星唱片（1995年7月－2000年6月）, 英皇娛樂（2000年7月－2005年3月）, 新藝寶唱片／环球唱片（后重组）（2005年3月至今）, 易思音樂（2011年至今）, 臺灣：, 立得唱片（1996年－1999年）, 上华唱片（1999年）, 爱贝克思（2000年－2003年） |
+| 经纪公司 | 廿一克有限公司 |
+| 相关团体 | 華星三寶（1998年） |
+| 奖项 | 奖项 十大中文金曲颁奖音乐会最優秀流行男歌手大獎, 2005－2017年, 全球華人至尊金曲, 2001－2002、2005、2007、2009－2010、2012－2013、2016－2017年, 優秀流行歌手大獎, 1999－2003、2005－2019年, 全國最佳男歌手, 2008－2009、2011、2013、2016－2017年, 全國最佳男歌手（銀獎）, 2005年, 全年最高銷量男歌手大獎, 2002－2003、2007－2015年, 飛躍大獎男歌手銀獎, 1998、2000年, 飛躍大獎男歌手銅獎, 1999年, 金曲奖最佳國語男演唱人獎, 2003年 《Special Thanks To...》, 最佳國語男歌手獎, 2015年 《Rice & Shine》, 2018年 《C'mon In~》, 最佳流行音樂演唱專輯獎, 2003年 《Special Thanks to...》, 年度專輯獎, 2018年 《C'mon In~》, 最佳國語專輯獎, 2009年 《不想放手》, TVB全球华人新秀歌唱大赛冠軍 – 《英皇新秀歌唱大賽》, 1995年, 其他奖项勁爆年度歌手 – 新城勁爆頒獎禮, 2012－2013年, 勁爆男歌手 – 新城勁爆頒獎禮, 2002－2003、2005－2006、2008－2009年, 最受歡迎男歌星 – 勁歌金曲頒獎典禮, 2006－2007年, 亞太區最受歡迎香港男歌星 – 勁歌金曲頒獎典禮, 2007－2008年, 金曲金獎 – 勁歌金曲頒獎典禮, 2001－2002年, 叱咤樂壇男歌手金獎 – 叱咤樂壇流行榜頒獎典禮, 2001－2002、2005－2007、2009－2013年, 叱咤樂壇男歌手銀獎 – 叱咤樂壇流行榜頒獎典禮, 1999－2000、2015年, 叱咤樂壇男歌手銅獎 – 叱咤樂壇流行榜頒獎典禮, 2003、2008、2014年, 叱咤樂壇至尊唱片大獎 – 叱咤樂壇流行榜頒獎典禮, 1998－1999、2001－2002、2005、2007、2009－2010、2013年, 全球勁爆歌手大獎 – 新城勁爆頒獎禮, 2007－2013年, 勁爆突破男歌手 – 新城勁爆頒獎禮, 1999年, 勁爆人氣男歌手 – 新城勁爆頒獎禮, 2000年, 勁爆國語歌手 – 新城勁爆頒獎禮, 2006年, 全球勁爆舞台 – 新城勁爆頒獎禮, 2006、2010、2013年, 勁爆舞台 – 新城勁爆頒獎禮, 2007年, 勁爆數碼音樂台最欣賞歌手大獎 – 新城勁爆頒獎禮, 2008、2010年, 勁爆流行歌王榮譽大獎 – 新城勁爆頒獎禮, 2009年, 叱咤樂壇我最喜愛的男歌手 – 叱咤樂壇流行榜頒獎典禮, 2005－2013年, 叱咤樂壇我最喜愛的歌曲大獎 – 叱咤樂壇流行榜頒獎典禮, 1999－2000、2005、2010、2013年, 叱咤樂壇15-24歲最喜愛的人人英雄 – 叱咤樂壇流行榜頒獎典禮, 2001年, 叱咤樂壇我最最最最最最最最最最喜愛的歌曲大獎 – 叱咤樂壇流行榜頒獎典禮, 2007年 |
+| 奖项 | - |
+| 十大中文金曲颁奖音乐会 | - |
+| 最優秀流行男歌手大獎, 2005－2017年, 全球華人至尊金曲, 2001－2002、2005、2007、2009－2010、2012－2013、2016－2017年, 優秀流行歌手大獎, 1999－2003、2005－2019年, 全國最佳男歌手, 2008－2009、2011、2013、2016－2017年, 全國最佳男歌手（銀獎）, 2005年, 全年最高銷量男歌手大獎, 2002－2003、2007－2015年, 飛躍大獎男歌手銀獎, 1998、2000年, 飛躍大獎男歌手銅獎, 1999年 | - |
+| 金曲奖 | - |
+| 最佳國語男演唱人獎, 2003年 《Special Thanks To...》, 最佳國語男歌手獎, 2015年 《Rice & Shine》, 2018年 《C'mon In~》, 最佳流行音樂演唱專輯獎, 2003年 《Special Thanks to...》, 年度專輯獎, 2018年 《C'mon In~》, 最佳國語專輯獎, 2009年 《不想放手》 | - |
+| TVB全球华人新秀歌唱大赛 | - |
+| 冠軍 – 《英皇新秀歌唱大賽》, 1995年 | - |
+| 其他奖项 | - |
+| 勁爆年度歌手 – 新城勁爆頒獎禮, 2012－2013年, 勁爆男歌手 – 新城勁爆頒獎禮, 2002－2003、2005－2006、2008－2009年, 最受歡迎男歌星 – 勁歌金曲頒獎典禮, 2006－2007年, 亞太區最受歡迎香港男歌星 – 勁歌金曲頒獎典禮, 2007－2008年, 金曲金獎 – 勁歌金曲頒獎典禮, 2001－2002年, 叱咤樂壇男歌手金獎 – 叱咤樂壇流行榜頒獎典禮, 2001－2002、2005－2007、2009－2013年, 叱咤樂壇男歌手銀獎 – 叱咤樂壇流行榜頒獎典禮, 1999－2000、2015年, 叱咤樂壇男歌手銅獎 – 叱咤樂壇流行榜頒獎典禮, 2003、2008、2014年, 叱咤樂壇至尊唱片大獎 – 叱咤樂壇流行榜頒獎典禮, 1998－1999、2001－2002、2005、2007、2009－2010、2013年, 全球勁爆歌手大獎 – 新城勁爆頒獎禮, 2007－2013年, 勁爆突破男歌手 – 新城勁爆頒獎禮, 1999年, 勁爆人氣男歌手 – 新城勁爆頒獎禮, 2000年, 勁爆國語歌手 – 新城勁爆頒獎禮, 2006年, 全球勁爆舞台 – 新城勁爆頒獎禮, 2006、2010、2013年, 勁爆舞台 – 新城勁爆頒獎禮, 2007年, 勁爆數碼音樂台最欣賞歌手大獎 – 新城勁爆頒獎禮, 2008、2010年, 勁爆流行歌王榮譽大獎 – 新城勁爆頒獎禮, 2009年, 叱咤樂壇我最喜愛的男歌手 – 叱咤樂壇流行榜頒獎典禮, 2005－2013年, 叱咤樂壇我最喜愛的歌曲大獎 – 叱咤樂壇流行榜頒獎典禮, 1999－2000、2005、2010、2013年, 叱咤樂壇15-24歲最喜愛的人人英雄 – 叱咤樂壇流行榜頒獎典禮, 2001年, 叱咤樂壇我最最最最最最最最最最喜愛的歌曲大獎 – 叱咤樂壇流行榜頒獎典禮, 2007年 | - |
+
+## 早年
+
+## 音樂生涯
+
+### 出道初期：1995年－1999年
+
+1995年，陳奕迅贏得新秀冠軍後不久推出個人首隻歌曲《我的理想》；這是卡通片《卡拉OK戰士》的主題曲。惟歌曲未獲推廣，加上沒有收錄在陳奕迅的任何一張專輯內，使它不為大眾所認識。
+
+1996年，他推出首張粵語個人同名大碟《陳奕迅》，首隻主打歌為《時代曲》，亦是陳奕迅首次有份參與作曲的歌曲。 事實上他在此專輯內第一首錄音的歌曲是《遊離份子》。同碟另一首派台歌《傷信》，改編自日本音樂才女西村由紀江名曲，令樂迷留下印象。基於當時的香港樂壇以偶像歌手較為主導，推出後反應未算熱烈，但其潛質實力卻得到不少音樂業界人士口碑及正評，亦讓陳奕迅在年尾樂壇頒獎禮成功奪得首個獎項－商業電台 1996年度《叱咤樂壇生力軍男歌手銀獎》。
+
+此外，陳奕迅於新秀歌唱大賽的出色表現深得台灣立得唱片公司老闆王祥基的讚賞，並獲邀簽約赴台灣發展，期後更專程到台灣學習國語。1997年初推出首張國語專輯《一滴眼淚》，可惜銷量不似預期。 1997年9月，陳奕迅推出第二張粵語大碟《與我常在》，專輯中的主打歌曲《與我常在》開始得到多一些香港樂迷注意。1997年11月推出第二張國語專輯《醞釀》，當中的主打歌曲《預感》亦開始獲得一些台灣歌迷喜愛。
+
+2002年於北京MTV音樂頒獎典禮
+
+### 走紅時期：2000年－2003年
+
+另外，2001年與林子祥合作演出商業電台主辦的《拉闊壓軸演唱會》，反應熱烈，深得樂迷讚賞。也於2002年9月出席他的師妹 Twins《 Ichiban興奮演唱會》（共3場）並擔任特別嘉賓。
+
+### 低潮時期：2004年
+
+### 再次走紅及巔峰時期：2005年－2013年
+
+陳奕迅在2007年《Eason's Moving On Stage》演唱會中卖力演出
+
+2005年，陳奕迅宣佈加盟環球唱片旗下新藝寶唱片，新城電台於3月17日舉行一場名為《新城唱好陳奕迅05出擊音樂會》為其正式重返樂壇打響頭炮。而作為「復出」的首張專輯《 U87》亦於同年6月7日推出，四首主打歌《夕陽無限好》、《阿牛》、《浮誇》及《葡萄成熟時》皆獲香港各大傳媒流行榜週冠軍。同年11月，推出加盟新藝寶復出後首張國語專輯《怎麼樣》，由於在內地宣傳期間，因急性聲帶發炎導致失聲，令後來的宣傳活動皆被迫取消。
+
+憑著《U87》這張專輯不但成為2005年香港最高銷售量的粵語非精選專輯，還斬獲了包含《叱咤樂壇流行榜頒獎典禮》的「叱咤樂壇男歌手金獎」及「叱咤樂壇我最喜愛的男歌手」等六項大獎。更於香港四大電子傳媒音樂頒獎典禮中，獲得「四台聯頒音樂大獎－傳媒大獎」。而《U87》更獲得《時代周刊亞洲版》評選為「2005年最值得購買的五大亞洲唱片」，認為他帶領了香港的音樂潮流。
+
+陳奕迅憑著《 Listen to Eason Chan》於2007年度奪得「叱咤樂壇男歌手金獎」和「叱咤樂壇我最喜愛的男歌手」，是繼2005年度的商台頒獎禮後，連續第三次同時奪得這兩項大獎。同月12日奪得2007年度十大勁歌金曲的「最受歡迎男歌星」及「亞太區最受歡迎香港男歌星」，是繼劉德華後，第二位於同年度獲得此兩項獎項的男歌星。20日，於2007年度《十大中文金曲頒獎音樂會》連續三屆奪得「最優秀流行男歌手獎」、亦再次奪得「四台聯頒音樂大獎傳媒大獎」，迄今已經共得該獎5次，刷劉德華的紀錄成為獲傳媒大獎最多的歌手。
+
+2010年1月1日，憑著《H³M》於2009年度《叱咤樂壇流行榜頒獎典禮》第六次奪得「叱咤樂壇男歌手金獎」，及連續五屆奪得「叱咤樂壇我最喜愛的男歌手」，亦連續五次奪得十大中文金曲頒獎音樂會「全年最高銷量歌手大獎（男歌手）」。這張專輯同時亦獲得四台聯頒音樂大獎－大碟大獎。
+
+2010年8月，與蔡健雅、張靚穎合作演出新城電台主辦的《新城極唱音樂會》，當中首度現場演唱《一支得啩》（原曲《一絲不掛》，是填詞人小克私下改編歌詞的惡搞版），因歌詞市井搞笑，並難得獲原唱者錄製於電台播放，及至親身上台演繹，均引起樂迷一時熱話及好評。
+
+2010年10月6日，《 DUO 陳奕迅2011演唱會》台北及高雄站同時開賣，門票三小時即售罄；由於反應過於熱烈，主辦單位宣佈台北站再加場。另外，陳奕迅也成了首位站上高雄巨蛋的香港歌手。12月29日，陳奕迅於新城勁爆頒獎禮共奪5個半獎成為大贏家。
+
+2010年12月，陳奕迅、大碟《 U87》及歌曲《明年今日／十年》分別獲選入《華語金曲獎》「30年30人」、「30年30碟」及「30年30歌」得獎名單中。
+
+2012年8月10日，推出粵語專輯《...3mm》，其中歌曲《非礼》被指映射中國內地人“蝗虫蝼蚁”，引发广泛争议。同時也開設音樂製作公司 EAS Music，榮升老闆。8月24至26日，於亞洲國際博覽館舉行了一連三場的《Feel Free! Feel Music！陳奕迅演唱會》。11月4日，出席新城廣播有限公司於亞洲國際博覽館舉辦的《新城極唱數碼音樂廳》。12月20日，為慶祝澳門特別行政區政府成立13周年，於澳門奧林匹克體育中心運動場舉行了DUO巡迴演出的最後一站。
+
+2013年1月，陳奕迅出席香港各大頒獎禮。除了成為各台2012年度最優秀男歌手外，更以《重口味》一歌獲得各台的至尊金曲，成為了2012年度樂壇男歌手大贏家。1月19日，獲得2012年臺灣 KKBOX十大風雲歌手。 KKBOX之評論「2012年陳奕迅不但成為首位站上英國O2 Arena開唱的華人歌手，也是第一位獲得「KKBOX十大風雲歌手」的香港歌手。向來多產的Eason，2012年出奇地只推出一張粵語專輯《…3mm》，但依然以新奇內容穩佔KKBOX粵語專輯日榜第1名長達70天。
+
+2013年7月22日，推出《 The Key》粵語專輯，收錄《主旋律》、《任我行》等冠軍作品。陳奕迅透露這是他沒有插手創作或更改意見的專輯，但有買好友梁偉庭的畫當作新專輯封面。《 The Key》成為商業電台叱吒樂壇流行榜全年播放率第一高的專輯，奪得「叱吒樂壇至尊唱片大獎」。
+
+陳奕迅憑《 The Key》在 2013年度叱咤樂壇流行榜頒獎典禮獲得叱咤樂壇至尊唱片大獎，是第九次奪得該獎項
+
+2013年10月，出席台北舉行的「Hennessy Artistry軒尼詩炫音之樂」音樂派對作壓軸表演，並與澳洲版X-Factor首位女冠軍Samantha Jade同台合唱《Kids》。
+
+2013年12月28日，推出《 EASON's LIFE 2013演唱會》CD、DVD及Blu-ray，當中作詞人黃偉文填詞共十三首作品均沒有收錄在內，引起部份歌迷與消費者不滿與罷買。陳奕迅解釋事件為商業決定，曾向公司爭取不果，強調事件沒有影響他與黃偉文的友誼。
+
+### 平穩時期：2014年 - 2016年
+
+2015年5月23日，陳奕迅於四大唱片公司與無線破冰後第二年於《萬眾同心公益金》亮相及獻唱，成為他自雙方破冰後再度首次為無線的節目參與演出。6月16日，出席「網上行x MOOV夢想系」《無條件唱陳奕迅音樂交流會》，演唱即將發行的粵語專輯《準備中》的多首新歌，包括《無條件》及《起點 · 終站》等等，演出深受歌迷讚賞。6月27日，在台灣《第26屆金曲獎》的舞台上演出組曲《八號風球》，節目是由26首香港歌手的歌組合而成的表演；當晚的頒獎典禮，陳奕迅憑《米·閃》時隔12年再度奪下最佳國語男歌手獎，成為首位二度獲得「金曲歌王」的香港歌手。
+
+2016年，陈奕迅于音乐盛典咪咕汇红毯
+
+直至2016年，陳奕迅舉行的《 EASON's LIFE》及《 ANOTHER EASON's LIFE》世界巡迴演唱會已歷時三年多，總共巡迴了超過130場。最終站更首度在北京國家體育場（俗稱北京鳥巢）舉行一連兩場的巡唱。該場館可容納觀眾多達九萬，陳奕迅是首位成功於北京鳥巢開個人演唱會的香港歌手。
+
+2016年9月，推出全新廣東歌《四季》，成為2016年商業電台 903專業推介唯一一首兩週冠軍歌。12月推出《四季》的國語版《I DO》，為同名鑽戒品牌作廣告歌。
+
+### 以慈善演出為主：2017年 - 2021年
+
+2018年4月，為劉若英導演的電影《後來的我們》獻唱主題曲《我們》。這首國語單曲深受歌迷喜愛，並入圍台灣《第55屆金馬獎》「最佳原創電影歌曲」。這首單曲推出半年，已於KKBOX華語年度單曲累積榜攻入TOP 50。
+
+2018年5月25日，發布廣東歌《與你常在》，陳奕迅曾在2012年 DUO陳奕迅世界巡迴演唱會澳門站首次演出此曲。在6月22日推出新歌《漸漸》，並宣佈於2018年年底將以 eason and the duo band名義推出大碟《 L.O.V.E.》，以紀念2010-2012年《 DUO陳奕迅世界巡迴演唱會》的合作和友誼。整個專輯計劃歷時六年，多數歌曲皆為巡演期間錄製的作品。
+
+2018年10月27日，陳奕迅在中環海濱空地摩天輪下舉行了一場自資的《 L.O.V.E. is Live 2018陳奕迅慈善演唱會》，門票主要經受邀的十多間慈善機構免費派發，並免費網上直播。陳奕迅與巡演班底DUO Band於是次演唱會再次重聚，演出年尾才發行的《 L.O.V.E.》大碟歌曲，而為了呼應「DUO」概念，每一首新歌精選了一首對應的歌曲演唱。舞台上更擺放了一把吉他和一束白色鮮花，以悼念已故DUO Band成員盧凱彤。當晚不少未能入場的歌迷聚集於「核心外圍」一起露天欣賞。
+
+2018年12月12日， Eason and the duo band的大碟《 L.O.V.E.》正式推出，隨即登上IFPI唱片銷量榜冠軍寶座。
+
+2019年1月，再次缺席香港四大音樂頒獎禮，但憑歌曲《可一可再》和《漸漸》獲得《叱咤樂壇流行榜頒獎典禮》和《十大中文金曲頒獎典禮》的歌曲獎項。
+
+2019年8月，正式宣布於2019年12月－2020年1月間舉辦Fear & Dreams跨年演唱會。開售時一票難求，掀起撲飛熱潮， 但是其後由於“無法預計和保證25場演出期間的觀衆安全和相關交通配套”，該演唱會於2019年11月21日宣佈全部取消。
+
+2020年受邀與台灣歌手蔡依林合唱英文公益歌曲《 Fight as One》，為 COVID-19疫情全球大爆發下辛勞抗疫的醫護人員打氣，單曲於4月3日正式發佈。
+
+2020年7月11日，與 DUO 團隊及一眾音樂界好友舉行「Live is so much better with Music Eason Chan Charity Concert」為疫情下沒有收入的演藝界人士籌款及提供工作機會。音樂會分別於香港時間清晨6時(「日出」)及黃昏5時30分（「日落」）進行並在數十個平台免費直播。惟因避免人羣眾集，日出部份已於前一日在尖沙咀海旁錄影，日落部份則按原定計劃，在紅館進行直播，他一共演唱了10首粵語及2首國語金曲。因疫情關係，是次表現並無安排大眾入場欣賞，屬他首次在沒有任何觀眾下於紅館演唱。
+
+2020年7月15日，推出自己20年前的名曲《Shall We Talk》的重新編曲版《Shall We Talk Tre Lune MMXIX》。這個版本是衛生防護中心「陪我講 Shall We Talk」精神健康計劃的主題曲，並邀得陳奕迅作宣傳大使。
+
+2020年10月15日，繼接近兩年前的作品後，再度推出粵語歌《致明日的舞》。同年11月20日，推出另一首粵語歌《是但求其愛》（註：原曲是台灣歌手嚴正嵐 2018年的歌曲《有什麼》）。《是但求其愛》推出後，反應熱烈，作詞人小克構思的歌名更引起不少歌迷討論。
+
+2021年3月初，隨着電視廣播有限公司(TVB) 與三大唱片公司「破冰」，陳奕迅所屬的環球唱片已將其新歌《是但求其愛》派往該台。這意味着自2016年無線再度「封殺」環球，他繼《黑洞》後再有獲派往TVB的歌曲，而他亦有望在TVB的音樂節目亮相。同年4月11日，《是但求其愛》成為勁歌金榜冠軍歌；這是陳奕迅自2009年的《沙龍》之後，相隔十二年再次奪得勁歌金榜冠軍歌。
+
+2021年11月23日，受邀擔任香港共融樂團年度盛事《觸感-色彩共融慈善音樂會》演出嘉賓。音樂會無設公開售票，主辦單位將大部分門票發放予各慈善機構，目的在推動殘疾人士發展音樂才能。陳奕迅當晚壓軸登台，演唱由香港共融樂團總監廖原（Vincent Liauw）全新編曲的多首經典歌曲，包括《今日》、《每一個明天》及《Shall We Talk》等，並翻唱了披頭四（The Beatles）的《The Fool On The Hill》。陳奕迅於Talking環節表示已期待這次演出許久，且說到他最開心的事就是在舞台上唱歌表演。相關演出部份已發佈至陳奕迅本人的YouTube頻道。
+
+### 續推新作品及世界巡迴演出：2022年至2025年
+
+2022年8月19日，陳奕迅在中國抖音音樂平台舉行了一場《 EasON AIR》免費線上直播音樂會，共演唱了六首歌曲，包括五首改編其他歌手的國粵語歌曲，以及首次公開演唱自己作曲的粵語歌《下週同樣時間 (再見)》。 雖然選曲有不少冷門歌，但他希望透過這歌單，讓大眾於疫情期間能隨歌曲放鬆心情。
+
+2022年9月21日，陳奕迅正式宣佈12月9日起將會在香港體育館舉行《陳奕迅FEAR AND DREAMS香港演唱會》，合共18場。是次演唱會原定在2019年12月舉行25場，但由於受到社會事件影響而取消；此演唱會也是陳奕迅睽違9年再次登上紅館舉行個人演唱會。為令更多歌迷買到門票及打擊黃牛黨，是次演唱會取消銀行信用卡優先訂票，將接近五成門票公開發售及每人限買4張。10月10日，由於反應熱烈，主辦方宣布加開1月2-3及6-7日，共4場。10月20日，主辦方宣布終極加開1月8及13-14日，共3場，七成門票公開發售。10月26日，主辦機構宣布經兩度加場後合共25場門票全數售罄，陳奕迅亦在社交平台上向歌迷表達謝意：「老土我都要講：『我愛大家！』」2023年1月1日，主辦機構宣布再度加開1月10-11日2場，並將接近八成門票公開發售，合共27場，打破其個人演唱會場次紀錄。
+
+音樂平台 JOOX於演唱會開鑼之前，舉行了投選《Eason's 100 Hits陳奕迅熱歌榜》活動，引來超過100萬網友進行投票，第一位是獲票接近60萬的《單車》、第二至第十位分別是《葡萄成熟時》、《陀飛輪》、《浮誇》、《富士山下》、《明年今日》、《孤勇者》、《Shall We Talk 》、《歲月如歌》及《是但求其愛》。
+
+2023年1月9日，陳奕迅繼續推出廣東單曲《盲婚啞嫁》，由陳奕迅、林家謙作曲、沐木臣填詞、李榮浩編曲、陳奕迅和林家謙監製。MV及劇場版由非末傳播和天下一製作，並於1月10日 FEAR AND DREAMS 香港演唱會內進行全球首播及首唱。
+
+《Fear and Dreams》演唱會進行期間，大眾反應熱烈。雖然歌單一半是冷門歌，但整個製作由舞台設計、歌曲編排以至聲線狀態，均獲好評。每場安歌環節的演唱曲目均即晚上載至他的YouTube 頻道，演唱會期間更曾佔據YouTube 本地熱播音樂影片頭三位（每個頻道只限三條影片可同時入榜），演唱會熱度做成「洗板」效應。 2023年1月15日，陳奕迅在香港站演唱會完結後，於記者會上宣佈將會在4月起進行世界巡迴演出，率先前往馬來西亞、新加坡及台灣。
+
+2023年7月9日，經理人公司為陳奕迅舉辦「臣秘生日活動」，與過百位歌迷見面和提前慶祝生日，並宣佈將推出《Fear and Dreams》演唱會紀念特集Box Set。同月於台北小巨蛋舉行一共 7 場《FEAR AND DREAMS 世界巡迴演唱會》，成為在台北小巨蛋開唱最多場次的香港歌手。台灣歌迷於第一場安排大型排字應援，用大紙牌砌出「WE♡EASON♡ TW」給他大驚喜；第二晚演出過後，演唱會團隊於後台為他送上另一小驚喜，祝賀他出道 28 週年； 尾場台灣歌迷繼續排字應援，砌出「Happy Birthday」及生日蛋糕圖案，預祝他生日快樂，讓他深受感動。
+
+2023年8月擔任AGA（江海迦）首場紅磡演唱會的表演嘉賓，二人合唱尚未正式推出的新歌《Special One》。 《盲婚啞嫁》劇場版於 LONG STORY SHORTS May 2023獲多個提名及獎項，包括最佳短篇電影、最佳演員 (陳奕迅)、最佳導演等。8月30日至9月25日《Fear and Dreams》世界巡迴演唱會展開北美站演出，先後在紐約、多倫多、芝加哥、安納海姆、舊金山和溫哥華六大城市開唱，並成為首位在舊金山大通中心（Chase Center）舉辦個人演唱會的亞洲歌手。
+
+2023年10月推出新專輯《 Chin Up!》，獲香港唱片銷量榜連續7週冠軍。隨後11月3日于澳门举行新专《Chin Up》的发布会，并發佈專輯內的國語歌《社交恐懼癌》的劇場版，梁朝偉更客串當中一角給樂迷大驚喜。發布會上，陳奕迅同時與環球音樂集團完成續約儀式，逾百家媒體及近千名歌迷共同見證這一重要時刻。
+
+2025年1月陳奕迅受邀與10名中國奧運及殘奧選手在中央電視台的春晚合唱《孤勇者》，是繼2012年相隔13年後再度登上春晚舞台，成為一時熱話。 2025年繼續進行FEAR and DREAMS世界巡迴演唱會，更首次巡演到日本。橫濱站獲日本著名音樂家西村由紀江捧場，並讚賞其演唱會精彩，音樂類型及題材豐富。 同年6月憑《這樣很好》入圍台灣第36屆金曲獎的年度歌曲。7月參與演出香港麥當勞 50週年i’m loving it音樂會，期間和軟硬天師重唱19年前由《夕陽無限好》改詞的經典惡搞歌麥當勞無限好。歷時超過兩年的FEAR and DREAMS 世界巡迴演唱會隨著8月澳門最終站的完結正式落幕。11月推出《K歌之王AIR》國粵語兩個新版本；兩版皆重新編曲並於英國著名錄音室 AIR Studios與頂級管弦樂團The Heritage Orchestra現場合作錄音。
+
+## 演員生涯
+
+2017年陳奕迅演出 ViuTV電視劇《短暫的婚姻》Galen一角，表演受讚賞，更於2018年入圍第23屆《亞洲電視大獎》最佳男主角。
+
+## 派台歌曲成绩
+
+## 唱片列表
+
+| 年份 | 發行 | 粵語專輯 | 國語專輯 | 音樂會CD／VCD／DVD 或合輯 | 線上 |
+| --- | --- | --- | --- | --- | --- |
+| 1996 | 華星唱片 | 《陳奕迅》 | 《一滴眼淚》 |
+| 1997 | 《與我常在》 | 《醞釀》 |
+| 1998 | 《我的快樂時代》《新生活》（新曲+精選） | 《大激想》《超人迪加》 |
+| 1999 | 《天佑愛人》《幸福》（EP） | 《婚禮的祝福》 | 《Big Live陳奕迅大個唱99》 |
+| 2000 | 《 Nothing Really Matters》《 68'29"》（新曲+精選） | 《Eason & Friends 903 Id Club拉闊音樂會》 |
+| MusicPlus（英皇娛樂） | 《打得火熱》 |
+| 2001 | 《 Shall We Dance? Shall We Talk!》《 The Easy Ride》 | 《反正是我》 | 《The Easy Ride 演唱會》 |
+| 華星唱片 | 《Mixed Up》（混音大碟）《Eason 18首選》（新曲+精選） |
+| 2002 | MusicPlus（英皇娛樂） | 《 The Line-Up》《 4 A Change & Hits》（新曲+精選） | 《 Special Thanks To...》 | 《芝See菇Bi Family-五星級的家》 |
+| 2003 | 《 Live For Today》 | 《七》（新曲+精選）《黑·白·灰》 | 《Third Encounter Live》 |
+| 2004 | 《英皇鋼琴熱戀系列 - 陳奕迅》（純音樂）《陳奕迅&葉蒨文拉闊音樂會》 |
+| 2005 | 《 Great 5000 Secs》Vol. 1（新曲+精選）《Great 5000 Secs》Vol. 2（新曲+精選） |
+| 新藝寶唱片 | 《 U87》 | 《怎麼樣》 |
+| 2006 | 《 Life Continues...》(EP)《 What's Going On...?》 | 《Get A Life Eason Chan Live in Hong Kong》 |
+| MusicPlus（英皇娛樂） | 《我的最好時代》（精選）《Sound & Sight》（新曲+精選） |
+| 2007 | 新藝寶唱片 | 《 Listen to Eason Chan》 | 《認了吧》 | 《Eason's Moving On Stage 1》 |
+| MusicPlus（英皇娛樂） | 《你的 陳奕迅 國語精選》（精選） | 《Sound & Sight Karaoke》 |
+| 2008 | 新藝寶唱片 | 《 Solidays》（新曲+精選） | 《不想放手》《 The First Eleven Years 然後呢》（精選） |
+| MusicPlus（英皇娛樂） | 《陳奕迅…廣東精選（黑膠 LP）》（精選）《陳奕迅48首選》（精選）《The Best Moments》（精選）《陳奕迅（LPCD 45）》（精選） |
+| 2009 | 新藝寶唱片 | 《 H3M》 | 《上五樓的快活》 |
+| 華星唱片 | 《陳奕迅 Eason Chan（LPCD 45）》（精選） |
+| 2010 | 新藝寶唱片 | 《 Time Flies》 (EP)《 Taste the Atmosphere》（EP） | 《DUO》 |
+| 2011 | 《 Stranger Under My Skin》（EP） | 《?》 | 《This Is an EASecret》 |
+| 2012 | 《...3mm》 《...3mm Remix》(EP) |
+| 2013 | 《 The Key》(Mini Album) | 《Eason's Life 陳奕迅2013演唱會》 |
+| 2014 | 《 Rice & Shine》 |
+| 2015 | 《準備中》 |
+| 2016 |
+| 2017 | 環球唱片 | 《 C'mon In~》 |
+| 2018 | 《 L.O.V.E.》 |
+| 2019 | 《Duo Love》 |
+| 2020 |
+| 2021 | 《I Want...》（Single） |
+| 2022 | 《 EasON AIR》 |
+| 2023 | 《 CHIN UP!》 |
+| 2025 | 《FEAR and DREAMS》 |
+
+## 個人大型演唱會
+
+首次在港舉行跨年演唱會，原定2019年12月舉行25場，但由於香港局勢不穩而全數取消。
+
+事隔三年，在2022年12月重新舉辦；12月24日平安夜為陳奕迅在紅磡香港體育館的第100場演出。
+
+2023年1月1日，主辦單位宣布於1月10日及11日再度加開兩場，打破其個人演唱會場次紀錄。
+
+| 陳奕迅香港個人大型售票演唱會列表 |
+| --- |
+| 次序 | 年份 | 演唱會名稱 | 場數 | 場地 | 主題曲 | 備註 |
+| 01 | 1999年 | 《Big Live陳奕迅大個唱99》 | 4 | 紅磡香港體育館 | － | 首個個人大型售票演唱會 |
+| 02 | 2001年 | 《The Easy Ride》 | 9 | 紅磡香港體育館 | － | 加盟英皇娛樂後的首個演唱會 |
+| 03 | 2003年 | 《 Third Encounter》 | 7 | 紅磡香港體育館 | － |
+| 04 | 2006年 | 《 Get a Life》 | 9 | 紅磡香港體育館 | － | 復出後首個大型演唱會 |
+| 05 | 2007年 | 《 Eason's Moving On Stage 1》 | 16 | 紅磡香港體育館 | 《演唱會》 | 《 Eason's Moving On Stage世界巡迴演唱會》首站 |
+| 06 | 2010年 | 《 DUO》 | 18 | 紅磡香港體育館 | － | 《 DUO陳奕迅世界巡迴演唱會》首站 |
+| 07 | 2012年 | 《Feel Free! Feel Music!》 | 3 | 亞洲國際博覽館 | 《重口味》 | 《Feel Free! Feel Music! 陳奕迅演唱會》首站 |
+| 08 | 2013年 | 《 EASON's LIFE》 | 25 | 紅磡香港體育館 | － | 《 EASON's LIFE世界巡迴演唱會》首站 |
+| 09 | 2017年 | 《Eason Says C'mon In~Tour》 | 2 | 旺角麥花臣場館 | － | 国语专辑《C'mon In~》新歌分享会 |
+| 11 | 2020年 | 《Live is so much better with Music Eason Chan Charity Concert》 | 1 | K11 MUSEA、紅磡香港體育館 | － | 是次演唱會下午部分以紅館為演出場地，但因疫情緣故，不設現場觀衆。 |
+| 12 | 2022年-2023年 | 《 FEAR AND DREAMS》 | 27 | 紅磡香港體育館 | － |
+
+| 紅磡香港體育館總場數 |
+| --- |
+| 1990年代 | 2000年代 | 2010年代 | 2020年代 | 備註 |
+| 4 | 41 | 48 | 28 | 總場數：121 |
+
+## 演出作品
+
+### 電影
+
+陳奕迅自1997年起亦成為電影演員，其中在以下電影獲得過提名：
+
+| 年份 | 電影 | 角色 | 提名 | 獲獎 |
+| --- | --- | --- | --- | --- |
+| 2000 | 薰衣草 | CHOW CHOW | 第二十屆香港電影金像獎《最佳男配角》 | 提名 |
+| 2005 | 神經俠侶 | 陳俊傑 | 第十一屆「香港電影金紫荊獎」《最佳男主角》 | 提名 |
+| 2007 | 破事兒 | 鄭錦富（阿富） | 第四十五屆「金馬獎」《最佳男配角》 | 提名 |
+
+### 電視節目
+
+除了香港，陳奕迅亦曾於中國大陸及台灣參與不少音樂及綜藝節目。2013年，亮相湖南衛視歌唱選秀節目《中國最強音》任導師，同期導師還有歌手羅大佑、歌手鄭鈞以及電影明星章子怡。2017年，擔任浙江衞視歌唱選秀節目《中國新歌聲》第二季導師。
+
+### 配音
+
+### 舞台劇
+
+### 廣播劇
+
+- 1998 - 漫步人生路（商業電台）
+- 2000 -鹿鼎記（香港電台）飾韋小寶
+- 2000 - 十二個實驗夜（商業電台）
+- 2000 - 一路順風（新城997）
+- 2001 - 藍寶石的夜空（新城娛樂台）
+- 2002 - 五星級的家（叱咤903）飾 苦公
+- 2006 - 來不及聽你說愛我（叱咤903）
+- 2006 - 黃金少年（叱咤903）*特別演出
+- 2016 - 月球下的人（903）
+
+### 電台節目
+
+- 2018 - 1872陳奕迅（叱咤903）
+
+## 榮譽及獎項
+
+陳奕迅被視為千禧年代最成功的香港歌手之一，除了在大中華地區的各大音樂頒獎禮獲獎無數，更是多個大獎的紀錄保持者。
+
+於香港電台的十大中文金曲獎，連續13年（2005－2017年）獲得「最優秀流行男歌手大獎」；10次奪得「全球華人至尊金曲獎」；及10 次奪得「全年最高銷量男歌手獎」，陳奕迅亦是以上三項大獎的紀錄保持者。他亦多次奪得各頒獎禮的金曲獎、男歌手獎及專輯獎。
+
+### 香港頒獎典禮音樂獎項紀錄
+
+粗體為紀錄保持者
+
+### 臺灣金曲獎
+
+陳奕迅出道至今，入圍9次金曲獎最佳國語男歌手獎，共獲獎3次，皆為歷史最多。
+
+2003年，憑國語專輯《 Special Thanks To...》奪得「最佳流行音樂演唱專輯獎」及「最佳國語男演唱人獎」；除首度成為金曲歌王外，更是首位奪得專輯獎的香港歌手以及同時奪得這兩項大獎的香港歌手。樂評人馬欣讚賞「他的聲音很好，而且是很活的，完全自由發揮，不是拼湊出來的。台灣歌壇流行“哭腔男聲”或“美聲基礎派”，但陳奕迅做出了很好的示範，展現自然、即興的演出。」
+
+2009年，憑國語專輯《不想放手》獲得「最佳國語專輯獎」，也是唯一一位拿過兩次這獎項的香港歌手。評審認為專輯精緻而耐聽。
+
+2015年6月，陳奕迅出席第26屆金曲獎，演出的組曲「八號風球」把廿多首金曲改編串連，展現專業，更憑專輯《 Rice & Shine》拿下第二座「金曲歌王」寶座(「最佳國語男歌手獎」)。是屆金曲獎評審總召伍思凱表示陳奕迅「在兩張不同專輯，不同音樂內容下，他可以像一個很好的演員，可以遊刃有餘的在歌曲上面」。
+
+2018年，憑國語專輯《 C'mon In~》拿下第29屆金曲獎「最佳國語男歌手獎」及「年度專輯獎」。是屆評審團主席陳子鴻表示，評審討論時都有共識，認為陳奕迅對音樂的駕馭傑出，在音樂節奏感、複雜度非常高的情況下，仍能唱得讓人聽起來輕鬆舒服、遊刃有餘、細膩動人，技巧性非常好，且不覺得是在展現技術。因此，陳奕迅首輪即以十四票過半數勝出，大勝林俊傑、李玖哲等三度贏得金曲歌王，關鍵就是「陳奕迅與音樂性的融合度非常高」。 該專輯則被評為在流行音樂工業中，創造流行又尋找新的可能，兼具商業和藝術，展現唱片工藝的精緻品質。
+
+2019年，憑粵語為主的專輯《 L.O.V.E.》一共入圍《第30屆金曲獎》三個獎項，分別是年度歌曲 (海裡睡人)、最佳專輯製作人(王雙駿) 及年度專輯(當屆唯一入圍的粵語專輯)。對於以粵語專輯成功問鼎台灣《金曲獎》三個大獎，陳奕迅表示太不可思議了。評審指出專輯集結巡演樂手，完成充滿友情和故事的作品，在製作過程中，整合了大樂團眾多特質，且在製作同時一邊巡演，仍然完成精彩之作。eason and the duo band團隊最終憑大碟製作人王雙駿奪得「最佳專輯製作人獎」，是史上首次有粵語專輯入圍及贏得這個獎項。
+
+### 其他地區
+
+2010年12月，陳奕迅，U87及明年今日(十年)分別獲選為華語金曲獎「30年30人」、「30年30碟」及「30年30歌」，陳奕迅是唯一90年代出道獲入選的歌手。 2011年，他的國語金曲「十年」於中國大陸電台舉辦的《新世紀10年十大華語情歌》活動中 (參與票數超過300萬)，獲網民選為世紀冠軍情歌。
+
+### 臺灣金馬獎
+
+### 香港電影金像獎
+
+## 私人生活
+
+陳奕迅與妻子徐濠縈相識多年，除了初出道時同期的楊千嬅，鮮有與他人傳緋聞或戀情。徐濠縈於2004年為陳奕迅生下女兒，兩人於2006年3月23日結婚。
+
+## 参考文献
+
+1. . [2023-07-08]. （原始内容存档于2023-07-09）.
+2. .蘋果日報. 2016-02-21 [2016-03-26]. （原始内容存档于2016-04-07）.
+3. . The-sun.on.cc. [2016-03-26]. （原始内容存档于2017-04-02）.
+4. . 2010-04-19 [2010-04-19]. （原始内容存档于2012-07-07）.
+5. 耳东.. TOM 音乐. 2010-04-16 [2010-04-16]. （原始内容存档于2012-07-12） （中文（中国大陆））.
+6. . 天下雜誌. 2017-12-18 [2018-07-25]. （原始内容存档于2018-03-06）.
+7. 刘静.. 凤凰网. 2014年2月7日 [2014年2月7日]. （原始内容存档于2014年2月8日） （中文（简体））.
+8. . sina.com.hk. [2010-01-30]. （原始内容存档于2010-02-05）.
+9. . 大紀元 www.epochtimes.com. 2018-08-03 [2021-04-27]. （原始内容存档于2021-04-29）.
+10. . [2018-12-06]. （原始内容存档于2018-12-06）.
+11. . [2023-07-07]. （原始内容存档于2023-07-08）.
+12. 耳东.. TOM 音乐. 2010-04-16 [2010-04-16]. （原始内容存档于2012-07-12） （中文（中国大陆））.
+13. 香港經濟日報HKET.. 香港經濟日報HKET. [2025-05-30]. （原始内容存档于2025-07-27） （中文（繁體））.
+14. . [2018-03-06]. （原始内容存档于2018-03-06）.
+15. . web.archive.org. 2013-08-25 [2023-12-09]. （原始内容存档于2013-08-25）.
+16. . 太陽報. 2014-12-04 [2014-12-04]. （原始内容存档于2014-12-29）.
+17. \"U87\"获&lt;时代>周刊好评 陈奕迅音乐冲出香港"}}" id="mwCek">. 东方日报. 2005-09-17 [2010-01-23]. （原始内容存档于2014-04-07）.
+18. 劉傳謙.. 香港01. 2021-12-02 [2023-12-08]. 原始内容存档于2023-12-08 （中文（香港））.
+19. am730.. am730. 2023-11-03 [2023-12-08]. 原始内容存档于2023-12-08 （中文（香港））.
+20. 台灣達人秀TTshow.. 台灣達人秀TTshow. [2023-12-08]. 原始内容存档于2024-12-01 （中文（臺灣））.
+21. 美通社.. 新浪香港. 2023-11-30 [2024-05-13]. 原始内容存档于2024-06-14 （美国英语）.
+22. 女生日常, GirlStyle.. GirlStyle 女生日常. [2024-12-13]. 原始内容存档于2024-12-16 （中文（香港））.
+23. . The Telegraph. 2012-04-24 [2023-12-29]. 原始内容存档于2023-12-09 （英语）.
+24. Nast, Condé.. Vogue Taiwan. 2023-07-15 [2023-12-13]. 原始内容存档于2023-12-13 （中文（臺灣））.
+25. . 東方日報. [2023-12-07]. 原始内容存档于2023-12-07 （中文（香港））.
+26. Watson, Rana Wehbe.. Forbes. [2024-01-03]. 原始内容存档于2023-11-28 （英语）.
+27. . CaVa. [2023-12-16]. （原始内容存档于2023-12-16） （中文（臺灣））.
+28. . 星島日報（加拿大）. 2020-06-05 [2022-11-20]. （原始内容存档于2022-11-20）.
+29. . BBC UKChina. 2010-03-03 [2010-03-03]. （原始内容存档于2010-03-07）.
+30. 周詠雯.. 香港01. 2017-12-11 [2023-12-21]. 原始内容存档于2023-12-21 （中文（香港））.
+31. . 明報. 2010-05-25 [2010-05-25]. （原始内容存档于2008-06-22）.
+32. , [2023-04-02], （原始内容存档于2023-04-02） （中文（中国大陆））
+33. . [2020-07-22]. （原始内容存档于2020-07-22）.
+34. . 豆瓣. [2023-12-09]. 原始内容存档于2023-12-09 （中文（中国大陆））.
+35. . YouTube. 2006-08-27 [2013-10-06]. （原始内容存档于2022-02-09）.
+36. . YouTube. 2006-10-20 [2013-10-06]. （原始内容存档于2014-11-05）.
+37. . xinhuanet.com. [2011-12-02]. （原始内容存档于2012-03-03）.
+38. . archive.org. [2007-11-17]. （原始内容存档于2008-08-12）.
+39. karvitz.. Karvitz's DayS. [2007-11-17]. （原始内容存档于2008-01-19）.
+40. . cri.cn. [2011-12-03]. （原始内容存档于2013-08-06）.
+41. . [2007-11-12]. （原始内容存档于2008-01-09）.
+42. . [2007-11-12]. （原始内容存档于2007-08-24）.
+43. TOM音樂：陳奕迅校園巡迴音樂會北京首唱深受學子好評
+44. . sina.com.cn. [2007-11-12]. （原始内容存档于2015-01-10）.
+45. . [2019-12-22]. （原始内容存档于2016-03-04）.
+46. . [2007-11-12]. （原始内容存档于2007-10-19）.
+47. . wenweipo.com. [2007-11-12]. （原始内容存档于2007-10-28）.
+48. . 据说娱乐. 2016-04-12 [2016-12-22]. （原始内容存档于2016-12-22）.
+49. . 新浪. 2008-02-07 [2019-12-21]. （原始内容存档于2011-11-05）.
+50. . 足球报. 2008-03-21 [2019-12-20]. （原始内容存档于2021-11-30）.
+51. sina_mobile.. ent.sina.cn. 2008-11-01 [2023-11-25]. 原始内容存档于2023-11-25.
+52. . 豆瓣音樂. [2016-12-11]. （原始内容存档于2017-04-03）.
+53. . 臺灣電視事業股份有限公司. [2016-12-13]. （原始内容存档于2016-04-09）.
+54. . KKBOX. [2016-12-13]. （原始内容存档于2016-12-20）.
+55. . 臺灣電視事業股份有限公司. [2016-12-13]. （原始内容存档于2016-10-01）.
+56. . 新华社 (搜狐體育). 2009-12-21 [2016-12-11]. （原始内容存档于2016-12-20）.
+57. . 3C Music 中文唱片評論. [2019-12-22]. （原始内容存档于2019-08-28）.
+58. .香港電台. [2016-12-13]. （原始内容存档于2016-06-07）.
+59. .商業電台. 2010-01-01 [2016-12-13]. （原始内容存档于2016-12-20）.
+60. . 兵马俑在线. 2015-06-08 [2016-12-11]. （原始内容存档于2016-12-20）.
+61. . 音乐周刊 (搜狐). 2010-04-26 [2016-12-11]. （原始内容存档于2016-12-20）.
+62. . 星洲網娛樂. [2016-12-11]. （原始内容存档于2016-12-20）.
+63. . easonchaneurope.com. [2010-03-24]. （原始内容存档于2010-02-06）.
+64. . Facebook. [2010-03-24]. （原始内容存档于2020-08-05）.
+65. . on.cc. [2010-05-06]. （原始内容存档于2011-07-25）.
+66. . 2010-06-25 [2023-11-20]. 原始内容存档于2023-11-20 （英国英语）.
+67. . 新浪. 2010-12-30 [2019-12-21]. （原始内容存档于2011-11-22）.
+68. . mypaper.m.pchome.com.tw. [2023-11-20]. 原始内容存档于2022-11-15.
+69. sina_mobile.. ent.sina.cn. 2011-03-29 [2023-12-16]. 原始内容存档于2023-12-16.
+70. 自由時報電子報.. ent.ltn.com.tw. 2011-02-10 [2023-12-16]. 原始内容存档于2023-12-16.
+71. .頭條日報. 2011-07-09 [2016-12-13]. （原始内容存档于2016-12-20）.
+72. . 翡翠粤语歌词. 2016-01-22 [2016-12-13]. （原始内容存档于2016-12-20）.
+73. . sina.com.cn. [2012-08-14]. （原始内容存档于2015-01-10）.
+74. . [2020-09-21]. （原始内容存档于2014-09-17）.
+75. . wenweipo.com. [2012-12-21]. （原始内容存档于2014-09-17）.
+76. . KKBOX. [2016-12-11]. （原始内容存档于2016-05-28）.
+77. . 出街. [2016-12-17]. （原始内容存档于2016-12-20）.
+78. [送飛]《新城鑽動真情音樂會》門票@新城電台"}}" id="mwDY8">. Timable. [2016-12-17]. （原始内容存档于2016-12-20）.
+79. . YouTube. 2013-10-21 [2013-10-22]. （原始内容存档于2014-02-21）.
+80. 星光娛樂流行網.. [2023-12-18]. 原始内容存档于2023-12-18 （中文（臺灣））.
+81. . Yahoo 新聞香港. 2013-12-27 [2014-01-24]. （原始内容存档于2014-02-20）.
+82. . Apple Daily 蘋果日報. [2014-01-24]. （原始内容存档于2014-01-30）.
+83. . BBC UK China. [2014-01-26]. （原始内容存档于2014-01-26）.
+84. . [2015-11-12]. （原始内容存档于2014-04-03）.
+85. . mingpao.com. [2014-01-26]. （原始内容存档于2014-02-03）.
+86. . Yahoo News. 2014-12-10 [2023-12-06]. 原始内容存档于2023-12-09 （中文（香港））.
+87. . Yahoo Sports. 2015-06-27 [2023-12-16]. 原始内容存档于2023-12-16 （中文（臺灣））.
+88. . 東方日報. [2023-11-17]. 原始内容存档于2023-11-17 （中文（香港））.
+89. . KKBOX. [2023-11-17]. 原始内容存档于2023-11-17 （中文（繁體））.
+90. . 新快报. 2017-07-19 [2019-12-21]. （原始内容存档于2021-11-30）.
+91. . [2017-09-05]. （原始内容存档于2017-09-05）.
+92. . [2017-10-13]. （原始内容存档于2017-10-13）.
+93. . viu.tv. [2023-12-14]. 原始内容存档于2023-12-14.
+94. 游大東.. Medium. 2017-10-29 [2023-12-14]. 原始内容存档于2023-12-14 （英语）.
+95. . 聞庫. 2017-10-23 [2023-12-14]. 原始内容存档于2023-12-14.
+96. . KKBOX. [2023-11-22]. 原始内容存档于2023-11-22 （中文（繁體））.
+97. . [2018-08-07]. （原始内容存档于2018-08-07）.
+98. . on.cc東網. 2018-06-24 [2023-12-07]. 原始内容存档于2023-12-07 （中文（香港））.
+99. . [2018-08-07]. （原始内容存档于2018-08-07）.
+100. . on.cc東網. [2018-09-01]. （原始内容存档于2018-08-27）.
+101. . Apple Daily 蘋果日報. [2021-04-27]. （原始内容存档于2021-05-21）.
+102. 陳百強60歲冥壽群星翻唱經典金曲（页面存档备份，存于） 騰訊大粵網 [2018-06-14]
+103. . KKBOX. [2023-11-22]. 原始内容存档于2023-11-22 （中文（香港））.
+104. . 陳奕迅官方網站. 2019-11-21 [2019-11-21]. （原始内容存档于2022-07-09）.
+105. . ESL Ltd Official. 2019-11-21 [2019-11-21]. （原始内容存档于2021-02-03）.
+106. . 明周娛樂. 2019-11-21 [2019-11-28]. （原始内容存档于2019-11-28） （美国英语）.
+107. Ren.. Marie Claire 美麗佳人. 2020-04-03 [2020-04-04]. （原始内容存档于2020-04-07） （中文（臺灣））.
+108. . china.hket.com. [2020-07-12]. （原始内容存档于2021-11-30）.
+109. . shallwetalk.hk. [2020-07-15]. （原始内容存档于2020-07-15）.
+110. 香港經濟日報HKET.. 香港經濟日報HKET. [2023-11-25]. 原始内容存档于2023-11-25 （中文（繁體））.
+111. . https://www.hk01.com/. [2021-03-03]. （原始内容存档于2022-02-09）.
+112. . lol.qq.com. [2023-11-28]. 原始内容存档于2023-11-25.
+113. 張鈞凱.. 香港01. 2022-09-27 [2023-11-28]. 原始内容存档于2023-12-08 （中文（香港））.
+114. 邱愛霖.. 香港01. 2022-12-14 [2023-11-28]. 原始内容存档于2023-12-08 （中文（香港））.
+115. . KKBOX. [2023-12-18]. 原始内容存档于2023-12-18 （中文（香港））.
+116. . KKBOX. [2023-12-18]. 原始内容存档于2023-12-18 （中文（臺灣））.
+117. . https://hd.stheadline.com/. [2021-11-25]. （原始内容存档于2022-06-10）.
+118. . on.cc東網. 2022-08-19 [2023-12-10]. 原始内容存档于2023-07-08 （中文（香港））.
+119. . VITO雜誌. 2022-10-14 [2023-12-10]. （原始内容存档于2023-12-10） （中文（繁體））.
+120. 邱愛霖.. 香港01. 2022-08-21 [2022-09-21]. （原始内容存档于2022-09-22） （中文（香港））.
+121. . 明報OL網. [2022-09-21]. （原始内容存档于2022-10-21） （中文（繁體））.
+122. 黃梓恒.. 香港01. 2022-10-10 [2022-10-11]. （原始内容存档于2022-12-03） （中文（香港））.
+123. 陳芷穎.. 香港01. 2022-10-26 [2023-01-01]. （原始内容存档于2023-07-09） （中文（香港））.
+124. . 明報OL網. [2023-01-01]. （原始内容存档于2023-01-18） （中文（繁體））.
+125. . 東方新地. 2022-12-08 [2023-12-14]. 原始内容存档于2023-12-14 （美国英语）.
+126. 香港經濟日報HKET.. 香港經濟日報HKET. [2023-12-19]. 原始内容存档于2023-12-11 （中文（繁體））.
+127. https://www.facebook.com/onccnews.. on.cc東網. 2023-02-17 [2023-07-08]. （原始内容存档于2023-02-24） （中文（香港））.
+128. . 明周娛樂. 2023-03-25 [2023-07-08]. （原始内容存档于2023-09-06） （中文（香港））.
+129. https://www.facebook.com/mingpaoinews.. 明報新聞網 - 每日明報 daily news. [2023-07-12]. （原始内容存档于2023-09-06） （中文（繁體））.
+130. TTV.. 台視新聞網. 2023-07-24 [2023-12-28]. 原始内容存档于2023-12-28 （中文（繁體））.
+131. , [2023-12-18], （原始内容存档于2024-02-16） （中文（中国大陆））
+132. , [2023-12-18], （原始内容存档于2023-12-18） （中文（中国大陆））
+133. . 明報 Our Lifestyle. [2025-04-22]. （原始内容存档于2025-07-27） （中文（繁體））.
+134. 鄧穎琪.. 香港01. 2023-08-27 [2025-04-22]. （原始内容存档于2025-07-27） （中文（香港））.
+135. . Long Story Shorts. [2023-08-12]. （原始内容存档于2023-10-10） （英语）.
+136. . 明報 Our Lifestyle. [2025-04-22]. （原始内容存档于2025-07-27） （中文（繁體））.
+137. . www.mytvsuper.com. [2025-04-22]. （原始内容存档于2025-07-27）.
+138. . www.umusic.com.cn. [2025-04-22]. （原始内容存档于2025-11-10）.
+139. . ELLE. 2024-11-21 [2024-12-13]. 原始内容存档于2024-12-14 （中文（臺灣））.
+140. . www.mavom.cn. [2024-12-13]. （原始内容存档于2025-01-21）.
+141. . 2025-01-29 [2025-02-03]. （原始内容存档于2025-06-04） （中文）.
+142. MTV音樂頻道MTV音樂頻道.. MTV音樂頻道MTV音樂頻道. 2020-07-01 [2025-07-11]. （原始内容存档于2025-07-27）.
+143. 關穎賢.. 香港01. 2018-11-15 [2023-12-06]. 原始内容存档于2023-12-08 （中文（香港））.
+144. . 明報OL網. [2023-01-01]. （原始内容存档于2022-10-21） （中文（繁體））.
+145. 趙允琳.. 香港01. 2022-12-25 [2023-01-01]. （原始内容存档于2023-01-01） （中文（香港））.
+146. . [2023-01-01]. （原始内容存档于2023-07-09）.
+147. holidaychan.. www.bilibili.com. [2023-12-18]. 原始内容存档于2023-12-18 （中文（简体））.
+148. holidaychan.. www.bilibili.com. [2023-12-18]. 原始内容存档于2023-12-18 （中文（简体））.
+149. holidaychan.. www.bilibili.com. [2023-12-18]. 原始内容存档于2023-12-23 （中文（简体））.
+150. . 新唐人亞太電視台. [2023-12-07]. 原始内容存档于2023-12-07.
+151. 中央通訊社.. 中央社 CNA. 2018-06-24 [2023-12-07]. 原始内容存档于2023-05-17 （中文（臺灣））.
+152. . anntw.com. 2018-06-24 [2023-12-07]. 原始内容存档于2023-12-07 （英语）.
+153. MsUnknowns.. www.bilibili.com. [2023-12-21]. 原始内容存档于2023-12-21 （中文（简体））.
+154. . mypaper.m.pchome.com.tw. [2023-12-08]. 原始内容存档于2022-11-15.
+155. . 2011-01-18 [2023-12-08]. 原始内容存档于2023-12-08 （英国英语）.
+156. . 東方日報. [2023-12-07]. 原始内容存档于2023-12-07 （中文（香港））.
+157. 刘静.. 凤凰网. 2014年2月7日 [2014年2月7日]. （原始内容存档于2014年2月8日） （中文（简体））.
+158. . ent.sina.com.cn. [2022-01-25]. （原始内容存档于2022-06-12）.
+159. . douban.com. [2010-03-19]. （原始内容存档于2014-02-03）.
+160. 陳奕迅 Baby Song（页面存档备份，存于） (陳康堤參與MV演出)
+161. . [2009-09-09]. （原始内容存档于2010-01-02）.
+162. . Apple Daily 蘋果日報. [2014-01-01]. （原始内容存档于2014-01-02）.
+163. . 聞庫. 2006-06-29 [2023-12-10]. 原始内容存档于2023-12-10.
+164. . cri.cn. [2011-12-03]. （原始内容存档于2013-04-21）.
+
+## 外部連結
+    </search-result>
+
+<search-result
+      index="3"
+      publishedDate="Unknown"
+      author="Unknown"
+    >
+      [林夕vs黄伟文 · HK03 · 粤语歌 | 搞掂 gaaudim.com](https://gaaudim.com/mayjie_hksongs_ep03_v3)
+      林夕vs黄伟文 · HK03 · 粤语歌 | 搞掂 gaaudim.com
+
+🎵 CANTOPOP SERIES · HK03
+
+# 词神对决林夕 vs 黄伟文
+
+粤语歌坛的「绝代双骄」，风格截然不同，各有死忠粉丝。4轮对决，每轮一个主题。你站哪边？
+
+✍️
+
+林夕
+
+文艺哲学派
+
+4000+ 首作品 · 港大文学院
+
+VS
+
+🔥
+
+黄伟文
+
+市井锐利派
+
+Concert YY · 谐音双关王
+
+👩
+
+May姐开麦
+
+同学们！今集系我私心最想做的一集——林夕 vs 黄伟文，粤语歌坛最伟大的两位词人的正面对决！ 先说结论：呢场对决没有赢家。佢哋两个就像粤语歌词的左手和右手——缺了任何一个，粤语歌都不完整。但佢哋嘅风格差异极大，对比住睇会让你更深入理解粤语歌词的魅力。 今集我设计了4轮主题对决，每轮对比一首林夕的歌和一首黄伟文的歌，分析佢哋处理同一个主题时完全不同的方法。每轮结束你可以投票选你更喜欢的——但记住，没有对错，只有偏好。 🥊 Ready? Fight!
+
+---
+
+📊
+
+DATA
+
+词人数据档案 · 用数字说话
+
+谁写了多少歌？最爱哪个歌手？合作密度有多高？
+
+展开 ▾
+
+📊 林夕 vs 黄伟文 · 核心数据对比
+
+在进入对决之前，先看一组让你直观感受两人量级的数据：
+
+📊 总量对比
+
+✍️
+
+林夕（1961-） • 总作品数：4000+ 首（粤语+国语，华语乐坛产量最高的词人之一） • 活跃年份：1985至今（40年） • 年均产出：约100首/年（巅峰期超过200首/年） • 粤语 vs 国语比例：约6:4（早期以粤语为主，2000年后国语比例上升） • 学历：香港大学中文系（文学功底的来源） • 笔名由来：把「梦」字拆开 = 林+夕（因为「梦」太直白）
+
+🔥
+
+黄伟文（1969-） • 总作品数：1000+ 首（以质取胜，比林夕少但精品率极高） • 活跃年份：1993至今（32年） • 年均产出：约30-40首/年（从不量产，每首都精雕细琢） • 粤语 vs 国语比例：约9:1（几乎全写粤语，极少涉足国语歌） • 学历：香港理工大学设计系（视觉思维影响了歌词的画面感） • 副业：著名时装评论人、DJ、电视主持（跨界能力极强）
+
+📊 为谁写歌最多？· 御用歌手排行
+
+✍️
+
+林夕的御用歌手TOP 10（按作品数估算）： ① 王菲 —— 约200+ 首（最多！从1989年到2000年代持续合作。《约定》《红豆》《暧昧》《催眠》等。林夕公开说过：「王菲是最能理解我歌词的歌手」） ② 陈奕迅 —— 约150+ 首（2000年代起的核心合作。《富士山下》《K歌之王》《不来也不去》等） ③ 杨千嬅 —— 约100+ 首（《再见二丁目》《小城大事》《如果东京不快乐》等） ④ 张国荣 —— 约80+ 首（早期重要合作。《我》《左右手》等） ⑤ 黎明 —— 约60+ 首（四大天王时期） ⑥ 梅艳芳 —— 约50+ 首（《似是故人来》等） ⑦ 张学友 —— 约40+ 首（《每天爱你多一些》实际是刘德华写的，林夕另有合作） ⑧ 古巨基 —— 约40+ 首（《爱得太迟》等） ⑨ 容祖儿 —— 约35+ 首（《心淡》等） ⑩ 谢安琪 —— 约30+ 首（近年合作增多） 💡 林夕的选歌手标准：他偏爱有「留白空间」的嗓音——王菲的空灵、陈奕迅的漫不经心、杨千嬅的不完美——这些声音都有一种「没说完」的感觉，恰好给他的哲学歌词留了想象空间。
+
+🔥
+
+黄伟文的御用歌手TOP 10（按作品数估算）： ① 陈奕迅 —— 约120+ 首（最多！从1990年代末至今。《浮夸》《最佳损友》《葡萄成熟时》《不如不见》等。两人私下是真正的「最佳损友」） ② 杨千嬅 —— 约80+ 首（《可惜我是水瓶座》《野孩子》《少女的祈祷》等） ③ 谢安琪 —— 约60+ 首（《喜帖街》《钟无艳》《年度之歌》等。黄伟文是谢安琪最核心的词人） ④ 容祖儿 —— 约50+ 首（《心淡》《16号爱人》等） ⑤ 卢巧音 —— 约40+ 首（《垃圾》《好心分手》等） ⑥ 王菲 —— 约30+ 首（《开到荼蘼》等，但远少于林夕给王菲的量） ⑦ 郑秀文 —— 约25+ 首（《终身美丽》等） ⑧ 梁汉文 —— 约25+ 首（《七友》等） ⑨ 薛凯琪 —— 约20+ 首（《奇洛李维斯回信》等） ⑩ 麦浚龙 —— 约20+ 首（《罗生门》等概念作品） 💡 黄伟文的选歌手标准：他偏爱有「性格棱角」的歌手——陈奕迅的颓废、谢安琪的倔强、杨千嬅的大大咧咧——这些人的性格本身就是好歌词的素材。黄伟文说过：「我写歌词不只是写歌，是写那个人。」
+
+📊 争夺「同一个歌手」的暗战
+
+⚔️
+
+林夕和黄伟文都大量写过歌的歌手： 陈奕迅：林夕约150首 vs 黄伟文约120首 → 近乎平手，但风格截然不同。林夕给Eason写「哲学文艺」面（《富士山下》《不来也不去》），黄伟文给Eason写「市井锐利」面（《浮夸》《最佳损友》）。同一个歌手，两个词人各自定义了他的一半灵魂。 杨千嬅：林夕约100首 vs 黄伟文约80首 → 林夕略多。林夕给她写「旅途中的思考者」（《再见二丁目》），黄伟文给她写「对世界说我就这样的叛逆者」（《可惜我是水瓶座》）。EP03的Round 2就是这个对比。 容祖儿：林夕约35首 vs 黄伟文约50首 → 黄伟文略多。 谢安琪：林夕约30首 vs 黄伟文约60首 → 黄伟文是核心。谢安琪的标志性作品几乎全是黄伟文的。 王菲：林夕约200首 vs 黄伟文约30首 → 林夕完胜。王菲几乎是林夕的「专属缪斯」。 💡 一句话总结：林夕的世界以王菲为核心向外辐射，黄伟文的世界以陈奕迅为核心向外辐射。在陈奕迅和杨千嬅这两个交叉点上，两人形成了最精彩的「暗战」。
+
+📊 获奖数据对比
+
+🏆
+
+叱咤填词人大奖：林夕和黄伟文轮流获奖超过20年。林夕在1990-2000年代中期占优，黄伟文在2000年代后期至2010年代反超。 金曲奖最佳作词（台湾）：林夕以国语歌多次获奖，黄伟文几乎不参与国语歌创作因此缺席。 CASH金帆音乐奖最佳歌词：两人合计获奖超过15次。 Concert YY（2014）：黄伟文是唯一一个举办过个人演唱会的词人——几十位歌手轮流登台唱他的歌词作品。林夕至今没有举办类似活动。这不是因为林夕不够格，而是因为两人的性格差异——黄伟文外向张扬，林夕内敛低调。 💡 一个有趣的对比：林夕的获奖更多靠「量」（作品基数大），黄伟文的获奖更多靠「精品率」（每首歌的平均获奖概率更高）。如果说林夕是「全面轰炸」，黄伟文就是「精准狙击」。
+
+📊 两人对彼此怎么评价？
+
+💬
+
+林夕评价黄伟文：「他写歌词像写小说——有角色、有场景、有对话。我做不到他那种『看得见画面』的写法。」（大意） 黄伟文评价林夕：「林夕是天才。他写一首歌词可能只用一个小时，我要用一个星期。但他那一个小时写出来的东西，比很多人一辈子写的都好。」（大意） 两人虽然被媒体不断对比，但私下关系其实不错——不是密友，但互相尊重。他们被称为「绝代双骄」，典故来自古龙的武侠小说：两个天才，风格截然不同，但地位旗鼓相当。 最深层的差异：林夕的创作动力是内心的焦虑和佛学修行（他公开谈过焦虑症），黄伟文的创作动力是对生活的观察和审美追求（他同时是时装评论人和DJ）。一个向内走，一个向外看——这就是为什么他们的歌词读起来一个像禅修日记，一个像城市素描。
+
+---
+
+1
+
+ROUND
+
+写失恋：哲学沉思 vs 世俗痛感
+
+林夕《不来也不去》 vs 黄伟文《葡萄成熟时》· 同歌手：陈奕迅
+
+开战 ▾
+
+✍️ 林夕 《不来也不去》 陈奕迅 · 曲：陈辉阳 · 2006
+
+不来也不去 不亲也不疏若即又若离 似有还似无
+
+不来也不去，不亲近也不疏远，若即若离，似有似无
+
+林夕处理失恋的方式是佛学式的消解——他不写哭、不写痛、不写恨，而是写一种介于「有」和「无」之间的模糊状态。「不来也不去」四个字直接化用了佛经中「不生不灭、不来不去」的概念。 这种写法的精妙之处在于：痛苦最深的时候，反而最安静。林夕不是在描述失恋，他是在描述失恋之后那种「什么都感受不到」的空白感——你甚至不知道自己是在痛苦还是在释然。 粤语发音彩蛋：「不」bat1、「去」heoi3——这两个字的韵母分别是入声-t和独有韵母-eoi，完美回扣了EP01我们练过的两大难点。林夕选字时不只考虑意思，还考虑粤语的音韵美。
+
+🔥 黄伟文 《葡萄成熟时》 陈奕迅 · 曲：Vincent Chow · 2005
+
+日后 尝尝最甜的果实记住 今天曾苦过的你
+
+将来品尝最甜的果实时，请记住今天曾经痛苦过的你
+
+黄伟文处理失恋的方式完全不同——他用了一个日常生活中的比喻：葡萄。还不够甜？那是因为还没到成熟的时候。现在的痛苦不是白费的，而是将来获得幸福的必要代价。 和林夕的抽象哲学相比，黄伟文的写法是具象的、有温度的、像长辈在跟你聊天。他不用佛经，用伊索寓言；不讲「空」，讲「等」。「日后尝尝最甜的果实」——这句话的力量在于：它给了你一个具体的盼头。 粤语表达彩蛋：「日后」jat6 hau6 是一个很「粤语」的时间表达——普通话更常说「以后」或「将来」，粤语偏爱「日后」，因为它带着一种庄重感，像是在许一个郑重的承诺。
+
+📖 May姐点评 · 第一轮对比核心
+
+同样是写给陈奕迅的失恋歌，林夕和黄伟文的差异一目了然：
+
+林夕：失恋后的感觉 →「什么都感受不到」→ 佛学的「空」 黄伟文：失恋后的出路 →「现在的苦是为了将来的甜」→ 生活的「等」 一个往内走（向内心探索），一个往外走（向未来展望）。
+
+✍️ 林夕
+
+《不来也不去》佛学式消解
+
+🔥 黄伟文
+
+《葡萄成熟时》生活式温暖
+
+✅ 已投票！没有对错，只有偏好。继续下一轮 →
+
+2
+
+ROUND
+
+写女性：旅途顿悟 vs 命运反抗
+
+林夕《再见二丁目》 vs 黄伟文《可惜我是水瓶座》· 同歌手：杨千嬅
+
+开战 ▾
+
+✍️ 林夕 《再见二丁目》 杨千嬅 · 曲：于逸尧 · 2002
+
+原来我非不快乐 只我一人未发觉
+
+原来我不是不快乐，只是自己一个人还没发现
+
+这一句被誉为粤语歌词史上最治愈的一句话。「二丁目」是日本东京新宿二丁目，一个充满各种人生故事的街区。林夕写的是：一个人在异国旅行时突然意识到——原来痛苦不是来自外界，而是来自自己没有发现自己的快乐。 林夕写女性的方式是让她自己顿悟——不需要别人来拯救，不需要新的爱情，只需要在某个异乡的瞬间突然看见自己。这种「自我觉醒」的叙事，在2002年的流行歌坛非常超前。 粤语文学性：「非不快乐」是双重否定——不是"我快乐"，而是"我不是不快乐"。这种绕了一圈才到达肯定的句法，比直说"我其实很快乐"多了十倍的情感层次。粤语的文言底色让这种表达听起来特别自然。
+
+🔥 黄伟文 《可惜我是水瓶座》 杨千嬅 · 曲：庄冬昕 · 2002
+
+连我都不了解我 又怎么委屈你也为我想
+
+连我自己都不了解自己，又怎么能委屈你也为我着想
+
+黄伟文写女性的方式是让她为自己的不完美找到一个「说法」——你不是不够好，你只是水瓶座。用星座给性格缺陷找借口，看似是自我欺骗，实际上是一种自我保护和自我接纳。 和林夕让女性「向内觉醒」不同，黄伟文让女性「向外宣告」——我就是这样的人，我改不了，你要么接受要么走人。这种坦率甚至有点「摆烂」的态度，在当年非常叛逆。 最精彩的对比点：这两首歌是同一年、同一个歌手、不同词人的作品——完美的对照实验。杨千嬅在林夕笔下是「旅途中的思考者」，在黄伟文笔下是「对世界说"我就这样"的叛逆者」。两种女性力量，两种表达方式。
+
+🏛 文化深潜 · 林夕和黄伟文笔下的「杨千嬅」
+
+👩
+
+杨千嬅是同时被林夕和黄伟文「深度定制」过歌词的极少数歌手。通过她的歌单，你可以最清晰地看到两位词人的差异： 林夕的杨千嬅：细腻、内省、在旅途/孤独中寻找答案 → 《再见二丁目》《小城大事》《如果东京不快乐》 黄伟文的杨千嬅：坦率、叛逆、对不完美的自己毫不遮掩 → 《可惜我是水瓶座》《少女的祈祷》《野孩子》《勇》 同一个歌手，两种完全不同的「人格面具」——这就是顶级词人的魔力。
+
+✍️ 林夕
+
+「原来我非不快乐」
+
+🔥 黄伟文
+
+「我就是水瓶座」
+
+✅ 已投票！两种女性力量，你更被哪种打动？
+
+3
+
+ROUND
+
+写「癫狂」：含蓄的疯 vs 外放的疯
+
+林夕《K歌之王》 vs 黄伟文《浮夸》· 同歌手：陈奕迅
+
+开战 ▾
+
+✍️ 林夕 《K歌之王》 陈奕迅 · 曲：陈辉阳 · 2000
+
+我唱得不够动人 你别皱眉我愿意和你 约定至死
+
+我唱得不够好听你别皱眉，我愿意和你约定直到死
+
+林夕写的「疯」是向内崩溃——一个人在KTV把所有情歌唱遍了，每一首都唱到灵魂出窍，但回到现实却连一句「我爱你」都说不出口。这种疯狂是安静的、压抑的、只有自己知道的。 「我愿意和你约定至死」——这句话如果是在告白的语境中说出来，是浪漫的；但在一个KTV包厢里独自唱给空气听，就变成了最悲伤的独白。林夕的残忍在于：他让你看到一个人在别人的歌词里演练了一万遍的告白，最终永远只停留在排练阶段。
+
+🔥 黄伟文 《浮夸》 陈奕迅 · 曲：C.Y. Kong · 2005
+
+你当我是浮夸吧 夸张只因我很怕
+
+你就当我是在浮夸吧，我之所以夸张，只因为我很怕
+
+黄伟文写的「疯」是向外爆发——一个不被关注的人，选择用越来越夸张的方式引起注意。不是因为爱表演，是因为太怕被忽略了。「夸张只因我很怕」——这七个字击中了所有「社交焦虑者」的要害。 《浮夸》在现场演绎时极具感染力——陈奕迅会从低声吟唱逐渐升级到声嘶力竭的嘶吼，完美诠释了歌词里从「试图引起注意」到「彻底失控」的情感弧线。黄伟文在一次访问中说：「我写《浮夸》的时候想到的是自己小时候——一个安静的小胖子，用写字来吸引世界的注意。」
+
+📖 May姐点评 · 两种「疯」的本质
+
+林夕的疯：内爆型 —— 所有情绪都在内心翻涌，表面看起来风平浪静。代表了一种「闷骚」的东亚情感模式。 黄伟文的疯：外爆型 —— 所有情绪都向外倾泻，用夸张到变形的方式表达。代表了一种「不被看见就会死」的存在焦虑。 有趣的是：这两首歌都是陈奕迅的代表作。他是极少数能同时驾驭「内爆」和「外爆」两种极端表达的歌手——这也是为什么林夕和黄伟文都选择他作为最重要的合作歌手。
+
+✍️ 林夕
+
+《K歌之王》含蓄的内爆
+
+🔥 黄伟文
+
+《浮夸》外放的嘶吼
+
+✅ 已投票！内爆 vs 外爆，你更有共鸣？
+
+4
+
+ROUND
+
+写新世代：2025谁更能打？
+
+林夕×林家谦 vs 黄伟文×Gareth.T · 新旧碰撞
+
+开战 ▾
+
+✍️ 林夕 × 林家谦 《是但求其爱》 陈奕迅 · 2023
+
+林夕在2023年做了一件他很少做的事——用纯粹的口语词做歌名。「是但求其爱」四个字接地气到你会怀疑这是不是林夕写的。但细看歌词内容，那种「用随便掩盖不甘心」的复杂情感，还是标准的林夕式哲学——表面看是摆烂，内核是不甘。 这首歌更重要的意义在于组合本身：林夕的词 + 林家谦的曲 + 陈奕迅的声音——这是粤语歌的「过去、现在、未来」坐在同一张桌子上。林家谦的旋律清新现代，林夕的歌词深沉哲学，产生了一种奇妙的化学反应。
+
+🔥 黄伟文 × Gareth.T 《泥菩萨》 Gareth.T · 2025
+
+黄伟文2025年最重磅的作品。Gareth.T（汤令山）用中国风旋律融合R&B，黄伟文则用「泥菩萨过江——自身难保」这个歇后语做歌名，探讨人性的善恶和自我保护的矛盾。 「泥菩萨」这个选题非常聪明——它同时打了传统文化牌（歇后语、佛教意象）和年轻化牌（Gareth.T的R&B曲风）。黄伟文证明了：即使合作对象换成了Z世代的音乐人，他的歌词锋利度丝毫不减，而且还能跟新世代的音乐语言无缝对接。 2025年，黄伟文还做了另一件惊人的事——为陈奕迅的女儿陈康堤写了出道单曲《一律建议分手》。歌名本身就是黄伟文式的标题——锐利、直接、一秒记住。这份从「父亲的歌手」到「女儿的歌手」的传承，是香港乐坛最动人的代际故事之一。
+
+🏛 文化深潜 · 林夕和黄伟文的「永恒之争」
+
+⚖️
+
+为什么这场对决永远没有赢家？ 林夕和黄伟文代表了人类表达情感的两种基本路径： • 林夕 = 诗人路径：用意象、比喻、哲学概念来间接抵达情感核心。需要读者/听众自己去感悟。力量在于「未说出口的」。 • 黄伟文 = 小说家路径：用场景、对话、日常细节来直接呈现情感。读者/听众被带着走。力量在于「说出口的方式」。 两种路径都是伟大的文学传统——中国古典诗词偏林夕，现代小说和戏剧偏黄伟文。粤语歌坛能同时拥有这两位，是华语文化的幸运。 最终的真相是：你不需要选择。你只需要感谢粤语歌词有足够的深度，容纳这两种截然不同的天才。
+
+✍️ 林夕 × 林家谦
+
+诗人+独立音乐人
+
+🔥 黄伟文 × Gareth.T
+
+小说家+新世代R&B
+
+✅ 已投票！新世代碰撞中，哪个组合让你更期待未来？
+
+---
+
+🏆 对决记分板
+
+Round 1
+
+写失恋
+
+待投票
+
+Round 2
+
+写女性
+
+待投票
+
+Round 3
+
+写癫狂
+
+待投票
+
+Round 4
+
+写新世代
+
+待投票
+
+🎧 延伸听单 · 入门林夕和黄伟文的10首歌
+
+✍️
+
+林夕5首入门：
+
+《富士山下》→《再见二丁目》→《K歌之王》→《不来也不去》→《红豆》(国语·王菲)
+
+🔥
+
+黄伟文5首入门：
+
+《喜帖街》→《浮夸》→《最佳损友》→《葡萄成熟时》→《可惜我是水瓶座》
+
+⚔️ 林夕写了4000+首歌词，黄伟文开过词人演唱会——两个都是传奇。
+
+👩
+
+#### 下一集 → HK04 林夕的粤语宇宙
+
+点击继续学习📋 复制链接分享给朋友
+
+课程合作 · 广告商务 · 投资咨询 · 学员反馈 — gaaudim2026@gmail.com
+    </search-result>
+
+<search-result
+      index="4"
+      publishedDate="2026-06-06T05:06:27.000Z"
+      author="Unknown"
+    >
+      [林家謙](https://zh.wikipedia.org/wiki/%E6%9E%97%E5%AE%B6%E8%AC%99)
+      林家謙
+
+| 林家謙 | - |
+| --- | --- |
+| 2025年12月27日，林家謙在香港會議展覽中心出席《新城勁爆頒獎禮2025》 | - |
+| 男歌手 | - |
+| 罗马拼音 | Lam Ka Him |
+| 英文名 | Terence Lam |
+| 出生 | (1991-09-03) 1991年9月3日（34歲）, 英属香港 |
+| 职业 | 歌手、作曲人、音樂製作人 |
+| 语言 | 粵語、英語、國語、法語 |
+| 教育程度 | 嶺南大學當代英語語言文學課程（榮譽）文學士 |
+| 母校 | 聖若瑟小學, 聖若瑟書院, 香港四邑商工總會黃棣珊紀念中學, 嶺南大學 |
+| 音乐类型 | 粵語流行音樂 |
+| 演奏乐器 | 鋼琴、結他 |
+| 出道地点 | 香港 |
+| 出道日期 | 幕後：2014年4月8日，​12年前​（2014-04-08）, 幕前：2019年1月7日，​7年前​（2019-01-07） |
+| 出道作品 | 《下一位前度》 |
+| 代表作品 | 《下一位前度》, 《一人之境》, 《時光倒流一句話》, 《神奇的糊塗魔藥》, 《某種老朋友》, 《普渡眾生》, 《四月物語》 |
+| 活跃年代 | 2014年至今 |
+| 唱片公司 | TLP |
+| 网站 | https://www.terencelam0903.com/ |
+| 奖项 | 奖项 香港电影金像奖最佳原創電影歌曲, 2025年 普渡眾生 – 《破·地獄》, 十大中文金曲颁奖音乐会優秀流行歌手大獎, 2025年, CASH最佳創作歌手獎金獎, 2025年, 其他奖项勁爆年度歌手 – 新城勁爆頒獎禮, 2025年, 勁爆男歌手金獎 – 新城勁爆頒獎禮, 2024年, 勁爆男歌手 – 新城勁爆頒獎禮, 2022－2023年, 勁爆唱作人金獎 – 新城勁爆頒獎禮, 2025年, 叱咤樂壇男歌手金獎 – 叱咤樂壇流行榜頒獎典禮, 2022－2023年, 叱咤樂壇男歌手銀獎 – 叱咤樂壇流行榜頒獎典禮, 2021年, 叱咤樂壇男歌手銅獎 – 叱咤樂壇流行榜頒獎典禮, 2020、2024年, Chill Club年度男歌手金獎 – Chill Club 推介榜年度推介, 2020年, Chill Club年度男歌手銅獎 – Chill Club 推介榜年度推介, 2021年, 叱咤樂壇至尊唱片大獎 – 叱咤樂壇流行榜頒獎典禮, 2022年, 勁爆唱作人 – 新城勁爆頒獎禮, 2021年, 叱咤樂壇唱作人金獎 – 叱咤樂壇流行榜頒獎典禮, 2021－2023、2025年, 叱咤樂壇唱作人銅獎 – 叱咤樂壇流行榜頒獎典禮, 2024年, Chill Club年度唱作歌手（金獎） – Chill Club 推介榜年度推介, 2020－2024年, Chill Club年度唱作歌手銅獎 – Chill Club 推介榜年度推介, 2025年, 最佳唱作歌手金獎 – 勁歌金曲頒獎典禮, 2020年, 勁爆獨立音樂人 – 新城勁爆頒獎禮, 2019－2020年 |
+| 奖项 | - |
+| 香港电影金像奖 | - |
+| 最佳原創電影歌曲, 2025年 普渡眾生 – 《破·地獄》 | - |
+| 十大中文金曲颁奖音乐会 | - |
+| 優秀流行歌手大獎, 2025年, CASH最佳創作歌手獎金獎, 2025年 | - |
+| 其他奖项 | - |
+| 勁爆年度歌手 – 新城勁爆頒獎禮, 2025年, 勁爆男歌手金獎 – 新城勁爆頒獎禮, 2024年, 勁爆男歌手 – 新城勁爆頒獎禮, 2022－2023年, 勁爆唱作人金獎 – 新城勁爆頒獎禮, 2025年, 叱咤樂壇男歌手金獎 – 叱咤樂壇流行榜頒獎典禮, 2022－2023年, 叱咤樂壇男歌手銀獎 – 叱咤樂壇流行榜頒獎典禮, 2021年, 叱咤樂壇男歌手銅獎 – 叱咤樂壇流行榜頒獎典禮, 2020、2024年, Chill Club年度男歌手金獎 – Chill Club 推介榜年度推介, 2020年, Chill Club年度男歌手銅獎 – Chill Club 推介榜年度推介, 2021年, 叱咤樂壇至尊唱片大獎 – 叱咤樂壇流行榜頒獎典禮, 2022年, 勁爆唱作人 – 新城勁爆頒獎禮, 2021年, 叱咤樂壇唱作人金獎 – 叱咤樂壇流行榜頒獎典禮, 2021－2023、2025年, 叱咤樂壇唱作人銅獎 – 叱咤樂壇流行榜頒獎典禮, 2024年, Chill Club年度唱作歌手（金獎） – Chill Club 推介榜年度推介, 2020－2024年, Chill Club年度唱作歌手銅獎 – Chill Club 推介榜年度推介, 2025年, 最佳唱作歌手金獎 – 勁歌金曲頒獎典禮, 2020年, 勁爆獨立音樂人 – 新城勁爆頒獎禮, 2019－2020年 | - |
+
+## 簡歷
+
+### 幕後人時期：2014年至2018年
+
+### 走紅時期：2019年至2020年
+
+2019年1月7日，於幕後創作已有五年的林家謙，在以作曲人身份獲得「叱咤樂壇至尊歌曲大獎」後7日，終於以歌手身份出道，發表首支包辦作曲、編曲、監製、主唱的派台單曲〈下一位前度〉。他以獨立歌手身份推出首支作品，沒有唱片公司和經理人的資金和人力協助和安排，也沒太多資源在媒體落廣告，自己一手包辦音樂上的創作和製作、對外聯繫以及宣傳的工作，歌曲先後進佔各大流行榜，並於「 903專業推介」及「新城勁爆本地榜」獲得冠軍，是相距七年後，再次有新人能在出道第一年，得到「903專業推介」冠軍歌。同時，更連續數星期成為多個音樂平台下載次數最高的歌曲，並在翌年1月1日《 2019年度叱咤樂壇流行榜頒獎典禮》上，獲頒發「叱咤樂壇生力軍」金獎。
+
+2020年5月22日，林家謙推出首張個人專輯《 MAJOR IN MINOR》，開賣不到兩星期便賣斷市，並登上各唱片店銷量榜榜首。及後宣布不再加印，專輯已成絕版。
+
+### 巔峰時期：2021年至今
+
+2021年，踏入出道的第三年，林家謙繼續平衡幕前和幕後的工作，為不同歌手、品牌、公益團體及自己創作和製作音樂，當中由自己包辦曲詞編監的單曲〈神奇的糊塗魔藥〉成為其首支四台冠軍歌曲。同時，除了擔任不同歌手的演唱會嘉賓外，亦與其他歌手合作音樂會演出，包括9月27日商台叱咤903舉辦的《拉闊音樂會 2021 - 風火雷電》，當晚更首次公開跳唱日本歌手米津玄師的歌曲《感電》。
+
+2021年12月3日，推出第二張個人創作和監製的專輯《 SEVEN》，當中收錄〈時光倒流一句話〉、〈神奇的糊塗魔藥〉、〈難道喜歡處女座〉及〈在空中的這一秒〉等冠軍作品。專輯在沒太多人為的計劃下，收錄的七首歌曲，歌名全是巧合地由七個字組成，同時，歌曲的編排順序，記錄了一段如幻似真的經歷。專輯公開發售當天不足3小時已宣告售罄並需加印，更連續8星期登上大型唱片店銷量榜榜首，並在香港唱片商會銷量榜獲得累積6星期冠軍。
+
+2022年1月1日，在《 2021年度叱咤樂壇流行榜頒獎典禮》中，林家謙除了為岑寧兒作曲、編曲和監製的歌曲〈風的形狀〉獲得「專業推介叱咤十大」第八位外，更獲頒發「叱咤樂壇男歌手」銀獎、「叱咤樂壇唱作人」金獎、「叱咤樂壇作曲人大獎」、「叱咤樂壇編曲人大獎」及憑〈神奇的糊塗魔藥〉獲得「專業推介叱咤十大」第五位，合共獲頒發5個獎項，成為應屆獲獎最多的歌手，得到在音樂上幕前和幕後的肯定。
+
+2022年8月19至28日，在香港體育館舉行個人演唱會《 SUMMER BLUES》。演唱會原定開3場，由於反應熱烈，其後兩度加開至合共7場。
+
+2023年1月1日，在《 2022年度叱咤樂壇流行榜頒獎典禮》中，林家謙連續2年獲頒發「叱咤樂壇唱作人」金獎，並首度獲頒發「叱咤樂壇男歌手」金獎，及憑〈邊一個發明了ENCORE〉和唱片《 MEMENTO》首度獲得「叱咤樂壇至尊歌曲大獎」和「叱咤樂壇至尊唱片大獎」，連同幕後獎項合共獲頒發8個獎項，再度成為應屆獲獎最多的歌手。
+
+2024年，首為電影《破·地獄》作曲、作詞、編曲、監製和獻唱主題曲〈普渡眾生〉，並奪得第43屆香港電影金像獎最佳原創電影歌曲。
+
+2024年，林家謙不僅推出第四張粵語唱片《 ISFP》，更首度推出國語專輯《隱形色》，旋即獲得第36屆台灣金曲獎多項提名，包括年度專輯獎、最佳華語專輯獎、最佳華語男歌手獎、最佳專輯製作人獎。
+
+2025年8月19至31日，在香港體育館舉行個人第3場演唱會《 White Summer》。
+
+2025年12月29日，林家謙推出第五張粵語唱片《Evergreen》，當中收錄〈春日部〉、〈四月物語〉、〈夏日之子〉、〈秋葉緣〉、〈冬季限定〉等個人作品，為一年四季的完整，Hidden track中更收錄翻唱作品〈每當變幻時〉，形容一年四季變幻無常。
+
+2026年5月29日，林家謙推出粵語翻唱EP《 Five Easy Pieces》。
+
+## 音樂作品
+
+### 單曲
+
+| 發佈日期 | 曲目 | 作曲 | 填詞 | 編曲 | 監製 | 備註 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2018年 |
+| 3月14日 | 如影隨心 | 林家謙 | 苟璘 | 陳建騏 | 與 JC 陳泳彤合唱電影《如影隨心》推廣曲 |
+| 2019年 |
+| 1月7日 | 下一位前度 | 澤日生／林家謙 | 林夕 | 林家謙 | 澤日生／林家謙 |
+| 5月6日 | just carry on | 林家謙 |
+| 8月28日 | 聽風 | 林家謙 | 許創基／林家謙 |
+| 2020年 |
+| 1月17日 | 拼命無恙 | 林家謙 | 林夕 | 林家謙 | 許創基／林家謙 |
+| 5月5日 | 一人之境 | 林家謙 |
+| 8月20日 | 特倫斯夢遊仙境 | 林家謙 | Oscar | Vigilant Nation／林家謙 | 周錫漢／林家謙 |
+| 9月29日 | 隔離 (Studio Live Duet) | 嚴曉蕾 | 陳耀森／ KW朱敏希 | 林家謙／崔展鴻／Steffunn 勳／Chan Siu Kei | - | 與陳凱詠合唱 |
+| 11月12日 | 時光倒流一句話 | 林家謙 | 黃偉文 | 林家謙 | 許創基／林家謙 |
+| 2021年 |
+| 1月12日 | 聽聽Vani | 林家謙 | 叱咤903節目《雲妮鍾情》環節「今朝今朝星閃閃」Jingle |
+| 1月29日 | 拋物線 | 蔡健雅 | 小寒 | 林家謙 | IFPI「音樂永續」計劃作品翻唱蔡健雅作品 |
+| 3月26日 | 神奇的糊塗魔藥 | 林家謙 | 林家謙／雷柏熹 | 林家謙 | 道地極品「清。麥茶」及「烏龍茶」廣告歌曲 |
+| 5月26日 | 回家 LET'S GO HOME | 林家謙 | feat. Waffle漁農自然護理署「有你寵愛」寵物領養活動主題曲 |
+| 8月23日 | 難道喜歡處女座 | 林家謙 | 黃偉文 | 林家謙 |
+| 9月22日 | 難道喜歡處女座 (Alter Ego) | 雷柏熹 | 雷柏熹／林家謙 |
+| 11月10日 | 二十五小 | 林家謙 | 伍卓賢 | 劉卓熙／伍卓賢 | 譚仔雲南米線廿五周年主題曲 |
+| 12月3日 | 在空中的這一秒 | 林家謙 | 〈余春嬌〉同曲異詞作品 |
+| 2022年 |
+| 1月7日 | 靈魂出竅練習曲 | JNYBeatz／林家謙 | 鄭敏 | JNYBeatz | JNYBeatz／Karris Sauch | JNYBeatz feat. 林家謙 |
+| 2月16日 | 某種老朋友 | 澤日生 | 林夕 | 林家謙 | 澤日生／林家謙 |
+| 5月13日 | doodoodoo | 盧廣仲 | 林家謙 | 盧廣仲／林家謙 | 林家謙 |
+| 6月28日 | 夏之風物詩 | 林家謙 | Oscar | Ariel Lai／林家謙 | 許創基／林家謙 |
+| 8月9日 | 邊一個發明了ENCORE | 林家謙 | 黃偉文 | 林家謙／何秉舜 | 林家謙／何秉舜 |
+| 8月12日 | 記得 | 林家謙 | 馮松興／林家謙 | 林家謙 | 林家謙 | 〈愛情是一種法國甜品〉同曲異詞作品 |
+| 2023年 |
+| 2月23日 | 小林不動產 | 林家謙 | 梁嘉茵 | 林家謙／Vigilant Nation Ent. | 林家謙 |
+| 4月28日 | 萬一你是個好人 | 林家謙 | 黃偉文 | 林家謙 |
+| 7月10日 | 怪我只敢做好人 | 林家謙 | 林夕 | 林家謙 |
+| 9月15日 | 流離者的海 | 林家謙 | 林家謙／Ariel Lai | 林家謙 | 道地極品「橘皮香茶」廣告歌曲 |
+| 10月4日 | 列車上對著坐的兩個人 | 盧冠廷 | 周耀輝 | 伍卓賢 | 盧冠廷／葉廣權 | 與盧冠廷合唱 |
+| 11月22日 | 你的世界 | 林家謙 | 〈可惜你是個人〉同曲異詞作品 |
+| 2024年 |
+| 2月16日 | 無答案 | 林家謙 |
+| 3月19日 | 瑪莉晚安了 | 林家謙 | 陳銘洋 | 林家謙 | 與林宥嘉合唱〈脆弱一分鐘〉粵語版 |
+| 4月23日 | 喃嘸師感官漫遊 | 鄧百亨／林家謙 | Oscar | 林家謙／Vigilant Nation Ent. | 林家謙 |
+| 6月25日 | free fallin' | 林家謙 | 馮松興／林家謙 |
+| 了了 | 鄧百亨／林家謙 | 挽歌 | 鄧百亨／林家謙 | 與鄧百亨合唱 |
+| 有你聽我的故事 | 林家謙 | 周耀輝 | 林家謙／Vigilant Nation Ent. | 林家謙 |
+| 10月22日 | 普渡眾生 | 林家謙 | 電影《破·地獄》主題曲 |
+| 12月13日 | 有色眼鏡 | 林家謙 | 林夕 | 林家謙 |
+| 2025年 |
+| 2月28日 | 春日部 | 林家謙 | 黃偉文 | 林家謙／蔡德才 | 林家謙 |
+| 4月15日 | 四月物語 | 陳銘洋 | 林家謙 | 徐浩／林家謙 |
+| 7月2日 | 夏日之子 | 林夕 | 林家謙／Vigilant Nation Ent. | 林家謙 | 道地極品「青柑普洱」廣告歌曲 |
+| 10月10日 | 秋葉緣 | 林家謙 |
+| 12月29日 | 冬季限定 | 林家謙 | 陳詠謙 | 林家謙 |
+
+### 錄音室專輯
+
+曲目
+
+1. after the party
+2. 一人之境
+3. memories
+4. 下一位前度
+5. 拼命無恙
+6. regression
+7. 聽風
+8. just carry on
+9. another day (2014)
+
+曲目
+
+1. 特倫斯夢遊仙境
+2. 難道喜歡處女座
+3. 神奇的糊塗魔藥
+4. 愛因斯坦羅森橋
+5. 時光倒流一句話
+6. 難道喜歡處女座 (Alter Ego)
+7. 在空中的這一秒
+
+曲目
+
+1. doodoodoo
+2. 夏之風物詩
+3. 某種老朋友
+4. 記得
+5. 邊一個發明了ENCORE
+
+曲目
+
+1. 小林不動產
+2. 流離者的海
+3. 你的世界
+4. free fallin'
+5. 喃嘸師感官漫遊
+6. 怪我只敢做好人
+7. 萬一你是個好人
+8. 無答案
+9. 了了（與鄧百亨合唱）
+10. 有你聽我的故事
+
+曲目
+
+1. 親愛的演算法（喃嘸師感官漫遊 國語版）
+2. 有色眼鏡
+3. 第幾位前任（下一位前度 國語版）
+4. 穩定單身中（無答案 國語版）
+5. 胡說八道生成器（特倫斯夢遊仙境 國語版）
+6. 聽到你一聲「～」，我沒了。（神奇的糊塗魔藥 國語版）
+7. 有色眼鏡 (隱形)
+8. 走走（聽風 國語版）
+9. 無人之鏡（一人之境 國語版）
+10. 假如我今天不說一句話（有你聽我的故事 國語版）
+
+曲目
+
+1. 春日部
+2. 四月物語
+3. 夏日之子
+4. 九月·半晴
+5. 秋葉緣
+6. 冬季限定
+7. 每當變幻時（hidden track）
+
+曲目
+
+1. 畫出彩虹
+2. 那天再重聚
+3. 大亨
+4. 親情
+5. 小時候
+
+| 專輯 # | 專輯名稱 | 專輯類型 | 廠牌 | 發行日期 | 曲目 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | MAJOR IN MINOR | EP | TLP | 2020年5月22日 |
+| 2 | (seven)⁷ | 2021年12月3日 |
+| 3 | MEMENTO | 2022年8月12日 |
+| 4 | ISFP | 大碟 | 2024年6月25日 |
+| 5 | 隱形色（國語專輯） | 2024年12月16日 |
+| 6 | Evergreen | EP | 2025年12月29日（串流）2026年2月28日（實體） |
+| 7 | Five Easy Pieces | EP | 2026年5月29日（串流）2026年8月（實體） |
+
+### 現場專輯
+
+曲目
+
+Blu-Ray Disc 1 / CD 1-2
+
+1. 一人之境
+2. Run With The Wind (Instrumental)
+3. doodoodoo
+4. 夏之風物詩
+5. 在空中的這一秒
+6. memories (Instrumental)
+7. 下一位前度
+8. 隔離 w/陳凱詠
+9. 拼命無恙
+10. Get A Life, 處女座 (Aries Mix) w/ JNYBeatz
+11. 靈魂出竅練習曲 w/ JNYBeatz
+12. 單數
+13. 難道喜歡處女座
+14. Don't Text Him (Just Kiss Him) w/ Serrini
+15. 樹木真美 w/ Serrini
+16. Something w/ Tyson Yoshi& Serrini
+17. if i die tonight w/ Tyson Yoshi & Serrini
+18. 夕暮れ (Yuugure) (Instrumental)
+19. 某種老朋友
+20. 壞與更壞
+21. 飛 w/岑寧兒
+22. 風的形狀 w/ 岑寧兒
+23. 聽風
+24. 想創
+25. 致明日的舞
+26. 愛因斯坦羅森橋 (Instrumental)
+27. 特倫斯夢遊仙境
+28. 神奇的糊塗魔藥
+29. Boléro (Instrumental)
+30. 潛水
+31. just carry on
+32. another day
+33. 時光倒流一句話
+34. 記得
+35. 邊一個發明了ENCORE
+
+Blu-Ray Disc 2
+
+1. 矛盾一生 w/ JW 王灝兒
+2. 自由飛翔 w/ JW 王灝兒
+3. 安全感 w/ JW 王灝兒
+4. 假以時日 w/張敬軒
+5. 笑忘書 w/ 張敬軒
+6. (沒名字的)懸崖花 w/林欣彤
+7. 林中鳥 w/ 林欣彤
+8. 沒明日的恐懼 w/ C AllStar
+9. 留下來的人 w/ C AllStar
+10. 我心中尚未崩壞的部分 w/黃妍
+11. 你是你本身的傳奇 w/方皓玟
+12. All We Have Is Now w/ 方皓玟
+13. 感覺良好 w/許廷鏗
+14. 青春頌 w/ 許廷鏗
+15. 救命歌 w/鄭欣宜
+16. 閉目入神 w/鄭中基
+17. My Only One w/ 鄭中基
+18. 壞與更壞 w/林宥嘉
+19. 飛 w/林宥嘉
+20. 心靈作家 w/鄧小巧
+21. 可惜你是個人 w/鄧小巧
+22. 熒光 w/陳蕾
+23. 相信一切是最好的安排 w/ 陳蕾
+24. 小涼伴 w/ RubberBand
+25. 阿波羅 w/ RubberBand
+26. 長期浪漫 w/ Serrini
+27. 飛 w/雷同二友
+28. doodoodoo w/ waffle
+
+Blu-Ray Disc 3
+
+1. BEHIND THE SCENES
+2. POSTER GALLERY
+
+曲目
+
+Side A
+
+1. 潛水
+2. 一人之境
+3. 某種老朋友
+4. 重陽
+5. 塵大師
+6. 特倫斯夢遊仙境
+
+Side B
+
+1. doodoodoo
+2. 夏之風物詩
+3. 小林不動產
+4. 神奇的糊塗魔藥
+5. 在空中的這一秒
+6. 想創
+
+Side C
+
+1. Jupiter (Instrumental)
+2. 靈魂出竅練習曲
+3. 難道喜歡處女座
+4. 萬一你是個好人
+5. 怪我只敢做好人
+6. 可惜你是個人
+
+Side D
+
+1. 記得 (Instrumental)
+2. One Way
+3. 世界對我們
+4. 流離者的海
+5. just carry on
+6. 邊一個發明了ENCORE
+
+Side E
+
+1. 心頭大石
+
+Side F
+
+1. 自由飛翔 w/ 雷同二友
+2. 任我行
+
+| 專輯 # | 專輯名稱 | 專輯類型 | 廠牌 | 發行日期 | 曲目 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | SUMMER BLUES | 演唱會 | TLP | 2023年6月16日 |
+| 2 | L*UNDERGROUND Live at the O2 | 2024年10月7日 |
+
+### 創作作品
+
+創作作品
+
+| 年份 | 歌手 | 歌曲 | 專輯 | 參與部分 | 備註 |
+| --- | --- | --- | --- | --- | --- |
+| 2014年 | 周柏豪 | Jupiter - Instrumental | Keep Going | 曲 | 純音樂 |
+| 關於我們 | 曲 |
+| 2015年 | JW 王灝兒 | 矛盾一生 | My Tale | 曲 |
+| 周柏豪 | 磨牙 | Roundabout | 曲 | 與林宥嘉共同作曲 |
+| 鞦韆 | 曲、詞 |
+| 2016年 | JW 王灝兒 | 多少年 | My Tale | 曲 |
+| 自由飛翔 | 曲 |
+| 小故事 | 曲 |
+| 鍾舒漫 | 這首歌的名字是秘密 | Sherman, I, Me and Myself | 曲 | 〈放開鏡頭〉粵語版與鍾舒漫共同作曲 |
+| 苦茶 | 曲 | 與鍾舒漫共同作曲 |
+| 紮孖辮 | 曲 | 與鍾舒漫共同作曲 |
+| 放開鏡頭 | 曲 | 〈這首歌的名字是秘密〉國語版與鍾舒漫共同作曲 |
+| 林宥嘉 | 壞與更壞 | 今日營業中 | 曲 | 〈勿忘你〉粵語版 |
+| 飛 | 曲、詞 | 與藍小邪共同填詞 |
+| 勿忘你 | 曲、編 | 〈壞與更壞〉國語版電影《深夜食堂電影版2》中文宣傳曲與柯遵毓、張晁毓共同編曲 |
+| Off, Do Not Disturb. | 曲、詞 | 〈飛〉Demo與林宥嘉共同填詞 |
+| 林欣彤 | 懸崖花 | 不適用 | 曲 |
+| 林奕匡 | 停止繁殖 | Songs of Love | 曲 | 與林奕匡共同作曲 |
+| 2017年 | 胡鴻鈞 | 情人自擾 | 到此一遊 | 曲 |
+| 周柏豪 | Touchscreen | One Step Closer | 曲 |
+| 張子 | 也許我們倦了吧 | 29 | 曲 |
+| 楊千嬅 | 余春嬌 | 春嬌救志明電影原聲大碟 | 曲 | 電影《春嬌救志明》插曲〈在空中的這一秒〉同曲異詞作品 |
+| JW 王灝兒、吳業坤 | 原來只因深愛着 | My Tale | 曲 | 與 Larry Wong共同作曲 |
+| JW 王灝兒 | 安全感 | 不適用 | 曲 |
+| 石詠莉 | 以前 | The Hat Trick | 曲 |
+| 陳美詩 | 我會照顧你 | 不適用 | 曲 |
+| 鄧小巧 | 心靈作家 | Inner Voice | 曲、編 | 與謝國維共同編曲 |
+| 可惜你是個人 | 曲 | 〈你的世界〉同曲異詞作品 |
+| 鄭融 | 心頭大石 | 不適用 | 曲、詞 | 與陳詠謙共同填詞 |
+| 馬天佑(feat.盧巧音) | 紅線 | 不適用 | 曲 |
+| 許廷鏗 | 感覺良好 | 神奇之旅 Miraculous Journey | 曲 |
+| Robynn & Kendy | 世界對我們 | CURATIONS | 曲 | 與Robynn & Kendy共同作曲 |
+| 彭佳慧 | 我想念我自己 | 我想念我自己 | 曲、詞 | 與阿超、佳旺共同作曲、填詞 |
+| 陳柏宇 | 想創 | I | 曲、編 | 與 Edward Chan共同編曲 |
+| 薛凱琪 | 紋風不動 | You Make Me Feel 你我之間 | 曲 |
+| 2018年 | JC 陳泳彤、林家謙 | 如影隨心 | 不適用 | 曲、主唱 | 電影《如影隨心》推廣曲 |
+| 炎亞綸 | 最想去的地方 | 最想去的地方 | 曲 |
+| 容祖兒 | 心之科學 | 薛丁格的貓 | 曲 | 與 Howie@Dear Jane共同作曲 |
+| 長大 | 答案之書 | 曲 | 與鍾舒漫、徐浩共同作曲 |
+| Gin Lee | 人間鬍子 | Bold & Beautiful | 曲 |
+| 張敬軒 | 潛水 | Senses Inherited | 曲 |
+| 形影不離 | 曲 |
+| 假以時日 | 曲 |
+| 林宥嘉 | 脆弱一分鐘 | 不適用 | 曲、編 | 電視劇《愛情進化論》片頭曲〈瑪莉晚安了〉粵語版 |
+| 林二汶 | 愛情是一種法國甜品 | 初音 The Beginning of Sound | 曲 | 〈記得〉同曲異詞作品 |
+| 石詠莉 | 感激遇到你 | Moving Forward | 曲、詞 |
+| 吳嘉熙 | 你的你 | 不適用 | 曲 | 連同馮允謙、衛詩和 Tim@Dear Jane共同作曲 |
+| 孫耀威 | #DLGH（跌落個海） | The HystERICal... | 曲 |
+| 愛的故事（沒有下集） | 曲 |
+| 有一種友情叫原諒 | 曲 |
+| 共愛無限 | 不適用 | 曲 |
+| 黃國榮 | Party Time | 不適用 | 曲、詞、編、監 |
+| 鄧小巧 | 重陽 | No Coincidence | 曲、編 | 與謝國維共同編曲 |
+| 林一峰 | Just One More Day | Travelogue 4: Escape | 曲 | 〈For Leif〉同曲異詞作品 |
+| 嚴正嵐 | 有什麼 | 告白 It's Time to Tell You | 曲 | 〈是但求其愛〉同曲異詞作品 |
+| 衛蘭 | 伯利恆的主角 | In His Name | 曲 | 連同馮翰銘和衛蘭共同作曲 |
+| 何潔 | 破冰 | 再見 何潔 | 曲 |
+| 江美琪 | 我們都是有歌的人 | 我們都是有歌的人 | 曲 |
+| 2019年 | 林家謙 | 下一位前度 | MAJOR IN MINOR | 曲、編、監、主唱 | 與澤日生共同作曲、監製 |
+| just carry on | 曲、詞、編、監、主唱 |
+| 聽風 | 曲、詞、編、監、主唱 | 與許創基共同監製 |
+| 陸宇鵬 | 堅持奔跑的人 | 不適用 | 曲、編、監 |
+| Robynn & Kendy | 明陣 | CURATIONS | 曲 | 與Robynn & Kendy共同作曲 |
+| 許廷鏗 | 單數 | 拾 | 曲 |
+| 許靖韻 | 原來我們都一樣 | My 25 | 曲、編 | 與黃兆銘共同編曲 |
+| 鄭欣宜 | 救命歌 | 不適用 | 曲 |
+| 方皓玟 | 願 | LOST n FOUND | 曲 |
+| 曾沛慈 | 水深火熱 | 謎之音 | 曲 |
+| 吳若希 | 每段愛還是錯 | 愛情無價 | 曲 | 電視劇《多功能老婆》插曲 |
+| 王櫟鑫 | 大不了就再遺憾 | 大不了就再遺憾 | 曲、詞 | 連同佳旺和鐘婉芸共同作曲、填詞 |
+| 楊丞琳 | 獻醜 | 刪·拾 以後 | 曲 | 〈我不認識你〉國語版 |
+| 我不認識你 | 曲 | 〈獻醜〉粵語版 |
+| 梁詠琪 | 平安夜 | Preludio | 曲 |
+| 鄧小巧 | 原罪 | Obsessions | 曲、編、監 | 與謝國維共同監製 |
+| 2020年 | 林家謙 | 拼命無恙 | MAJOR IN MINOR | 曲、編、監、主唱 | 與許創基共同監製 |
+| 一人之境 | 曲、詞、編、監、主唱 |
+| after the party | 曲、編、監 | 純音樂與 DJ King共同編曲 |
+| memories | 曲、編、監 | 純音樂 |
+| regression | 曲、編、監 | 純音樂 |
+| another day (2014) | 曲、詞、編、監、主唱 | 〈一人之境〉Demo |
+| 特倫斯夢遊仙境 | (seven)⁷ | 曲、編、監、主唱 | 與 Vigilant Nation共同編曲與周錫漢共同監製 |
+| 時光倒流一句話 | 曲、編、監、主唱 | 與許創基共同監製 |
+| 薛凱琪 | 南昌街王子 | 不適用 | 曲 |
+| 田馥甄 | 皆可 | 無人知曉 | 曲 |
+| 陳凱詠、林家謙 | 隔離 (Studio Live Duet) | Processing | 編、主唱 | 連同崔展鴻、 Steffunn 勳和 Chan Siu Kei共同編曲 |
+| 陳奕迅 | 致明日的舞 | CHIN UP! | 曲、編、監 | 與陳奕迅共同監製 |
+| 是但求其愛 | 曲、編、監 | 與陳奕迅共同監製〈有什麼〉同曲異詞作品 |
+| 黃妍 | 我心中尚未崩壞的部分 | 九道痕跡 | 曲、編、監 | 與黃妍共同作曲與 Edward Chan共同監製 |
+| 2021年 | 張敬軒 | 重頭開始 | The Brightest Darkness | 曲 |
+| 林家謙 | 聽聽Vani | 不適用 | 曲、詞、編、監、主唱 | 叱咤903節目《雲妮鍾情》環節「今朝今朝星閃閃」Jingle |
+| 拋物線 | 不適用 | 編、監、主唱 | IFPI「音樂永續」計劃作品翻唱蔡健雅作品 |
+| 神奇的糊塗魔藥 | (seven)⁷ | 曲、詞、編、監、主唱 | 與雷柏熹共同編曲道地極品「清。麥茶」及「烏龍茶」廣告歌曲 |
+| 回家 LET'S GO HOME (feat. Waffle) | 不適用 | 曲、詞、編、監、主唱 | 漁農自然護理署「有你寵愛」寵物領養活動主題曲 |
+| 難道喜歡處女座 | (seven)⁷ | 曲、編、監、主唱 |
+| 難道喜歡處女座 (Alter Ego) | 曲、監、主唱 | 與雷柏熹共同監製 |
+| 二十五小 | 不適用 | 曲、詞、主唱 | 譚仔雲南米線廿五周年主題曲 |
+| 愛因斯坦羅森橋 | (seven)⁷ | 曲、編、監 | 純音樂 |
+| 在空中的這一秒 | 曲、詞、編、監、主唱 | 〈余春嬌〉同曲異詞作品 |
+| 陳凱詠 | 虛擬人與我 | Processing | 曲 | 與馮翰銘共同作曲 |
+| 關智斌 | 隱形人 | 前面是新的歲月記得走下去 | 曲 |
+| 林欣彤 | 林中鳥 | 不適用 | 曲、編、監 | 與 Vigilant Nation共同編曲 |
+| C AllStar | 沒明日的恐懼 | 人類世 | 曲、編 |
+| 林峯 | 唱情歌的人 | Go With The Flow | 曲 |
+| 岑寧兒 | 風的形狀 | Home is... | 曲、編、監 |
+| 姜濤 | 有一種傳說 | 不適用 | 曲、詞、編、監 | 與 CMgroovy共同監製北川半兵衞商店「伝說。焙茶」及「伝說。綠茶」廣告歌曲原為姜濤首支個人單曲，但未能推出，於《拉闊音樂會 — 風火雷電》中首次曝光 |
+| 2022年 | JNYBeatz feat. 林家謙 | 靈魂出竅練習曲 | ON DA BEATZ | 曲、主唱 | 與JNYBeatz共同作曲 |
+| 林家謙 | 某種老朋友 | MEMENTO | 編、監、主唱 | 與澤日生共同監製 |
+| doodoodoo | 詞、編、監、主唱 | 與盧廣仲共同編曲 |
+| 夏之風物詩 | 曲、編、監、主唱 | 與 Ariel Lai共同編曲與許創基共同監製 |
+| 邊一個發明了ENCORE | 曲、編、監、主唱 | 與何秉舜共同編曲、監製 |
+| 記得 | 曲、詞、編、監、主唱 | 與馮松興共同填詞〈愛情是一種法國甜品〉同曲異詞作品 |
+| 曾沛慈 | 我需要一些孤獨 | 今天陽光就是特別耀眼特別和諧 | 曲 | 電視劇《親愛的亞當》插曲 |
+| 鄧小巧 | 怕黑 | Petit Fours | 曲、編、監 | 與謝國維共同監製 |
+| 林一峰 | For Leif | 不適用 | 曲 | 〈Just One More Day〉同曲異詞作品 |
+| 艾粒 | One Way | 不適用 | 曲 |
+| 梁祐嘉 | 光之處 | 不適用 | 曲 |
+| 陳奕迅 | 人啊人 | CHIN UP! | 曲、監 | 與陳奕迅共同監製 |
+| 2023年 | 陳奕迅 | 盲婚啞嫁 | CHIN UP! | 曲 | 與陳奕迅共同作曲 |
+| 塵大師 | 曲、監 | 與陳奕迅共同監製 |
+| 焦焦焦 | 曲、監 | 與陳奕迅共同監製 |
+| 社交恐懼癌 | 曲、編、監 | 與陳奕迅共同監製 |
+| 空城記 | 曲、編、監 | 與陳奕迅共同監製 |
+| 林家謙 | 小林不動產 | ISFP | 曲、編、監、主唱 | 與Vigilant Nation共同編曲 |
+| 萬一你是個好人 | 曲、編、監、主唱 |
+| 怪我只敢做好人 | 曲、編、監、主唱 |
+| 流離者的海 | 曲、詞、編、監、主唱 | 與Ariel Lai共同編曲道地極品「橘皮香茶」廣告歌曲 |
+| 你的世界 | 曲、詞、編、監、主唱 | 〈可惜你是個人〉同曲異詞作品 |
+| 馬嘉祺 | 有些人 | 所以開始既定重啟的星期一 | 曲 |
+| 不肯睡的靈魂 | 曲 |
+| Gin Lee | 後人類的美麗與哀愁 | Leap of Faith | 曲、詞 | 與周耀輝共同填詞 |
+| JW 王灝兒 | 13歲的天堂 | 不適用 | 曲、編、監 | 與何秉舜共同監製 |
+| 關智斌 | 在風裏的我 | 不適用 | 曲 |
+| 姜濤 | 岩巉 | 不適用 | 曲、編、監 | 與 Edward Chan共同監製 |
+| 2024年 | 方皓玟 | 神算 | 不適用 | 曲、監 | 與許創基共同監製 |
+| 林家謙 | 無答案 | ISFP | 曲、詞、編、監、主唱 |
+| 喃嘸師感官漫遊 | 曲、編、監、主唱 | 與鄧百亨共同作曲 與Vigilant Nation Ent.共同編曲 |
+| free fallin' | 曲、詞、編、監、主唱 | 與馮松興共同填詞 與Vigilant Nation Ent.共同編曲 |
+| 了了 | 曲、編、監、主唱 | 與鄧百亨共同作曲、編曲、監製 |
+| 有你聽我的故事 | 曲、編、監、主唱 | 與Vigilant Nation Ent.共同編曲 |
+| 普渡眾生 | 不適用 | 曲、詞、編、監、主唱 | 電影《破·地獄》主題曲 |
+| 林宥嘉、林家謙 | 瑪莉晚安了 | 王 Love, Lord | 曲、編、監 | 與林宥嘉共同監製 〈脆弱一分鐘〉粵語版 |
+| 雷同二友 | 靈魂有路 | 自游生物 | 曲 |
+| 天空有岸 | 曲 |
+| 魏浚笙 | 老積 | 不適用 | 曲、編 | 與黃兆銘共同編曲 |
+| Yan Ting | 晨星 | TO WHOM IT MAY CONCERN | 曲 | 與周殷廷、潘鵬展共同作曲 |
+| 鄧小巧 | 神愛世人 | My Story, Your Song | 監 |
+| 汪明荃 | Make My Day | 不適用 | 曲 |
+| Teddy Fan | 殺出鑽石山 | 不適用 | 編 | 與Teddy Fan共同編曲 |
+| 許廷鏗 | 自然光 | 不適用 | 曲 | 與 Robynn Yip、 Kendy Suen共同作曲 |
+| sica | 我們只有一往直前 | 不適用 | 曲 |
+| 鄧麗欣 | 戲一場 | 不適用 | 曲 |
+| 2025年 | 蘇慧倫 | 輕重 | 輕重 | 曲 |
+| 甘兆田、李棨濠 | 回憶記認 | 不適用 | 曲 | 與鍾旻熹共同作曲聖若瑟書院一百五十週年開放日主題曲 |
+| 雲浩影 | 你在我不遠處 | 不適用 | 曲 |
+| 林家謙 | 春日部 | Evergreen | 曲、編、監、主唱 | 與蔡德才共同編曲 |
+| 四月物語 | 曲、編、監、主唱 | 與徐浩共同監製 |
+| 夏日之子 | 曲、編、監、主唱 | 與Vigilant Nation Ent.共同編曲 |
+| 秋葉緣 | 曲、詞、編、監、主唱 |
+| 九月·半晴 | 曲 |
+| 冬季限定 | 曲、編、監、主唱 |
+| 陳慧琳 | 鳴謝你而不想說後悔 | 鳴謝你而不想說後悔 | 曲、編、監 | 與張貝芝共同編曲 |
+| 謝安琪 | 50/50 | 不適用 | 曲、編、監 |
+| 謝雅兒 | 我們都（可以）是天使 | 不適用 | 曲、編、監 |
+
+### 派台歌曲成績
+
+| 派台歌曲成績（四台） |
+| --- |
+| 唱片 | 歌曲 | 903 | RTHK | 997 | TVB | 備註 |
+| 2019年 |
+| MAJOR IN MINOR | 下一位前度 | 1 | 2 | 1 | 6 | 首支兩台冠軍歌出道作品另派 DJ King EDM Mix版本 |
+| just carry on | 12 | 8 | 5 | 8 |
+| 聽風 | 14 | - | - | × | 加拿大至 HIT 中文歌曲排行榜：14 |
+| 2020年 |
+| MAJOR IN MINOR | 拼命無恙 | 3 | 2 | 2 | 1 | 另派 DJ King Remix版本 |
+| 派台歌曲成績（五台） |
+| 唱片 | 歌曲 | 903 | RTHK | 997 | TVB | ViuTV | 備註 |
+| 2020年 |
+| MAJOR IN MINOR | 一人之境 | 1 | 2 | 3 | 1 | 1 | 首支三台冠軍歌加拿大至 HIT 中文歌曲排行榜：19 |
+| (seven)⁷ | 特倫斯夢遊仙境 | 2 | 1 | 3 | 5 | 3 | 加拿大至 HIT 中文歌曲排行榜：15 |
+| Processing | 隔離(Studio Live Duet) | - | - | - | × | - | 與陳凱詠合唱《 Billboard》香港歌曲榜：17 |
+| (seven)⁷ | 時光倒流一句話 | 1 | 1 | 1 | - | - | 三台冠軍歌加拿大至 HIT 中文歌曲排行榜：7跨年上榜 |
+| 2021年 |
+| (seven)⁷ | 神奇的糊塗魔藥 | 1 | 1 | 1 | 5 | 1 | 首支四台冠軍歌（連同ViuTV）道地極品清。麥茶及烏龍茶廣告歌曲加拿大至 HIT 中文歌曲排行榜：1 |
+| 難道喜歡處女座 | 1 | 3 | 1 | 4 | - | 另派Alter Ego版本加拿大至 HIT 中文歌曲排行榜：1（Alter Ego版本：5） |
+| 在空中的這一秒 | 1 | - | 1 | - | 2 | 楊千嬅歌曲〈余春嬌〉同曲異詞作品加拿大至 HIT 中文歌曲排行榜：3跨年上榜 |
+| 2022年 |
+| MEMENTO | 某種老朋友 | 1 | × | 1 | × | 1 | 三台冠軍歌加拿大至 HIT 中文歌曲排行榜：8《Billboard》香港歌曲榜：1 |
+| doodoodoo | 7 | × | - | 4 | 2 | 加拿大至 HIT 中文歌曲排行榜：4 |
+| 夏之風物詩 | 1 | × | 12 | - | - | 加拿大至 HIT 中文歌曲排行榜：1 |
+| 邊一個發明了ENCORE | 1 | × | 3 | 7 | 2 | 加拿大至 HIT 中文歌曲排行榜：2 |
+| 記得 | - | × | 4 | × | 2 | 林二汶歌曲〈愛情是一種法國甜品〉同曲異詞作品 |
+| 2023年 |
+| ISFP | 小林不動產 | 2 | × | 1 | - | 1 | 加拿大至 HIT 中文歌曲排行榜：2 |
+| 萬一你是個好人 | 2 | × | 3 | 12 | 2 | 加拿大至 HIT 中文歌曲排行榜：3《Billboard》香港歌曲榜：1 |
+| 怪我只敢做好人 | 1 | × | 2 | × | 2 | 加拿大至 HIT 中文歌曲排行榜：3 |
+| 流離者的海 | 1 | × | 1 | × | 4 | 道地極品橘皮香茶廣告歌曲《 L*underground 林家謙演唱會》主題曲加拿大至 HIT 中文歌曲排行榜：12 |
+| Together as One | 列車上對著坐的兩個人 | - | × | 17 | × | × | 與盧冠廷合唱加拿大至 HIT 中文歌曲排行榜：10 |
+| ISFP | 你的世界（國） | 3 | × | 2 | × | - | 跨年上榜（997）鄧小巧歌曲〈可惜你是個人〉同曲異詞作品 |
+| 2024年 |
+| ISFP | 無答案 | 2 | × | 1 | × | 2 | 加拿大至 HIT 中文歌曲排行榜：11 |
+| 王 Love, Lord | 瑪莉晚安了 | - | × | 3 | × | × | 與林宥嘉合唱 |
+| ISFP | 喃嘸師感官漫遊 | 1 | × | 2 | 4 | 1 |
+| 有你聽我的故事 | 2 | × | 1 | 2 | 2 | 加拿大至 HIT 中文歌曲排行榜：1 |
+| 了了 | - | × | 2 | - | - | 與鄧百亨合唱 |
+| 普渡眾生 | 1 | × | 3 | 1 | 1 | 三台冠軍歌跨年上榜（TVB、ViuTV）電影《破·地獄》主題曲加拿大至 HIT 中文歌曲排行榜：9《Billboard》香港歌曲榜：2 |
+| 隱形色 | 有色眼鏡（國） | 2 | × | - | 3 | 2 | 另派隱形版本跨年上榜（903）翌年上榜（TVB、ViuTV）新城國語力排行榜：1 |
+| 2025年 |
+| Evergreen | 春日部 | 1 | × | 2 | 7 | 3 | 加拿大至 HIT 中文歌曲排行榜：7 |
+| 四月物語 | 3 | 2 | 1 | 3 | 1 | 加拿大至 HIT 中文歌曲排行榜：3《Billboard》香港歌曲榜：8 |
+| 夏日之子 | 1 | 2 | 2 | - | 2 | 加拿大至 HIT 中文歌曲排行榜：1 |
+| 秋葉緣 | 6 | 2 | 1 | 9 | - | 加拿大至 HIT 中文歌曲排行榜：1 |
+| 冬季限定 | 1 | 1 | 1 | 4 | 1 | 四台冠軍歌（連同ViuTV）翌年上榜加拿大至 HIT 中文歌曲排行榜：1 |
+| 2026年 |
+| Five Easy Pieces | 小時候 | 12* | - | - | - | - | 翻唱路家敏歌曲 |
+
+- （*）仍在榜上
+- （-）未能上榜
+- （×）沒有派往該台
+- （(1)）兩週冠軍
+- ^注解a：包括2020年後的冠軍歌曲
+- ^注解b：2020年起
+
+## 與其他歌手之合作
+
+### 陳奕迅
+
+在2014年陳奕迅曾到林家謙的母校進行宣傳活動，機緣巧合，當時林家謙回校出席，在活動後透過朋友向陳奕迅送上了一部載有其創作作品的 iPod，並附上一封信和一張名片，希望能與偶像分享自己的音樂。從名片上陳奕迅認識到林家謙為婚禮琴師 (Wedding Pianist)，當時林家謙剛大學畢業，除了投入正職工作外，亦同時開始加入樂壇當作曲人。陳奕迅曾在訪問中分享，當年信件內林家謙行字簡潔平實，感覺這素未謀面的年輕音樂人有禮得體，用心創作音樂，他亦好好保管這貴重的iPod，希望有天能物歸原主。
+
+2017年1月1日，在《 2016年度叱咤樂壇流行榜頒獎典禮》後的一個聚會上，兩人相認。陳奕迅有留意林家謙創作的作品，其中特別喜愛他為林宥嘉創作的第一首廣東歌〈壞與更壞〉的旋律，當時陳奕迅擔任這首歌的配唱製作人，錄唱廣東話demo及和音製作，以協助林宥嘉演繹歌曲。而林家謙在作曲時，他曾聯想一種唱歌時會直接由心而發、自然表達的聲線為創作方向，當時想著兩位對象，一位是林宥嘉，另一位是陳奕迅。因此他們二人在音樂上，已有著微妙的隔空合作。聚會當晚陳奕迅向林家謙邀歌，促成了2020年〈致明日的舞〉及〈是但求其愛〉的合作，兩首歌曲皆由林家謙作曲、編曲，二人共同監製。
+
+陳奕迅非常欣賞林家謙的才華，喜歡他勇於創新和不落俗套的音樂品味，相信他對聲音的敏感度，期待與他的合作。其曲風多變，歌曲中獨特的旋律走向和拍子轉變，編曲與和音在創作上跳出傳統的做法，讓陳奕迅感到驚喜和有趣。細緻內斂的聲線能舒緩他緊張的情緒，讓他在煩躁的時候平靜下來，曾言希望林家謙為他「包碟」製作歌曲。有趣的是，到現時為止陳奕迅亦未曾聽過iPod上的作品，而其中一首是〈一人之境〉的demo。輾轉多年後，林家謙亦由幕後走到幕前，此旋律成為了他於2020年其中一首唱作作品。在2021年2月21日的商業電台《 903專業推介》節目中，確認了陳奕迅將推出全新大碟，全部旋律由林家謙包辦。
+
+2022年8月20日，在林家謙首個個人演唱會《SUMMER BLUES》的第二場上，陳奕迅擔任特別嘉賓，合唱歌曲《致明日的舞》。
+
+2022年11月25日，陳奕迅推出2022年第一首單曲《人啊人》，由林家謙作曲，周耀輝填詞，李榮浩編曲，林陳二人共同監製。其中填詞人周耀輝亦憑此曲奪得第34屆金曲獎最佳作詞人獎。
+
+2023年1月9日，陳奕迅推出2023年第一首單曲《盲婚啞嫁》，沿用《人啊人》製作班底，由林家謙和陳奕迅共同作曲，李榮浩編曲，李榮浩及陳奕迅共同監製，填詞則由沐木臣負責。
+
+2023年10月27日，陳奕迅暌違5年推出全新專輯《 CHIN UP!》，收錄6首廣東歌及2首國語歌，全碟作曲部分由林家謙負責。
+
+### 林宥嘉
+
+林宥嘉與林家謙因音樂而認識，有著微妙的網友關係。林家謙是林宥嘉的歌迷，喜歡他由心而發地演繹歌詞意思，欣賞其音樂創作，因此在開始作曲的初段，林家謙以「nothing to lose」的心態一試，冒昧於社交媒體上私訊林宥嘉，自薦作品，希望能與偶像分享創作的音樂。誰料當天便收到林宥嘉的親自回覆，邀請合作，並已經選用當中一首歌曲，讓當年作為一名音樂新鮮人的林家謙感到很驚喜。在J2節目《我們的音樂時代》中，林宥嘉表示感覺到林家謙很用心地作曲，聲音很溫柔，鍾愛其旋律中帶有一種揪心的感覺，並欣賞他編曲和填詞的元素，主動表示希望保留demo當中的創作。
+
+〈磨牙〉是第一首與林宥嘉共同作曲的作品，林家謙主理歌曲旋律，林宥嘉聽到demo後，覺得適合一位台灣歌手朋友演唱，希望能保留歌曲。在一同討論創作時，偶然下林宥嘉哼出一句旋律，並在手機錄下，因而在作曲上有了其參與。有趣的是，歌曲最後並未由林宥嘉或他的台灣朋友主唱，輾轉後由香港歌手選用。同時，demo內隱藏了一句由林宥嘉唱出的旋律，是罕有地林宥嘉會出現在demo的歌曲。
+
+同期他們繼續合作，促成了在2016年推出的〈壞與更壞〉、〈飛〉、〈勿忘你〉及〈Off, Do Not Disturb.〉四首作品，四首歌曲同時收錄在林宥嘉相隔四年推出的年度專輯《今日營業中》。林家謙在《我們的音樂時代》中接受許文軒訪問時表示，在創作〈壞與更壞〉的旋律時，林家謙想像由兩位對象主唱的感覺，一位是陳奕迅，另一位是林宥嘉，因為覺得他們兩人的聲線有一個共通點，都是唱歌時直接由心而發，給他的感覺很自然，所以用這聲線作為作曲的方向。最後得到林宥嘉選用此歌曲，並由陳奕迅擔任配唱製作人。當初聯想的兩位對象，都參與在這首歌中，能與偶像陳奕迅合作，聯手為另一位偶像林宥嘉打造第一首粵語作品，讓林家謙覺得這次合作很夢幻。
+
+### Serrini
+
+在2020年舉辦的第2屆 KKBOX香港風雲榜「the Special」網上音樂會上，邀請了獲頒「年度編輯推薦歌手」的Serrini及「年度新人」的林家謙合作演唱。事前二人一直笑稱與對方不和，更曾爆出緋聞，令觀眾十分期待他們在音樂會上擦出火花。在音樂會後的訪問中，林家謙笑言Serrini的新歌〈網絡安全隱患〉難聽，而Serrini即笑說其實他心底是喜愛此歌。在2021年 ViuTV音樂節目《歌手·門》，他們再次合作，合唱多首歌曲，包括陳奕迅的〈無人之境〉及〈任我行〉，再度得到觀眾稱讚兩人合作有出乎意料的火花。在2022年8月林家謙首個個人演唱會《SUMMER BLUES》上，Serrini全程擔任固定嘉賓。在2022年11月，兩人繼2020年後再次合作主持 KKBOX香港風雲榜。
+
+## 演唱會/音樂會
+
+### 個人
+
+| 年份 | 日期 | 名稱 | 場地 |
+| --- | --- | --- | --- |
+| 2022 | 8月19-21、25-28日 | 《 SUMMER BLUES 林家謙演唱會》 | 香港體育館 |
+| 2023 | 10月6-7、15日 | 《 L*underground SNEAK PEEK 林家謙澳門演唱會》 | 倫敦人綜藝館 |
+| 10月22日 | 《 L*underground 林家謙倫敦演唱會》 | The O2 Arena |
+| 2025 | 8月19-20、22-24、26-27日、29-31日 | 《 White Summer 林家謙演唱會》 | 香港體育館 |
+
+### 合作
+
+### 嘉賓
+
+| 年份 | 日期 | 名稱 | 場地 |
+| --- | --- | --- | --- |
+| 2019 | 10月7日 | 黃妍《黃妍說》音樂會 | 九龍灣國際展貿中心 Music Zone |
+| 10月30日 | 林二汶《初音 The Beginning of Sound》專輯發佈會 | 谷STAGE (觀塘勵業街46號天輝工業大廈1樓) |
+| 11月23日 | 許靖韻《My25 Live》音樂會 | 九龍灣國際展貿中心 Music Zone |
+| 12月11日 | 鄧小巧《Obsession》專輯發佈會 | Kino & Kino Lounge, 1/F, Eaton House Hong Kong |
+| 2021 | 4月11日 | 張敬軒《Live at Alberose》 | Old Alberose |
+| 4月24日 | 鄭中基《Drive in Ultra – WEE are Ronald Cheng 自駕演唱會 2021》 | 中環海濱活動空間 |
+| 6月20日 | Serrini《“I'M (NOT) FINE, THX.” LIVE 2021》 | 九龍灣國際展貿中心匯星 Star Hall |
+| 7月24日 | C AllStar《集合吧演唱會2021》 | 香港體育館 |
+| 8月8日 | 太極《Rainbow After Rain Taichi Live in Concert 2021》 |
+| 8月26-29日 | 方皓玟《LOST n FOUND 演唱會》 |
+| 12月24日 | 張敬軒《 The Next 20 Hins Live in Hong Kong 張敬軒演唱會》 |
+| 2022 | 6月26日 | 岑寧兒《Home is... 音樂會 2022》 | 九龍灣國際展貿中心匯星 Star Hall |
+| 8月8日 | Tyson Yoshi《My New World Order》 |
+| 2023 | 4月7日 | 許冠傑《此時此處演唱會2023》 | 香港體育館 |
+| 4月30日 | 林宥嘉《idol 2023世界巡迴演唱會 香港站》 |
+| 7月29日 | Serrini《Serrini 不冷淡不熱情 觀鳥會2023》 | 麥花臣場館 |
+| 2024 | 7月13日 | 鄭秀文《 You & Mi 鄭秀文世界巡迴演唱會 香港站》 | 香港體育館 |
+| 9月21日 | 徐佳瑩《變得有些奢侈的事巡迴演唱會香港場》 |
+| 11月23日 | 汪明荃《Liza Wang A Diva in Concert 阿姐汪明荃演唱會2024》 |
+| 2025 | 7月5日 | Tyson Yoshi《 Tyson Yoshi The Villain Live in Hong Kong》 | 啟德體藝館 |
+| 12月19日 | 姜濤《KEUNG TO "LAVA" LIVE 2025》 | 亞洲國際博覽館 Arena |
+| 2026 | 2月19日 | 陳凱詠《JACE WORLD》紅館演唱會 2026 | 香港體育館 |
+
+## 演出作品
+
+### 音樂錄影帶
+
+| 年份 | 歌手 | 歌曲 |
+| --- | --- | --- |
+| 2017 | 符致逸 | 〈寡人〉 |
+| 2025 | 陳慧琳 | 〈鳴謝你而不想說後悔〉 |
+| 2025 | 陳凱詠 | 〈PTSD〉 |
+
+### 節目主持
+
+| 年份 | 頻道 | 節目 |
+| --- | --- | --- |
+| 2017-2018 | OpenSky.tv | 《大開眼界》（與陳志雲、甄詠蓓合作主持） |
+
+### 廣播劇
+
+叱咤903
+
+逢星期一至五凌晨12:00於商站網頁率先播出
+
+叱咤903早上10:00、雷霆881晚上10:00大氣放送
+
+| 年份 | 日期 | 頻道 | 節目 | 角色 | 備註 |
+| --- | --- | --- | --- | --- | --- |
+| 2021 | 1月18日-2月1日 | 香港電台第二台 | 《遇見·展翅》 | 光仔 | 逢星期一下午03:00-05:00《三五成群》節目時段內播出 |
+| 2023 | 2月9日-4月27日 | 叱咤903 | 《GOD KNOWS?》 | 高泳行 | 逢星期四深夜01:00-02:00《失眠藥》節目時段內播出 |
+| 2024 | 8月5日-8月30日 | 商業電台 65周年台慶廣播劇《微涼之夏》 | 少年宣子晴 |
+
+## 出版書籍
+
+| 年份 | 書名 | 作者 | 備註 |
+| --- | --- | --- | --- |
+| 2020 | 《那段年粵有多好——還好我們有廣東歌》 | 年粵日 | 編寫推薦序 |
+| 2021 | 《夜間遊牧01：虛構夜誌》 | Oscar | 編寫推薦序 |
+
+## 曾獲獎項與提名
+
+| 年份 | 頒獎單位 | 獎項 | 入圍作品 | 結果 |
+| --- | --- | --- | --- | --- |
+| 2013 | 香港ICMA大專聯校歌唱比賽 | 團體賽（林家謙及林穎茵） | 〈黑色幽默〉（原唱者：周杰倫） | 冠軍 |
+| 2016 | 2016 CASH金帆音樂獎 | 最佳歌曲大獎 | 〈矛盾一生〉（演唱者： JW 王灝兒） | 提名 |
+| 最佳旋律 | 〈矛盾一生〉（演唱者：JW 王灝兒） | 提名 |
+| 最佳旋律 | 〈這首歌的名字是秘密〉（演唱者：鍾舒漫） | 提名 |
+| 2016年度叱咤樂壇流行榜頒獎典禮 | 叱咤樂壇我最喜愛的歌曲大獎 | 〈矛盾一生〉（作曲）（演唱者：JW 王灝兒） | 最後五強 |
+| 第三十九屆十大中文金曲頒獎音樂會 | 十大中文金曲 | 〈矛盾一生〉（作曲）（演唱者：JW 王灝兒） | 獲獎 |
+| 2017 | 第四十屆十大中文金曲頒獎典禮 | 十大中文金曲 | 〈原來只因深愛著〉（作曲）（演唱者：JW 王灝兒、吳業坤） | 獲獎 |
+| 香港樂評選2017 | 年度旋律 | 〈可惜你是個人〉（演唱者：鄧小巧） | 提名 |
+| 2018 | 2018 CASH金帆音樂獎 | 最佳歌曲大獎 | 〈心之科學〉（演唱者：容祖兒） | 提名 |
+| 2018年度叱咤樂壇流行榜頒獎典禮 | 叱咤樂壇至尊歌曲大獎 | 〈心之科學〉（作曲）（演唱者：容祖兒） | 獲獎 |
+| 2019 | 2019 CASH金帆音樂獎 | 最佳旋律 | 〈愛情是一種法國甜品〉（演唱者：林二汶） | 提名 |
+| 新城勁爆頒獎禮2019 | 勁爆獨立音樂人 | 獲獎 |
+| 2019年度叱咤樂壇流行榜頒獎典禮 | 叱咤樂壇生力軍 | 金獎 |
+| 香港樂評選2019 | 最佳旋律 | 〈聽風〉 | 提名 |
+| 2019年度勁歌金曲頒獎典禮 | 最佳唱作新人獎 | 獲獎 |
+| 第四十二屆十大中文金曲頒獎典禮 | 最有前途新人獎 | 優異獎 |
+| 2020 | JOOX TOP MUSIC AWARDS 2020 第一季季選 | TOP聽推介本地歌曲 | 〈拼命無恙〉 | 第五位 |
+| 第二屆KKBOX香港風雲榜 | 年度新人 | 獲獎 |
+| JOOX TOP MUSIC AWARDS 2020 第二季季選 | TOP聽推介本地歌曲 | 〈一人之境〉 | 第二位 |
+| TOP SING推介K歌 | 〈一人之境〉 | 第一位 |
+| TOP聽ARTIST | 第十位 |
+| 2020勁歌金曲優秀選第一回 | 勁歌金曲優秀選第一回 | 〈一人之境〉 | 獲獎 |
+| JOOX TOP MUSIC AWARDS 2020 第三季季選 | TOP SING推介K歌 | 〈一人之境〉 | 第四位 |
+| 亞洲流行音樂大獎2020 | 最佳作曲人（華語） | 〈是但求其愛〉（演唱者：陳奕迅） | 提名 |
+| 2020勁歌金曲優秀選第二回 | 勁歌金曲優秀選第二回 | 〈時光倒流一句話〉 | 獲獎 |
+| 新城勁爆頒獎禮2020 | 勁爆獨立音樂人 | 獲獎 |
+| 2020年度叱咤樂壇流行榜頒獎典禮 | 叱咤樂壇作曲人大獎 | 獲獎 |
+| 叱咤樂壇男歌手 | 銅獎 |
+| 叱咤樂壇我最喜愛的男歌手 | 最後五強 |
+| 叱咤樂壇我最喜愛的歌曲大獎 | 〈一人之境〉 | 最後五強 |
+| JOOX TOP MUSIC AWARDS 2020 第四季季選 | TOP聽推介本地歌曲 | 〈隔離 (Studio Live Duet)〉（演唱者：陳凱詠、林家謙） | 第三位 |
+| TOP聽推介本地歌曲 | 〈時光倒流一句話〉 | 第十位 |
+| TOP SING推介K歌 | 〈隔離 (Studio Live Duet)〉（演唱者：陳凱詠、林家謙） | 第三位 |
+| TOP SING推介K歌 | 〈一人之境〉 | 第六位 |
+| 谷撐音樂大獎2020 | 谷撐男歌手 | 金獎 |
+| 谷撐十大金曲 | 〈一人之境〉 | 第一位 |
+| 谷撐十大金曲 | 〈拼命無恙〉 | 第八位 |
+| 第四十三屆十大中文金曲 | 十大中文金曲 | 〈一人之境〉 | 獲獎 |
+| 2020年度勁歌金曲頒獎典禮 | 最佳唱作歌手 | 金獎 |
+| 最佳原創歌曲 | 〈一人之境〉 | 金獎 |
+| 加拿大至HIT中文歌曲排行榜2020年度總選 | 至HIT推崇唱作人 | 獲獎 |
+| 2020年度JOOX TOP聽推介頒獎禮 | 年度TOP聽推介本地歌曲 | 〈一人之境〉 | 第五位 |
+| 年度TOP SING推介K歌 | 〈一人之境〉 | 第二位 |
+| 年度TOP聽編輯推介唱作人 | 獲獎 |
+| Yahoo!搜尋人氣大獎2020 | 本地唱作歌手 | 獲獎 |
+| 人氣合唱歌曲 | 〈隔離 (Studio Live Duet)〉（演唱者：陳凱詠、林家謙） | 獲獎 |
+| 香港樂評選2020 | 年度旋律 | 〈一人之境〉 | 獲獎 |
+| 年度男歌手 | 提名 |
+| 2021 | Chill Club 推介榜年度推介20/21 | Chill Club年度十大歌曲 | 〈一人之境〉 | 獲獎 |
+| Chill Club年度作曲人 | 獲獎 |
+| Chill Club年度編曲人 | 獲獎 |
+| Chill Club年度唱作歌手 | 獲獎 |
+| Chill Club年度男歌手 | 金獎 |
+| Chill Club年度之歌 | 〈一人之境〉 | 獲獎 |
+| 第三屆KKBOX香港風雲榜 | 年度風雲歌手 | 獲獎 |
+| 第一屆PMA音樂獎 | 年度粵語音樂專輯 | 《Major in Minor》 | 獲獎 |
+| 年度十大非華語歌曲 | 〈時光倒流一句話〉 | 獲獎 |
+| 新城勁爆頒獎禮2021 | 勁爆唱作人 | 獲獎 |
+| 勁爆歌曲 | 〈時光倒流一句話〉 | 獲獎 |
+| 2021年度叱咤樂壇流行榜頒獎典禮 | 專業推介叱咤十大 | 〈神奇的糊塗魔藥〉 | 第五位 |
+| 叱咤樂壇作曲人大獎 | 獲獎 |
+| 叱咤樂壇編曲人大獎 | 獲獎 |
+| 叱咤樂壇唱作人 | 金獎 |
+| 叱咤樂壇男歌手 | 銀獎 |
+| 2021年度JOOX TOP聽推介全年榜 | 年度TOP聽推介本地歌曲 | 〈神奇的糊塗魔藥〉 | 第七位 |
+| 編輯推介唱作人 | 獲獎 |
+| 2022 | Chill Club 推介榜年度推介21/22 | Chill Club年度十大歌曲 | 〈神奇的糊塗魔藥〉 | 第九位 |
+| Chill Club年度唱作歌手 | 金獎 |
+| Chill Club年度男歌手 | 銅獎 |
+| 第四屆KKBOX香港風雲榜 | 年度風雲歌手 | 獲獎 |
+| 第20屆CASH金帆音樂獎 | CASH最佳歌曲大獎 | 〈某種老朋友〉 | 提名 |
+| 最佳旋律 | 〈風的形狀〉（演唱者：岑寧兒） | 獲獎 |
+| 最佳男歌手演繹 | 〈某種老朋友〉 | 提名 |
+| Yahoo! 搜尋人氣大獎2022 | 十大人氣歌曲 | 〈某種老朋友〉 | 獲獎 |
+| 新城勁爆頒獎禮2022 | 勁爆歌曲 | 〈某種老朋友〉 | 獲獎 |
+| 勁爆男歌手 | 獲獎 |
+| 2022年度叱咤樂壇流行榜頒獎典禮 | 叱咤樂壇至尊歌曲大獎 | 〈邊一個發明了ENCORE〉（主唱） | 獲獎 |
+| 叱咤樂壇至尊歌曲大獎 | 〈邊一個發明了ENCORE〉（作曲） | 獲獎 |
+| 叱咤樂壇至尊歌曲大獎 | 〈邊一個發明了ENCORE〉（編曲） | 獲獎 |
+| 叱咤樂壇至尊歌曲大獎 | 〈邊一個發明了ENCORE〉（監製） | 獲獎 |
+| 叱咤樂壇唱作人 | 金獎 |
+| 叱咤樂壇至尊唱片大獎 | 《 MEMENTO》（主唱） | 獲獎 |
+| 叱咤樂壇至尊唱片大獎 | 《 MEMENTO》（監製） | 獲獎 |
+| 叱咤樂壇男歌手 | 金獎 |
+| 加拿大至Hit中文歌曲排行榜2022全國總選 | 至HIT推崇唱作人 | 獲獎 |
+| 2023 | Chill Club 推介榜年度推介22/23 | Chill Club年度唱作歌手 | 金獎 |
+| 第34屆金曲獎 | 最佳作詞人獎 | 林夕〈某種老朋友〉 | 提名 |
+| 第五屆KKBOX香港風雲榜 | 年度風雲歌手 | 獲獎 |
+| 第21屆CASH金帆音樂獎 | 2022 CASH最廣泛演出金帆獎 - 粤語流行作品 | 〈神奇的糊塗魔藥〉（作曲、作詞：林家謙） | 獲獎 |
+| 最佳旋律 | 〈邊一個發明了ENCORE〉 | 獲獎 |
+| 新城勁爆頒獎禮2023 | 勁爆歌曲 | 〈萬一你是個好人〉 | 獲獎 |
+| 勁爆男歌手 | 獲獎 |
+| 2023年度叱咤樂壇流行榜頒獎典禮 | 叱咤樂壇唱作人 | 金獎 |
+| 叱咤樂壇作曲人大獎 | 獲獎 |
+| 叱咤樂壇男歌手 | 金獎 |
+| 2024 | 第六屆KKBOX香港風雲榜 | 年度風雲歌手 | 獲獎 |
+| Chill Club 推介榜年度推介23/24 | Chill Club年度唱作歌手 | 獲獎 |
+| 第35屆金曲獎 | 最佳單曲製作人獎 | 陳奕迅、林家謙〈社交恐懼癌〉（演唱者：陳奕迅） | 提名 |
+| 新城勁爆頒獎禮2024 | 勁爆男歌手 | 金獎 |
+| 勁爆年度專輯 | 〈ISFP〉 | 獲獎 |
+| 2024年度叱咤樂壇流行榜頒獎典禮 | 叱咤樂壇作曲人大獎 | 獲獎 |
+| 叱咤樂壇男歌手 | 銅獎 |
+| 叱咤樂壇唱作人 | 銅獎 |
+| 2025 | Chill Club 推介榜年度推介24/25 | Chill Club年度唱作歌手 | 金獎 |
+| Chill Club 歌手推介歌曲大獎 | 〈普渡眾生〉 | 獲獎 |
+| 第43屆香港電影金像獎 | 最佳原創電影歌曲 | 〈普渡眾生〉《破·地獄》 | 獲獎 |
+| 第七屆KKBOX香港風雲榜 | 年度風雲歌手 | 獲獎 |
+| 第三屆浪潮音樂大賞 | 最佳粵語專輯 | 《 ISFP》 | 獲獎 |
+| 2025 Hito流行音樂獎 | Hito作曲人 | 〈第幾位前任〉 | 獲獎 |
+| 第36屆金曲獎 | 年度專輯獎 | 林家謙《隱形色》 | 提名 |
+| 最佳華語專輯獎 | 提名 |
+| 最佳專輯製作人獎 | 提名 |
+| 最佳華語男歌手獎 | 提名 |
+| 最佳作曲人獎 | 林家謙〈有色眼鏡〉 | 提名 |
+| 新城勁爆頒獎禮2025 | 勁爆唱作人 | 金獎 |
+| 十大勁爆歌曲 | 〈四月物語〉 | 獲獎 |
+| 勁爆年度歌手 | 獲獎 |
+| 2025年度叱咤樂壇流行榜頒獎典禮 | 叱咤樂壇作曲人大獎 | 獲獎 |
+| 叱咤樂壇唱作人 | 金獎 |
+| 2026 | 第四十七屆十大中文金曲 | 優秀流行歌手大獎 | 獲獎 |
+| 十大中文金曲獎 | 〈四月物語〉 | 獲獎 |
+| CASH最佳創作歌手獎 | 金獎 |
+| Chill Club 推介榜年度推介25/26 | Chill Club年度十大歌曲 | 〈四月物語〉 | 第二位 |
+| Chill Club年度唱作歌手 | 銅獎 |
+| Chill Club年度作曲人 | 獲獎 |
+
+## 参考文献
+
+1. . 商業電台. 2019-12-03 [2022-01-19]. （原始内容存档于2022-01-19）.
+2. .香港蘋果日報. 2021-01-15 [2021-01-30]. （原始内容存档于2021-04-26）.
+3. . 樂手巢. [2021-02-02]. （原始内容存档于2021-02-07）.
+4. 唱作人林家謙一支公演繹流行音樂新可能
+5. .明報周刊. 2019-03-22 [2019-05-21]. （原始内容存档于2020-09-26） （中文）.
+6. .香港01. 2020-09-22 [2021-09-09]. （原始内容存档于2021-04-26）.
+7. 邱愛霖.. 香港01. 2022-06-27 [2022-07-11]. （原始内容存档于2022-08-19） （中文（香港））.
+8. am730.. am730. [2022-07-11]. （原始内容存档于2022-07-16） （中文（香港））.
+9. 邱愛霖.. 香港01. 2022-08-22 [2022-08-28] （中文（香港））.
+10. . Harper's BAZAAR. [2025-11-11]. （原始内容存档于2022-12-05） （中文（香港））.
+11. 蘇國豪.. 香港01. 2025-12-27 [2025-12-29] （中文（香港））.
+12. . 叱咤咤. 2024-10-22 [2024-11-09]. （原始内容存档于2024-12-16）.
+13. 龍柏安.. 中央社 CNA. 2025-04-25 [2025-08-24]. （原始内容存档于2025-05-15） （中文（臺灣））.
+14. . Billboard. 2022-12-21 [2024-03-08]. （原始内容存档于2022-12-20） （美国英语）.
+15. . Billboard. 2022-03-02 [2024-07-15]. （原始内容存档于2022-03-01） （美国英语）.
+16. . Billboard. 2023-05-10 [2024-07-15]. （原始内容存档于2023-05-14） （美国英语）.
+17. . my903.com. 2024-08-17 [2025-06-21]. （原始内容存档于2025-06-21） （中文（香港））.
+18. . my903.com. 2024-11-30 [2025-06-05]. （原始内容存档于2025-06-05） （中文（香港））.
+19. . 新城音樂統籌委員會. 2025-05-31 [2025-05-31]. （原始内容存档于2025-05-31） （中文（繁體））.
+20. . MyTV SUPER Instagram專頁. 2025-07-13 [2025-07-13]. （原始内容存档于2025-07-13） （中文（香港））.
+21. . ViuTV Facebook專頁. 2025-05-18 [2025-05-30]. （原始内容存档于2025-05-30） （中文（香港））.
+22. . my903.com. 2025-07-02 [2025-07-04]. （原始内容存档于2025-07-04） （中文（香港））.
+23. . my903.com. 2025-09-13 [2025-09-13]. （原始内容存档于2025-09-13） （中文（香港））.
+24. . 香港電台. 2025-08-23 [2025-08-23]. （原始内容存档于2025-08-23） （中文（香港））.
+25. . 新城知訊台. 2025-08-23 [2025-08-23]. （原始内容存档于2025-08-23） （中文（繁體））.
+26. . ViuTV Facebook專頁. 2025-08-11 [2025-08-12]. （原始内容存档于2025-08-12） （中文（香港））.
+27. . my903.com. 2025-10-10 [2025-10-10]. （原始内容存档于2025-10-10） （中文（香港））.
+28. . my903.com. 2025-11-01 [2025-11-01]. （原始内容存档于2025-11-01） （中文（香港））.
+29. . 香港電台. 2025-12-27 [2025-12-27]. （原始内容存档于2025-12-27） （中文（香港））.
+30. . 新城知訊台. 2025-12-06 [2025-12-06]. （原始内容存档于2025-12-06） （中文（繁體））.
+31. . MyTV SUPER Instagram專頁. 2025-11-16 [2025-11-18]. （原始内容存档于2025-11-18） （中文（香港））.
+32. . my903.com. 2025-12-29 [2025-12-31]. （原始内容存档于2025-12-31） （中文（香港））.
+33. . my903.com. 2026-02-07 [2026-02-07]. （原始内容存档于2026-02-07） （中文（香港））.
+34. . 香港電台. 2026-02-07 [2026-02-07]. （原始内容存档于2026-02-07） （中文（香港））.
+35. . 新城知訊台. 2026-02-14 [2026-02-14]. （原始内容存档于2026-02-14） （中文（繁體））.
+36. . TVB綜藝Youtube頻道. 2026-02-22 [2026-02-24]. （原始内容存档于2026-02-24） （中文（香港））.
+37. . ViuTV Instagram專頁. 2026-03-01 [2026-03-04]. （原始内容存档于2026-03-04） （中文（香港））.
+38. . my903.com. 2026-05-29 [2026-05-29]. （原始内容存档于2026-05-29） （中文（香港））.
+39. . my903.com. 2026-06-06 [2026-06-06]. （原始内容存档于2026-06-06） （中文（香港））.
+40. . YouTube. KKBOXHK. [2021-02-02]. （原始内容存档于2024-12-16）.
+41. . YouTube. 商業電台 Hong Kong Toolbar. [2021-02-02]. （原始内容存档于2021-01-04）.
+42. . YouTube. Youtube. [2022-08-22]. （原始内容存档于2022-08-22）.
+43. . YouTube. [2020-09-05]. （原始内容存档于2021-01-20）.
+44. . YouTube. [2020-06-05]. （原始内容存档于2024-12-16）.
+45. KKBOXHK.. YouTube. [2021-02-21]. （原始内容存档于2020-08-12）.
+46. . 東網. [2021-02-21]. （原始内容存档于2024-12-16）.
+47. am730.. am730. 2021-01-17 [2024-03-01]. （原始内容存档于2024-03-01） （中文（香港））.
+48. . 獨立媒體. 2022-08-29 [2024-03-01]. （原始内容存档于2023-01-15）.
+49. . KKBOX. 2022-07-26 [2024-03-01]. （原始内容存档于2024-03-03） （中文（香港））.
+50. . [2021-03-12]. （原始内容存档于2020-06-27）.
+51. . [2021-03-11]. （原始内容存档于2020-06-28）.
+52. . [2021-01-02]. （原始内容存档于2020-11-27）.
+53. . [2021-03-11]. （原始内容存档于2021-10-26）.
+
+## 外部連結
+    </search-result>
+</web-search-results>
+
+Reminder: Your final response MUST be ONLY the complete HTML artifact. No extra text, no explanations.

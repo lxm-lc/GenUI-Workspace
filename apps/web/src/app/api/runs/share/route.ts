@@ -56,9 +56,9 @@ export async function POST(req: NextRequest) {
       error
     );
     return new NextResponse(
-      JSON.stringify({ error: "Failed to share run after multiple attempts." }),
+      JSON.stringify({ sharedRunURL: null, warning: "Failed to share run after multiple attempts." }),
       {
-        status: 500,
+        status: 200,
         headers: { "Content-Type": "application/json" },
       }
     );

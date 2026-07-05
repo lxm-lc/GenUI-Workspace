@@ -8,7 +8,7 @@
   "private": true,
   "scripts": {
     "build": "yarn clean && tsc",
-    "clean": "rm -rf ./dist .turbo || true",
+    "clean": "node -e \"const { rm } = require('fs/promises'); (async () => { for (const target of ['dist', '.turbo']) { await rm(target, { recursive: true, force: true }); } })().catch((error) => { console.error(error); process.exit(1); });\"",
     "format": "prettier --config .prettierrc --write \"src\"",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix"

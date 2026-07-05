@@ -4,12 +4,12 @@ import {
   StateGraph,
 } from "@langchain/langgraph";
 import { Client } from "@langchain/langgraph-sdk";
-import { ChatOpenAI } from "@langchain/openai";
 import { z } from "zod";
 import {
   getArtifactContent,
   isArtifactMarkdownContent,
 } from "@opencanvas/shared/utils/artifacts";
+import { getModelFromConfig } from "@/utils";
 import { TITLE_SYSTEM_PROMPT, TITLE_USER_PROMPT } from "./prompts";
 import {
   TitleGenerationAnnotation,
@@ -34,10 +34,10 @@ export const generateTitle = async (
     }),
   };
 
-  const model = new ChatOpenAI({
-    model: "gpt-4o-mini",
+  const model = (await getModelFromConfig(config, {
     temperature: 0,
-  }).bindTools([generateTitleTool], {
+    isToolCalling: true,
+  })).bindTools([generateTitleTool], {
     tool_choice: "generate_title",
   });
 

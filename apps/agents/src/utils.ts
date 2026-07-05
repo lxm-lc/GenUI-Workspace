@@ -11,7 +11,7 @@ import {
 } from "@opencanvas/shared/types";
 import { BaseStore, LangGraphRunnableConfig } from "@langchain/langgraph";
 import { initChatModel } from "langchain/chat_models/universal";
-import pdfParse from "pdf-parse";
+import { createRequire } from "node:module";
 import {
   AIMessage,
   BaseMessage,
@@ -26,6 +26,23 @@ import {
 import {
   TEMPERATURE_EXCLUDED_MODELS,
 } from "@opencanvas/shared/models";
+
+type PdfParseFn = (
+  dataBuffer: Buffer,
+  options?: Record<string, unknown>
+) => Promise<{ text: string }>;
+
+const require = createRequire(import.meta.url);
+let pdfParsePromise: Promise<PdfParseFn> | undefined;
+
+async function getPdfParse(): Promise<PdfParseFn> {
+  if (!pdfParsePromise) {
+    pdfParsePromise = Promise.resolve(
+      require("pdf-parse/lib/pdf-parse.js") as PdfParseFn
+    );
+  }
+  return pdfParsePromise;
+}
 
 export const formatReflections = (
   reflections: Reflections,
@@ -193,6 +210,27 @@ export const getModelConfig = (
 
   const modelConfig = config.configurable?.modelConfig as CustomModelConfig;
 
+  const getFirstEnvVar = (...names: string[]) => {
+    for (const name of names) {
+      const value = process.env[name];
+      if (value) {
+        return value;
+      }
+    }
+    return undefined;
+  };
+
+  const openAIBaseUrl = getFirstEnvVar(
+    "OPENAI_BASE_URL",
+    "OPENAI_API_BASE",
+    "OPENAI_API_BASE_URL"
+  );
+  const googleBaseUrl = getFirstEnvVar(
+    "GOOGLE_BASE_URL",
+    "GOOGLE_API_BASE_URL",
+    "GEMINI_BASE_URL"
+  );
+
   if (customModelName.startsWith("azure/")) {
     let actualModelName = customModelName.replace("azure/", "");
     if (extra?.isToolCalling && actualModelName.includes("o1")) {
@@ -235,6 +273,7 @@ export const getModelConfig = (
       modelName: actualModelName,
       modelProvider: "openai",
       apiKey: process.env.OPENAI_API_KEY,
+      ...(openAIBaseUrl ? { baseUrl: openAIBaseUrl } : {}),
     };
   }
 
@@ -298,6 +337,7 @@ export const getModelConfig = (
       modelName: actualModelName,
       modelProvider: "google-genai",
       apiKey: process.env.GOOGLE_API_KEY,
+      ...(googleBaseUrl ? { baseUrl: googleBaseUrl } : {}),
     };
   }
 
@@ -312,6 +352,7 @@ export const getModelConfig = (
       modelName: actualModelName,
       modelProvider: "google-genai",
       apiKey: process.env.GOOGLE_API_KEY,
+      ...(googleBaseUrl ? { baseUrl: googleBaseUrl } : {}),
     };
   }
 
@@ -453,6 +494,7 @@ export async function convertPDFToText(base64PDF: string) {
     const pdfBuffer = Buffer.from(cleanedBase64, "base64");
 
     // Parse PDF
+    const pdfParse = await getPdfParse();
     const data = await pdfParse(pdfBuffer);
 
     // Get text content

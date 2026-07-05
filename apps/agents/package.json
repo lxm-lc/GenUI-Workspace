@@ -13,13 +13,13 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "dev": "yarn langgraphjs dev --port 54367 --config ../../langgraph.json --no-browser",
+    "dev": "node ../../scripts/run-langgraph-dev.mjs",
     "build": "yarn clean && tsc",
-    "clean": "rm -rf ./dist .turbo || true",
+    "clean": "node -e \"const { rm } = require('fs/promises'); (async () => { for (const target of ['dist', '.turbo']) { await rm(target, { recursive: true, force: true }); } })().catch((error) => { console.error(error); process.exit(1); });\"",
     "format": "prettier --config .prettierrc --write \"src\"",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
-    "postinstall": "yarn turbo build"
+    "postinstall": "node -e \"const fs=require('fs'); const path=require('path'); const {spawnSync}=require('child_process'); let root=process.env.INIT_CWD||process.cwd(); while (true) { const pkg=path.join(root,'package.json'); if (fs.existsSync(pkg)) { try { if (JSON.parse(fs.readFileSync(pkg,'utf8')).packageManager) break; } catch {} } const parent=path.dirname(root); if (parent===root) throw new Error('Could not find repository root'); root=parent; } const turbo=path.join(root,'node_modules','turbo','bin','turbo'); const result=spawnSync(process.execPath,[turbo,'build'],{cwd:root,stdio:'inherit'}); process.exit(result.status ?? 1);\""
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "^0.12.15",

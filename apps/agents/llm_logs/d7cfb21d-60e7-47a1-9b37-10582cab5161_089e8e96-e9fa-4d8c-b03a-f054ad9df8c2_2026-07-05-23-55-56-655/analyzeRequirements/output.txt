@@ -1,0 +1,94 @@
+{
+  "mainGoal": "Create an interactive Chinese educational webpage that introduces Hong Kong post-historical music with accurate artist profiles, representative works, and era context, while helping users explore lyricists, composers, and singers through a visually rich and engaging interface.",
+  "keyFeatures": [
+    "Era overview that defines Hong Kong post-historical music and distinguishes it from earlier generations",
+    "Curated artist sections for lyricists, composers, and singers",
+    "At least 5 lyricists, 5 composers, and 8 singers with 3 verified works each",
+    "Wikipedia links for notable figures",
+    "Avatar support using the first available Wikipedia image or a safe placeholder",
+    "Style notes or critical feedback for lyricists and composers",
+    "Filter and browse by role, generation, and popularity",
+    "Clickable artist cards with expandable detail panels",
+    "Works showcase with song lists and cross-references",
+    "Immersive visual design inspired by post-historical Hong Kong music aesthetics"
+  ],
+  "technicalRequirements": [
+    "Clickable artist cards, category tabs, and era filter controls",
+    "Expandable work lists with verified titles and source-linked references",
+    "Hover and tap states for artist previews and work highlights",
+    "Smooth section reveal animations and timeline transitions",
+    "Avatar loading with fallback placeholder handling",
+    "Wikipedia link-outs in a new tab with clear external-link cues",
+    "Content validation layer to prevent fabricated entries",
+    "Search and filter tools for role, decade, and style",
+    "Responsive interaction model for mobile and desktop",
+    "Subtle motion effects that reinforce browsing and discovery"
+  ],
+  "preferences": [
+    "Use strong visual hierarchy with the era definition and featured artists at the top",
+    "Adopt a dark, elegant palette with neon accents and Hong Kong nightlife-inspired tones",
+    "Use clean Chinese typography with bold headings and readable body text",
+    "Organize content in card grids and layered panels for quick scanning",
+    "Use motion sparingly for section transitions, card expansion, and emphasis",
+    "Show clear feedback for selection, loading, and external navigation",
+    "Keep the interface premium, atmospheric, and content-first"
+  ],
+  "considerations": [
+    "Accuracy is critical; only include verified artists and works",
+    "Do not fabricate biographies, credits, or image sources",
+    "Use reliable public sources, preferably Wikipedia and linked references",
+    "Support modern browsers on desktop and mobile",
+    "Ensure good performance with lazy-loaded avatars and compact cards",
+    "Provide accessible contrast, keyboard navigation, and readable text sizes",
+    "Use safe fallback behavior when images or data are missing",
+    "Design for scalable content expansion as more artists are added"
+  ],
+  "uiComponents": [
+    "Top navigation with era summary, artists, works, and references",
+    "Hero section with introductory definition and featured artists",
+    "Role-based tabs for lyricists, composers, and singers",
+    "Artist grid cards with avatar, name, era label, and link icon",
+    "Detail drawer or modal for biography, style notes, and works",
+    "Works list component with three or more verified songs per artist",
+    "Source and reference panel for Wikipedia and supporting links",
+    "Search bar and filter chips for fast browsing",
+    "Placeholder avatar component for missing images",
+    "Tooltip or note component for style comments and feedback"
+  ],
+  "interactions": [
+    "User opens the page and reads a concise explanation of post-historical Hong Kong music",
+    "User switches between lyricist, composer, and singer tabs to browse categories",
+    "User clicks an artist card to open detailed information and verified works",
+    "User follows Wikipedia links for deeper reference",
+    "User hovers or taps to preview style notes and related artists",
+    "System highlights selected cards and animates panel transitions",
+    "If a work or image is unavailable, the interface shows a clear fallback instead of guessing",
+    "User can filter by role or search by name to reduce browsing effort",
+    "Success is confirmed through smooth content loading and visible active states"
+  ],
+  "dataVisualization": [
+    "Primary data types include artist profiles, role categories, representative works, and era groupings",
+    "Visualization goal is to help users quickly understand who belongs to the era and how they relate",
+    "Use a timeline or grouped roster to show generational context",
+    "Use relationship chips or linked tags to connect artists to works and collaborators",
+    "Allow interaction through filtering, sorting, and opening individual artist details",
+    "Update content dynamically when filters change or new artist data is loaded"
+  ],
+  "responsiveLayouts": [
+    "Desktop layout should use a multi-column grid with persistent filters and side detail panels",
+    "Mobile layout should prioritize the hero summary, then stacked artist cards and accordion details",
+    "Tablet layout should balance grid browsing with roomy readable panels",
+    "Progressive enhancement should keep core text and links usable without advanced effects",
+    "Prioritize era definition, verified artist lists, and works before decorative content"
+  ],
+  "accessibilityFeatures": [
+    "Full keyboard navigation for tabs, cards, filters, and links",
+    "Semantic headings and grouped sections for screen reader clarity",
+    "Alt text or fallback labels for all avatars",
+    "High-contrast color choices and non-color status cues",
+    "Focus visible states for all interactive elements",
+    "Descriptive link text for Wikipedia and external resources",
+    "Readable Chinese text sizing and line spacing",
+    "ARIA labels for dialogs, filters, and expandable artist panels"
+  ]
+}

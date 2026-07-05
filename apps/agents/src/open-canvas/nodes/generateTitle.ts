@@ -24,6 +24,8 @@ export const generateTitleNode = async (
     const titleConfig = {
       configurable: {
         open_canvas_thread_id: config.configurable?.thread_id,
+        customModelName: config.configurable?.customModelName,
+        modelConfig: config.configurable?.modelConfig,
       },
     };
 

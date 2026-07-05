@@ -3,7 +3,10 @@ import { z } from "zod";
 
 export const OPTIONALLY_UPDATE_ARTIFACT_META_SCHEMA = z
   .object({
-    type: z.enum(["text"]).describe("The type of the artifact content."),
+    type: z
+      .enum(["text"])
+      .default("text")
+      .describe("The type of the artifact content."),
     title: z
       .string()
       .optional()
@@ -17,6 +20,7 @@ export const OPTIONALLY_UPDATE_ARTIFACT_META_SCHEMA = z
           ...string[],
         ]
       )
+      .default("other")
       .describe(
         "The language of the code artifact. This should be populated with the programming language if the user is requesting code to be written, or 'other', in all other cases."
       ),

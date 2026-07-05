@@ -1,0 +1,1194 @@
+{
+  "description": "一个中文互动网页，系统介绍香港后时代音乐的代表词人、作曲人和歌手，强调可核查资料、维基百科跳转、风格/评价摘要与港乐审美。页面包含时代定义、分类浏览、搜索提示、筛选、人物总览、详情抽屉、作品列表、来源说明、统计概览、空状态与错误状态，并适配桌面/平板/手机。",
+  "metadata": {
+    "title": "香港后时代音乐人物总览"
+  },
+  "states": [
+    {
+      "name": "activeCategory",
+      "initialValue": "\"overview\"",
+      "description": "当前浏览分类：overview、lyricists、composers、singers。"
+    },
+    {
+      "name": "searchQuery",
+      "initialValue": "\"\"",
+      "description": "中文搜索输入内容，可用于按人物名、作品名或关键词检索。"
+    },
+    {
+      "name": "selectedAgeGroup",
+      "initialValue": "\"all\"",
+      "description": "当前按年龄段/世代浏览的筛选值：all、older、middle、young、newGen。"
+    },
+    {
+      "name": "selectedCategoryFilter",
+      "initialValue": "\"all\"",
+      "description": "当前按类别筛选值：all、lyricist、composer、singer。"
+    },
+    {
+      "name": "selectedPersonId",
+      "initialValue": "null",
+      "description": "当前选中的人物ID，null表示未选中。"
+    },
+    {
+      "name": "isDetailDrawerOpen",
+      "initialValue": "false",
+      "description": "控制人物详情抽屉是否展开。"
+    },
+    {
+      "name": "isLoadingContent",
+      "initialValue": "true",
+      "description": "控制页面内容加载中状态。"
+    },
+    {
+      "name": "hasError",
+      "initialValue": "false",
+      "description": "控制错误状态展示。"
+    },
+    {
+      "name": "errorMessage",
+      "initialValue": "\"\"",
+      "description": "错误提示内容，用于显示加载失败、数据异常等说明。"
+    },
+    {
+      "name": "isNoResult",
+      "initialValue": "false",
+      "description": "控制搜索/筛选无结果状态。"
+    },
+    {
+      "name": "highlightedPersonId",
+      "initialValue": "null",
+      "description": "当前被高亮的人物ID，用于联动统计与作品展示。"
+    },
+    {
+      "name": "selectedWorkId",
+      "initialValue": "null",
+      "description": "当前选中的代表作品ID。"
+    },
+    {
+      "name": "showSourceTip",
+      "initialValue": "true",
+      "description": "是否展示来源与引用提示区。"
+    },
+    {
+      "name": "prefersReducedMotion",
+      "initialValue": "false",
+      "description": "是否启用减少动效模式，用于低性能设备或无障碍设置。"
+    },
+    {
+      "name": "viewportMode",
+      "initialValue": "\"desktop\"",
+      "description": "响应式布局模式：desktop、tablet、mobile。"
+    },
+    {
+      "name": "toastMessage",
+      "initialValue": "\"\"",
+      "description": "轻量确认反馈消息，例如“已定位到人物”或“已复制维基链接提示”。"
+    }
+  ],
+  "elements": [
+    {
+      "id": "appShell",
+      "elementType": "div",
+      "functionality": "应用根容器，承载全站港乐主题、响应式布局与全局状态。"
+    },
+    {
+      "id": "topNav",
+      "parentId": "appShell",
+      "elementType": "header",
+      "className": [
+        "topNav",
+        "neonBorder",
+        "glassPanel"
+      ],
+      "functionality": "顶部导航栏，包含站点标题、快速跳转与返回顶部入口，强调高对比与黑胶霓虹风格。"
+    },
+    {
+      "id": "siteTitle",
+      "parentId": "topNav",
+      "elementType": "h1",
+      "content": "香港后时代音乐人物总览",
+      "className": [
+        "siteTitle",
+        "headlineGlow"
+      ],
+      "functionality": "页面主标题，强调后港乐时代人物与作品浏览。"
+    },
+    {
+      "id": "navQuickLinks",
+      "parentId": "topNav",
+      "elementType": "nav",
+      "functionality": "快速导航区域，便于在总览、词人、作曲人、歌手之间切换。"
+    },
+    {
+      "id": "navOverviewLink",
+      "parentId": "navQuickLinks",
+      "elementType": "button",
+      "content": "总览",
+      "functionality": "切换至总览视图。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "将当前分类切换为总览，并保留搜索与筛选状态。",
+          "affects": [
+            {
+              "target": "activeCategory",
+              "action": "updateState",
+              "details": "\"overview\""
+            },
+            {
+              "target": "selectedPersonId",
+              "action": "updateState",
+              "details": "null"
+            },
+            {
+              "target": "isDetailDrawerOpen",
+              "action": "updateState",
+              "details": "false"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "navLyricistsLink",
+      "parentId": "navQuickLinks",
+      "elementType": "button",
+      "content": "词人",
+      "functionality": "切换至词人专题浏览。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "将当前分类切换为词人视图，保留现有搜索与筛选状态并刷新结果。",
+          "affects": [
+            {
+              "target": "activeCategory",
+              "action": "updateState",
+              "details": "\"lyricists\""
+            },
+            {
+              "target": "selectedCategoryFilter",
+              "action": "updateState",
+              "details": "\"lyricist\""
+            },
+            {
+              "target": "isNoResult",
+              "action": "updateState",
+              "details": "false"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "navComposersLink",
+      "parentId": "navQuickLinks",
+      "elementType": "button",
+      "content": "作曲人",
+      "functionality": "切换至作曲人专题浏览。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "将当前分类切换为作曲人视图，保留现有搜索与筛选状态并刷新结果。",
+          "affects": [
+            {
+              "target": "activeCategory",
+              "action": "updateState",
+              "details": "\"composers\""
+            },
+            {
+              "target": "selectedCategoryFilter",
+              "action": "updateState",
+              "details": "\"composer\""
+            },
+            {
+              "target": "isNoResult",
+              "action": "updateState",
+              "details": "false"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "navSingersLink",
+      "parentId": "navQuickLinks",
+      "elementType": "button",
+      "content": "歌手",
+      "functionality": "切换至歌手专题浏览。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "将当前分类切换为歌手视图，保留现有搜索与筛选状态并刷新结果。",
+          "affects": [
+            {
+              "target": "activeCategory",
+              "action": "updateState",
+              "details": "\"singers\""
+            },
+            {
+              "target": "selectedCategoryFilter",
+              "action": "updateState",
+              "details": "\"singer\""
+            },
+            {
+              "target": "isNoResult",
+              "action": "updateState",
+              "details": "false"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "returnTopButton",
+      "parentId": "topNav",
+      "elementType": "button",
+      "content": "返回顶部",
+      "functionality": "点击后平滑返回页面顶部。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "触发平滑滚动回到页面顶部，方便重新查看时代定义与分类入口。",
+          "affects": [
+            {
+              "target": "appShell",
+              "action": "triggerAnimation",
+              "details": "scrollToTopSmooth"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "heroDefinitionPanel",
+      "parentId": "appShell",
+      "elementType": "section",
+      "className": [
+        "heroPanel",
+        "vinylTexture",
+        "glassPanel"
+      ],
+      "functionality": "时代定义说明区，先解释后港乐时代范围与筛选口径，确保用户理解本页内容边界。"
+    },
+    {
+      "id": "heroDefinitionTitle",
+      "parentId": "heroDefinitionPanel",
+      "elementType": "h2",
+      "content": "什么是香港后时代音乐？",
+      "functionality": "定义标题。"
+    },
+    {
+      "id": "heroDefinitionText",
+      "parentId": "heroDefinitionPanel",
+      "elementType": "p",
+      "content": "本页聚焦以林夕、黄伟文等词人，以及陈奕迅、谢安琪、林家谦等歌手为代表的香港后时代音乐人物；不收录更早时代人物。所有条目尽量以可核查公开资料与维基百科为依据，并标注来源提示。",
+      "functionality": "时代范围说明，强调资料准确性、可核查性与排除早期不符人物。"
+    },
+    {
+      "id": "heroTagRow",
+      "parentId": "heroDefinitionPanel",
+      "elementType": "div",
+      "functionality": "标签行，展示黑胶、霓虹、舞台灯光、歌词纸张等视觉关键词。"
+    },
+    {
+      "id": "heroTagVinyl",
+      "parentId": "heroTagRow",
+      "elementType": "span",
+      "content": "黑胶质感",
+      "functionality": "装饰标签。"
+    },
+    {
+      "id": "heroTagNeon",
+      "parentId": "heroTagRow",
+      "elementType": "span",
+      "content": "霓虹灯光",
+      "functionality": "装饰标签。"
+    },
+    {
+      "id": "heroTagLyrics",
+      "parentId": "heroTagRow",
+      "elementType": "span",
+      "content": "歌词纸张",
+      "functionality": "装饰标签。"
+    },
+    {
+      "id": "heroTagStage",
+      "parentId": "heroTagRow",
+      "elementType": "span",
+      "content": "舞台氛围",
+      "functionality": "装饰标签。"
+    },
+    {
+      "id": "mainContent",
+      "parentId": "appShell",
+      "elementType": "main",
+      "className": [
+        "mainGrid",
+        "responsiveLayout"
+      ],
+      "functionality": "主内容区域，桌面端双栏，平板端上下布局，手机端单列并在底部保留分类切换。"
+    },
+    {
+      "id": "sidebarPanel",
+      "parentId": "mainContent",
+      "elementType": "aside",
+      "className": [
+        "sidebar",
+        "glassPanel"
+      ],
+      "functionality": "左侧筛选与统计面板，桌面端固定展示，平板/手机端可折叠。"
+    },
+    {
+      "id": "searchSection",
+      "parentId": "sidebarPanel",
+      "elementType": "section",
+      "functionality": "中文搜索区域，支持人物名、作品名与关键词联想。"
+    },
+    {
+      "id": "searchLabel",
+      "parentId": "searchSection",
+      "elementType": "label",
+      "content": "中文搜索",
+      "functionality": "搜索框标签。"
+    },
+    {
+      "id": "searchInput",
+      "parentId": "searchSection",
+      "elementType": "input",
+      "functionality": "中文搜索输入框，优先按中文检索，提升准确性。",
+      "attributes": {
+        "type": "search",
+        "placeholder": "输入人物名或作品名，例如：林夕、青花、陈奕迅"
+      },
+      "events": [
+        {
+          "type": "onInput",
+          "handlerDescription": "更新搜索词并即时触发联想、过滤列表与统计概览。",
+          "affects": [
+            {
+              "target": "searchQuery",
+              "action": "updateState",
+              "details": "event.target.value"
+            },
+            {
+              "target": "isNoResult",
+              "action": "updateState",
+              "details": "false"
+            },
+            {
+              "target": "selectedPersonId",
+              "action": "updateState",
+              "details": "null"
+            }
+          ]
+        },
+        {
+          "type": "onKeyDown",
+          "handlerDescription": "支持回车确认搜索，若有唯一匹配则高亮并展开其详情。",
+          "affects": [
+            {
+              "target": "highlightedPersonId",
+              "action": "updateState",
+              "details": "matchedPersonId"
+            },
+            {
+              "target": "toastMessage",
+              "action": "updateState",
+              "details": "\"已定位到匹配人物\""
+            },
+            {
+              "target": "isDetailDrawerOpen",
+              "action": "updateState",
+              "details": "true"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "focus": {}
+      }
+    },
+    {
+      "id": "searchSuggestionBox",
+      "parentId": "searchSection",
+      "elementType": "div",
+      "functionality": "联想提示列表，根据中文输入实时展示可匹配的人物或作品。"
+    },
+    {
+      "id": "filterSection",
+      "parentId": "sidebarPanel",
+      "elementType": "section",
+      "functionality": "筛选器面板，用于按类别、年代与年龄段浏览。"
+    },
+    {
+      "id": "categoryFilterLabel",
+      "parentId": "filterSection",
+      "elementType": "label",
+      "content": "类别筛选",
+      "functionality": "类别筛选标签。"
+    },
+    {
+      "id": "categoryFilterTabs",
+      "parentId": "filterSection",
+      "elementType": "div",
+      "functionality": "分类切换标签组。"
+    },
+    {
+      "id": "filterAllButton",
+      "parentId": "categoryFilterTabs",
+      "elementType": "button",
+      "content": "全部",
+      "functionality": "显示全部人物。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "将类别筛选重置为全部，保留搜索条件并刷新结果。",
+          "affects": [
+            {
+              "target": "selectedCategoryFilter",
+              "action": "updateState",
+              "details": "\"all\""
+            },
+            {
+              "target": "activeCategory",
+              "action": "updateState",
+              "details": "\"overview\""
+            },
+            {
+              "target": "isNoResult",
+              "action": "updateState",
+              "details": "false"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "filterLyricistButton",
+      "parentId": "categoryFilterTabs",
+      "elementType": "button",
+      "content": "词人",
+      "functionality": "仅显示词人。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "筛选仅显示词人，同时切换至词人专题浏览。",
+          "affects": [
+            {
+              "target": "selectedCategoryFilter",
+              "action": "updateState",
+              "details": "\"lyricist\""
+            },
+            {
+              "target": "activeCategory",
+              "action": "updateState",
+              "details": "\"lyricists\""
+            },
+            {
+              "target": "isNoResult",
+              "action": "updateState",
+              "details": "false"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "filterComposerButton",
+      "parentId": "categoryFilterTabs",
+      "elementType": "button",
+      "content": "作曲人",
+      "functionality": "仅显示作曲人。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "筛选仅显示作曲人，同时切换至作曲人专题浏览。",
+          "affects": [
+            {
+              "target": "selectedCategoryFilter",
+              "action": "updateState",
+              "details": "\"composer\""
+            },
+            {
+              "target": "activeCategory",
+              "action": "updateState",
+              "details": "\"composers\""
+            },
+            {
+              "target": "isNoResult",
+              "action": "updateState",
+              "details": "false"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "filterSingerButton",
+      "parentId": "categoryFilterTabs",
+      "elementType": "button",
+      "content": "歌手",
+      "functionality": "仅显示歌手。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "筛选仅显示歌手，同时切换至歌手专题浏览。",
+          "affects": [
+            {
+              "target": "selectedCategoryFilter",
+              "action": "updateState",
+              "details": "\"singer\""
+            },
+            {
+              "target": "activeCategory",
+              "action": "updateState",
+              "details": "\"singers\""
+            },
+            {
+              "target": "isNoResult",
+              "action": "updateState",
+              "details": "false"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "ageGroupLabel",
+      "parentId": "filterSection",
+      "elementType": "label",
+      "content": "年代/年龄段",
+      "functionality": "年代分组标签。"
+    },
+    {
+      "id": "ageGroupSelect",
+      "parentId": "filterSection",
+      "elementType": "select",
+      "functionality": "按年代与年龄段分组浏览。",
+      "attributes": {
+        "name": "ageGroup"
+      },
+      "events": [
+        {
+          "type": "onChange",
+          "handlerDescription": "更新年龄段筛选并实时刷新人物卡片、统计信息与联动作品。",
+          "affects": [
+            {
+              "target": "selectedAgeGroup",
+              "action": "updateState",
+              "details": "event.target.value"
+            },
+            {
+              "target": "isNoResult",
+              "action": "updateState",
+              "details": "false"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "focus": {}
+      }
+    },
+    {
+      "id": "statsSection",
+      "parentId": "sidebarPanel",
+      "elementType": "section",
+      "functionality": "统计概览区域，展示人物总数、按类别分布、按年代分布与代表作品数量对比。"
+    },
+    {
+      "id": "statsTitle",
+      "parentId": "statsSection",
+      "elementType": "h3",
+      "content": "统计概览",
+      "functionality": "统计标题。"
+    },
+    {
+      "id": "statsSummaryCards",
+      "parentId": "statsSection",
+      "elementType": "div",
+      "functionality": "统计数字卡片集合，随筛选实时变化。"
+    },
+    {
+      "id": "statTotalPeople",
+      "parentId": "statsSummaryCards",
+      "elementType": "div",
+      "content": "人物总数：实时更新",
+      "functionality": "展示当前筛选下的人物数量。"
+    },
+    {
+      "id": "statCategoryDistribution",
+      "parentId": "statsSummaryCards",
+      "elementType": "div",
+      "content": "类别分布：实时更新",
+      "functionality": "展示词人、作曲人、歌手的数量分布。"
+    },
+    {
+      "id": "statAgeDistribution",
+      "parentId": "statsSummaryCards",
+      "elementType": "div",
+      "content": "年代分布：实时更新",
+      "functionality": "展示不同年龄段/世代分布。"
+    },
+    {
+      "id": "statWorksCompare",
+      "parentId": "statsSummaryCards",
+      "elementType": "div",
+      "content": "代表作数量对比：实时更新",
+      "functionality": "展示代表作品数量对比，帮助理解核心人物影响力。"
+    },
+    {
+      "id": "sourceSection",
+      "parentId": "sidebarPanel",
+      "elementType": "section",
+      "functionality": "来源说明与引用提示区，提醒用户优先参考公开可靠来源。"
+    },
+    {
+      "id": "sourceTitle",
+      "parentId": "sourceSection",
+      "elementType": "h3",
+      "content": "来源与校验提示",
+      "functionality": "来源标题。"
+    },
+    {
+      "id": "sourceTipText",
+      "parentId": "sourceSection",
+      "elementType": "p",
+      "content": "请优先核对维基百科与公开资料来源；对缺少确认的信息将明确标示不可用，避免杜撰。",
+      "functionality": "来源提醒，强调准确性与不可臆造。"
+    },
+    {
+      "id": "sourceLinkHint",
+      "parentId": "sourceSection",
+      "elementType": "p",
+      "content": "所有维基百科外链均在新标签页打开，并附带安全属性。",
+      "functionality": "外链安全提示。"
+    },
+    {
+      "id": "contentPanel",
+      "parentId": "mainContent",
+      "elementType": "section",
+      "className": [
+        "contentPanel",
+        "glassPanel"
+      ],
+      "functionality": "右侧内容区，按分类呈现人物卡片网格、详情抽屉与作品联动展示。"
+    },
+    {
+      "id": "contentHeader",
+      "parentId": "contentPanel",
+      "elementType": "div",
+      "functionality": "内容区头部，显示当前分类标题与说明。"
+    },
+    {
+      "id": "contentTitle",
+      "parentId": "contentHeader",
+      "elementType": "h2",
+      "content": "后港乐时代人物总览",
+      "functionality": "当前内容标题，随分类切换变化。"
+    },
+    {
+      "id": "contentSubtitle",
+      "parentId": "contentHeader",
+      "elementType": "p",
+      "content": "先总览，再分类，再详情；点击人物卡片可展开作品、风格与维基百科链接。",
+      "functionality": "内容区说明。"
+    },
+    {
+      "id": "overviewGrid",
+      "parentId": "contentPanel",
+      "elementType": "div",
+      "className": [
+        "cardGrid",
+        "responsiveGrid"
+      ],
+      "functionality": "总览卡片网格，展示词人、作曲人、歌手的入口与精选人物。"
+    },
+    {
+      "id": "lyricistSection",
+      "parentId": "overviewGrid",
+      "elementType": "section",
+      "functionality": "词人专题区块，包含不少于5位词人卡片，且每人至少3部代表作。"
+    },
+    {
+      "id": "composerSection",
+      "parentId": "overviewGrid",
+      "elementType": "section",
+      "functionality": "作曲人专题区块，包含不少于5位作曲人卡片，且每人至少3部代表作。"
+    },
+    {
+      "id": "singerSection",
+      "parentId": "overviewGrid",
+      "elementType": "section",
+      "functionality": "歌手专题区块，包含不少于8位歌手卡片，涵盖不同年龄段/世代，且每人至少3部代表作。"
+    },
+    {
+      "id": "personCardGrid",
+      "parentId": "contentPanel",
+      "elementType": "div",
+      "className": [
+        "personGrid",
+        "cardGrid"
+      ],
+      "functionality": "人物卡片网格，支持点击展开详情、悬停反馈与选中高亮。"
+    },
+    {
+      "id": "noResultState",
+      "parentId": "contentPanel",
+      "elementType": "div",
+      "content": "暂无符合条件的结果。请尝试使用更准确的中文人物名、作品名，或清除筛选条件。",
+      "functionality": "搜索无结果提示区，提供纠错建议与重置按钮。"
+    },
+    {
+      "id": "errorState",
+      "parentId": "contentPanel",
+      "elementType": "div",
+      "content": "内容加载失败，请稍后重试或检查网络连接。",
+      "functionality": "错误提示区，展示加载失败或数据异常信息。"
+    },
+    {
+      "id": "loadingState",
+      "parentId": "contentPanel",
+      "elementType": "div",
+      "content": "正在加载可核查资料与人物内容……",
+      "functionality": "加载中状态提示区，采用克制动效展示内容正在加载。"
+    },
+    {
+      "id": "detailDrawer",
+      "parentId": "appShell",
+      "elementType": "aside",
+      "className": [
+        "detailDrawer",
+        "slidePanel",
+        "glassPanel"
+      ],
+      "functionality": "人物详情抽屉，点击人物卡片后平滑展开，展示简介、作品、风格评价、来源与维基百科按钮。"
+    },
+    {
+      "id": "detailDrawerHeader",
+      "parentId": "detailDrawer",
+      "elementType": "div",
+      "functionality": "详情抽屉头部。"
+    },
+    {
+      "id": "detailPersonName",
+      "parentId": "detailDrawerHeader",
+      "elementType": "h2",
+      "content": "人物姓名",
+      "functionality": "当前选中人物姓名，强调显示。"
+    },
+    {
+      "id": "detailPersonMeta",
+      "parentId": "detailDrawerHeader",
+      "elementType": "p",
+      "content": "类别 / 年龄段 / 活跃信息",
+      "functionality": "人物元信息。"
+    },
+    {
+      "id": "drawerCloseButton",
+      "parentId": "detailDrawerHeader",
+      "elementType": "button",
+      "content": "关闭",
+      "functionality": "关闭详情抽屉。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "关闭人物详情抽屉并清除当前选中人物。",
+          "affects": [
+            {
+              "target": "isDetailDrawerOpen",
+              "action": "updateState",
+              "details": "false"
+            },
+            {
+              "target": "selectedPersonId",
+              "action": "updateState",
+              "details": "null"
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "detailIntroBlock",
+      "parentId": "detailDrawer",
+      "elementType": "section",
+      "functionality": "人物简介区块，展示经核查的简要背景、定位与时代意义。"
+    },
+    {
+      "id": "detailIntroTitle",
+      "parentId": "detailIntroBlock",
+      "elementType": "h3",
+      "content": "简介",
+      "functionality": "简介标题。"
+    },
+    {
+      "id": "detailIntroText",
+      "parentId": "detailIntroBlock",
+      "elementType": "p",
+      "content": "根据所选人物动态展示简介。",
+      "functionality": "简介内容。"
+    },
+    {
+      "id": "detailStyleBlock",
+      "parentId": "detailDrawer",
+      "elementType": "section",
+      "functionality": "词人与作曲人的风格标签与评价摘要区。"
+    },
+    {
+      "id": "detailStyleTitle",
+      "parentId": "detailStyleBlock",
+      "elementType": "h3",
+      "content": "风格与评价",
+      "functionality": "风格评价标题。"
+    },
+    {
+      "id": "styleTagList",
+      "parentId": "detailStyleBlock",
+      "elementType": "div",
+      "functionality": "风格标签集合。"
+    },
+    {
+      "id": "evaluationText",
+      "parentId": "detailStyleBlock",
+      "elementType": "p",
+      "content": "根据公开评价与资料摘要展示，不做未经证实的延伸判断。",
+      "functionality": "评价摘要。"
+    },
+    {
+      "id": "detailWorksBlock",
+      "parentId": "detailDrawer",
+      "elementType": "section",
+      "functionality": "代表作品列表，至少展示3首，并可点击查看简介。"
+    },
+    {
+      "id": "detailWorksTitle",
+      "parentId": "detailWorksBlock",
+      "elementType": "h3",
+      "content": "代表作品",
+      "functionality": "代表作品标题。"
+    },
+    {
+      "id": "worksList",
+      "parentId": "detailWorksBlock",
+      "elementType": "ul",
+      "functionality": "代表作品条目列表。"
+    },
+    {
+      "id": "workItemTemplate",
+      "parentId": "worksList",
+      "elementType": "li",
+      "functionality": "作品条目模板，每条作品可点击查看简介并联动高亮。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "选中该代表作品，并在详情抽屉内显示该作品简介、关联人物与来源提示。",
+          "affects": [
+            {
+              "target": "selectedWorkId",
+              "action": "updateState",
+              "details": "this.workId"
+            },
+            {
+              "target": "highlightedPersonId",
+              "action": "updateState",
+              "details": "this.personId"
+            },
+            {
+              "target": "toastMessage",
+              "action": "updateState",
+              "details": "\"已打开作品简介\""
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "workDetailPanel",
+      "parentId": "detailWorksBlock",
+      "elementType": "div",
+      "functionality": "作品简介面板，显示所选作品的简要说明、风格关联与出处提示。"
+    },
+    {
+      "id": "detailWikiBlock",
+      "parentId": "detailDrawer",
+      "elementType": "section",
+      "functionality": "维基百科外链按钮区，仅对著名且已确认人物展示。"
+    },
+    {
+      "id": "detailWikiTitle",
+      "parentId": "detailWikiBlock",
+      "elementType": "h3",
+      "content": "维基百科",
+      "functionality": "外链标题。"
+    },
+    {
+      "id": "wikiButton",
+      "parentId": "detailWikiBlock",
+      "elementType": "a",
+      "content": "打开维基百科条目",
+      "functionality": "安全外链到对应人物维基百科页面。",
+      "attributes": {
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "在新标签页打开人物对应的维基百科条目，并保留当前页面状态。",
+          "affects": [
+            {
+              "target": "toastMessage",
+              "action": "updateState",
+              "details": "\"已在新标签页打开维基百科\""
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "detailSourceBlock",
+      "parentId": "detailDrawer",
+      "elementType": "section",
+      "functionality": "当前人物资料来源提示区，列出可核查出处与不确定项警示。"
+    },
+    {
+      "id": "detailSourceTitle",
+      "parentId": "detailSourceBlock",
+      "elementType": "h3",
+      "content": "来源提示",
+      "functionality": "来源区标题。"
+    },
+    {
+      "id": "detailSourceText",
+      "parentId": "detailSourceBlock",
+      "elementType": "p",
+      "content": "如某项资料无法从公开来源确认，将以“不可用/待核实”标示，避免杜撰。",
+      "functionality": "来源说明。"
+    },
+    {
+      "id": "toastArea",
+      "parentId": "appShell",
+      "elementType": "div",
+      "functionality": "轻量确认反馈区域，用于展示“已定位到人物”等短消息。"
+    },
+    {
+      "id": "mobileBottomTabs",
+      "parentId": "appShell",
+      "elementType": "footer",
+      "functionality": "手机端底部固定分类切换栏，仅在 mobile 模式显示。"
+    },
+    {
+      "id": "mobileTabOverview",
+      "parentId": "mobileBottomTabs",
+      "elementType": "button",
+      "content": "总览",
+      "functionality": "手机端快速切换到总览。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "切换到总览并刷新移动端单列布局内容。",
+          "affects": [
+            {
+              "target": "activeCategory",
+              "action": "updateState",
+              "details": "\"overview\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobileTabLyricists",
+      "parentId": "mobileBottomTabs",
+      "elementType": "button",
+      "content": "词人",
+      "functionality": "手机端快速切换到词人。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "切换到词人分类。",
+          "affects": [
+            {
+              "target": "activeCategory",
+              "action": "updateState",
+              "details": "\"lyricists\""
+            },
+            {
+              "target": "selectedCategoryFilter",
+              "action": "updateState",
+              "details": "\"lyricist\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobileTabComposers",
+      "parentId": "mobileBottomTabs",
+      "elementType": "button",
+      "content": "作曲人",
+      "functionality": "手机端快速切换到作曲人。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "切换到作曲人分类。",
+          "affects": [
+            {
+              "target": "activeCategory",
+              "action": "updateState",
+              "details": "\"composers\""
+            },
+            {
+              "target": "selectedCategoryFilter",
+              "action": "updateState",
+              "details": "\"composer\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobileTabSingers",
+      "parentId": "mobileBottomTabs",
+      "elementType": "button",
+      "content": "歌手",
+      "functionality": "手机端快速切换到歌手。",
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "切换到歌手分类。",
+          "affects": [
+            {
+              "target": "activeCategory",
+              "action": "updateState",
+              "details": "\"singers\""
+            },
+            {
+              "target": "selectedCategoryFilter",
+              "action": "updateState",
+              "details": "\"singer\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "中文搜索并定位人物",
+      "description": "用户使用中文输入人物名或作品名，系统提供联想提示、筛选结果并展开详情。",
+      "steps": [
+        "用户在中文搜索框输入关键词。",
+        "系统根据人物名、作品名与标签返回联想提示。",
+        "用户点击联想项或按回车。",
+        "系统高亮匹配人物并显示轻量确认反馈。",
+        "人物详情抽屉平滑展开，展示简介、至少3首代表作、风格评价与维基百科链接。"
+      ]
+    },
+    {
+      "name": "按类别浏览与切换",
+      "description": "用户先看时代定义，再在词人、作曲人、歌手之间切换，筛选条件保持不丢失。",
+      "steps": [
+        "用户阅读时代定义说明区。",
+        "用户点击词人、作曲人或歌手入口。",
+        "列表即时切换到对应类别并保持搜索条件。",
+        "统计概览随当前筛选更新。",
+        "用户点击某位人物卡片，详情抽屉展开。"
+      ]
+    },
+    {
+      "name": "查看作品简介与来源",
+      "description": "用户点击人物的代表作品，查看作品简介与来源提示。",
+      "steps": [
+        "用户打开人物详情抽屉。",
+        "作品列表显示至少3首代表作。",
+        "用户点击某一作品条目。",
+        "作品简介面板更新，并高亮关联人物。",
+        "来源提示区展示可核查说明，若资料不足则标示不可用。"
+      ]
+    },
+    {
+      "name": "搜索无结果处理",
+      "description": "当中文搜索与筛选组合没有结果时，展示纠错建议与重置入口。",
+      "steps": [
+        "用户输入较窄的关键词或组合筛选条件。",
+        "系统检测到无结果。",
+        "无结果提示区显示纠错建议。",
+        "用户可清除筛选或返回总览。",
+        "列表恢复正常显示。"
+      ]
+    },
+    {
+      "name": "移动端底部切换",
+      "description": "手机端使用底部固定标签切换分类，保证单列浏览效率。",
+      "steps": [
+        "页面检测到移动端视口。",
+        "底部固定分类切换栏显示。",
+        "用户点击对应分类。",
+        "内容区以单列卡片刷新。",
+        "详情抽屉仍可从卡片展开。"
+      ]
+    }
+  ]
+}

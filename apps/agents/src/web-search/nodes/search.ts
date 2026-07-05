@@ -2,7 +2,14 @@ import { SearchResult } from "@opencanvas/shared/types";
 import { WebSearchState } from "../state";
 import Exa from "exa-js";
 import { ExaRetriever } from "@langchain/exa";
-import { SimpleLLMLogger, extractSystemPrompt, extractUserPrompt, extractOutputContent, extractRequestInfo } from "@/open-canvas/utils/llm-logger";
+import { getStringFromContent } from "@/utils";
+import {
+  SimpleLLMLogger,
+  extractSystemPrompt,
+  extractUserPrompt,
+  extractOutputContent,
+  extractRequestInfo,
+} from "@/open-canvas/utils/llm-logger";
 import { LangGraphRunnableConfig } from "@langchain/langgraph";
 
 export async function search(
@@ -10,6 +17,13 @@ export async function search(
   config: LangGraphRunnableConfig
 ): Promise<Partial<WebSearchState>> {
   const requestInfo = extractRequestInfo(config);
+  if (!process.env.EXA_API_KEY) {
+    console.warn("EXA_API_KEY is not configured; skipping web search.");
+    return {
+      webSearchResults: [],
+    };
+  }
+
   const exaClient = new Exa(process.env.EXA_API_KEY || "");
   const retriever = new ExaRetriever({
     client: exaClient,
@@ -19,7 +33,16 @@ export async function search(
     },
   });
 
-  const query = state.messages[state.messages.length - 1].content as string;
+  const query =
+    state.query?.trim() ||
+    getStringFromContent(state.messages[state.messages.length - 1]?.content ?? "").trim();
+
+  if (!query) {
+    console.warn("Web search query is empty; skipping web search.");
+    return {
+      webSearchResults: [],
+    };
+  }
 
   let results: any;
 
@@ -40,6 +63,6 @@ export async function search(
   }
 
   return {
-    webSearchResults: results as SearchResult[],
+    webSearchResults: (results as SearchResult[]) || [],
   };
 }

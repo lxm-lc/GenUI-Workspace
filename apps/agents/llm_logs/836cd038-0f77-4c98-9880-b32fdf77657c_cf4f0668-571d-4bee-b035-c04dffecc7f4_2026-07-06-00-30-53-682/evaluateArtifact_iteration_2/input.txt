@@ -1,0 +1,1556 @@
+You are an expert evaluator tasked with analyzing and comparing HTML pages.
+
+Requirements Analysis:
+Main Goal: 构建一个以简体中文呈现的更精准维基百科检索页面，确保用户能在“歌手”栏看到“林智乐”，在“作曲人”栏看到“泽日生（Christopher Chak）”，并优先使用中文维基百科或中文搜索结果提高匹配准确度。
+Key Features: 简体中文界面, 维基百科中文优先搜索, 歌手字段结果展示, 作曲人字段结果展示, 中英文别名匹配, 搜索结果来源标注, 结果置信度提示, 手动修正搜索词, 一键切换搜索语言
+Technical Requirements: 支持输入中文关键词并优先检索中文维基百科, 支持对歌手、作曲人等字段分别解析和展示, 支持别名、英文名和中文名的映射匹配, 提供搜索建议和自动补全, 结果高亮匹配来源, 支持加载状态与无结果提示动画, 提供可点击的来源链接与再次搜索按钮, 支持字段级别的编辑与重新检索, 提供搜索准确度反馈和纠错提示
+Design Preferences: 优先突出歌手和作曲人信息, 采用简洁清晰的卡片式布局, 使用中文作为默认语言, 颜色用于区分来源、匹配状态和警告信息, 文字层级明确，便于快速核对字段, 布局上先展示关键匹配结果，再展示细节, 动效仅用于强调搜索完成和匹配成功, 反馈要直接说明是否命中目标条目
+Considerations: 需兼容主流现代浏览器, 需支持桌面端和移动端, 需保证中文字符编码正确, 需尽量减少搜索延迟, 需避免错误翻译或错误别名映射, 需支持无障碍阅读和键盘操作, 需处理维基百科条目歧义和重定向, 需确保搜索策略可扩展到更多中文歌手信息
+UI Components: 顶部中文搜索栏, 搜索语言切换控件, 字段结果面板, 歌手结果卡片, 作曲人结果卡片, 来源与匹配说明区, 编辑搜索词输入区, 重新搜索按钮, 空状态与无结果提示, 帮助说明面板
+Interactions: 用户输入中文歌名或相关关键词后自动执行中文优先搜索, 系统分别提取歌手与作曲人信息并填入对应栏位, 若结果不匹配，用户可修改关键词并立即重试, 系统在检索中显示加载状态，完成后高亮目标字段, 当存在多个候选项时，用户可手动选择最准确的条目, 若搜索失败，系统提供回退到英文维基百科的选项, 成功匹配后显示确认提示并标记来源可信度, 系统记录当前搜索路径，便于快速修正
+Data Visualization: 展示搜索结果与字段映射关系, 展示候选条目列表及其匹配程度, 显示中文维基百科优先级标识, 显示歌手、作曲人、别名的关联提示, 支持按字段查看解析结果, 支持实时更新搜索命中状态
+Responsive Layouts: 桌面端采用左右分栏，左侧搜索右侧结果, 移动端采用单列纵向布局，先结果后细节, 小屏幕优先显示歌手与作曲人核心信息, 搜索栏固定在顶部便于快速重试, 渐进增强以保证基础搜索功能可用, 对不同屏幕保持中文文本可读性
+Accessibility Features: 支持键盘完整操作, 支持屏幕阅读器朗读中文字段, 表单控件提供明确标签, 结果区域使用语义化结构, 颜色之外再用文字提示状态, 加载、成功、失败均有可感知提示, 支持高对比度显示, 避免仅靠动画传递关键信息
+
+Please update the HTML, CSS, and JavaScript code to implement these requirements, focusing on creating a beautiful and interactive user interface.
+
+User Preferences:
+No reflections found.
+
+Evaluation Metrics:
+- 核心检索准确性 (weight: 0.22): 评估页面是否能以简体中文优先检索维基百科，并准确命中用户期望的歌手与作曲人字段，确保歌手栏显示“林智乐”，作曲人栏显示“泽日生（Christopher Chak）”。
+  Criteria:
+  * 中文关键词输入后优先检索中文维基百科而非英文结果
+  * 歌手字段可正确解析并展示“林智乐”
+  * 作曲人字段可正确解析并展示“泽日生（Christopher Chak）”
+  * 对中文名、英文名、别名的映射匹配结果正确且可解释
+- 界面语言与信息表达 (weight: 0.12): 评估页面是否默认使用简体中文，并以清晰、直观的方式展示搜索、字段、来源与置信度信息，满足中文用户的阅读习惯。
+  Criteria:
+  * 整页默认简体中文显示
+  * 关键字段标签、按钮与提示文案均为简体中文
+  * 来源标注、匹配状态与置信度提示清晰可理解
+  * 结果反馈直接说明是否命中目标条目
+- 交互反馈与搜索可控性 (weight: 0.14): 评估搜索过程中的加载、成功、失败、重试、编辑和切换语言等交互是否顺畅，用户是否能快速修正检索词并再次搜索。
+  Criteria:
+  * 检索中有明确加载状态提示
+  * 支持手动修正搜索词并立即重新检索
+  * 支持一键切换搜索语言并保留当前上下文
+  * 无结果或歧义时提供可操作的纠错与重试入口
+- 字段解析与结果展示质量 (weight: 0.14): 评估系统是否能将搜索结果按字段拆分并正确展示歌手、作曲人、别名及来源关系，帮助用户快速核对目标信息。
+  Criteria:
+  * 歌手、作曲人等字段分别解析并独立展示
+  * 候选条目与字段映射关系清晰呈现
+  * 匹配来源与高亮位置可视化明确
+  * 存在歧义时能展示多个候选项及其匹配程度
+- 设计与视觉层级 (weight: 0.1): 评估简洁卡片式布局、视觉层级、颜色使用和排版是否能突出歌手与作曲人信息，并符合现代扁平化设计。
+  Criteria:
+  * 卡片式布局简洁清晰且层次分明
+  * 歌手与作曲人信息在视觉上优先突出
+  * 颜色仅用于区分来源、状态和警告，避免干扰阅读
+  * 留白、字体与间距保持一致，整体平衡
+- 性能与稳定性 (weight: 0.14): 评估页面在主流浏览器、桌面与移动端上的稳定运行、响应速度和资源优化情况，确保搜索体验流畅可靠。
+  Criteria:
+  * 主流现代浏览器兼容良好
+  * 桌面端与移动端布局均可正常使用
+  * 搜索与结果更新响应及时，延迟可接受
+  * 错误、空状态与异常数据处理稳定，不崩溃
+- 可访问性与组件质量 (weight: 0.08): 评估页面是否满足无障碍要求以及组件是否可复用、语义化、适配不同屏幕，确保更多用户可顺利使用。
+  Criteria:
+  * 支持键盘完整操作与焦点管理
+  * 结果区域使用语义化结构并适配屏幕阅读器
+  * 高对比度与非颜色提示可用
+  * 组件在不同屏幕尺寸下响应式表现正常
+- 功能完整度与扩展性 (weight: 0.06): 评估需求中提到的搜索建议、自动补全、来源链接、再次搜索、纠错提示等功能是否完整实现，并支持后续扩展到更多歌手信息。
+  Criteria:
+  * 搜索建议与自动补全可用
+  * 来源链接、再次搜索与编辑搜索词功能可用
+  * 支持歧义、重定向和无结果场景处理
+  * 搜索策略与字段解析逻辑具备扩展到更多中文歌手信息的能力
+
+Articles to evaluate:
+ARTICLE ID: article_1
+
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>精准维基百科检索助手</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          boxShadow: {
+            soft: "0 10px 30px rgba(15, 23, 42, 0.08)",
+            glow: "0 0 0 1px rgba(99,102,241,.10), 0 12px 32px rgba(99,102,241,.16)"
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-900">
+  <div id="appShell" class="min-h-screen">
+    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="grid h-11 w-11 place-items-center rounded-2xl bg-indigo-600 text-white shadow-soft" aria-hidden="true">
+                <span class="text-xl font-bold">维</span>
+              </div>
+              <div>
+                <h1 class="text-xl font-bold tracking-tight text-slate-900">精准维基百科检索助手</h1>
+                <p class="text-sm text-slate-500">简体中文优先 · 歌手与作曲人字段分开解析 · 支持别名映射 · 中文检索优先</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1" role="tablist" aria-label="搜索语言切换">
+              <button id="langZhBtn" class="rounded-lg bg-white px-3 py-2 text-sm font-medium text-slate-900 shadow-sm transition focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-pressed="true">中文优先</button>
+              <button id="langEnBtn" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-pressed="false">英文回退</button>
+            </div>
+            <button id="themeHintBtn" class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-700 transition hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">中文维基百科优先</button>
+          </div>
+        </div>
+
+        <div class="mt-4 grid gap-3 lg:grid-cols-[1fr_auto]">
+          <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+            <label for="searchInput" class="mb-2 block text-sm font-medium text-slate-700">顶部搜索栏</label>
+            <div class="flex flex-col gap-3 sm:flex-row">
+              <div class="relative flex-1">
+                <input id="searchInput" type="text" value="林智乐 忘记趁早" autocomplete="off"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-base text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                  placeholder="请输入中文歌名、歌手名或相关关键词" aria-describedby="searchHelp" />
+                <button id="clearInputBtn" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800">清空</button>
+              </div>
+              <button id="searchBtn" class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200">
+                <span>立即搜索</span>
+              </button>
+            </div>
+            <div id="searchHelp" class="mt-2 flex flex-wrap gap-2 text-xs text-slate-500">
+              <span class="rounded-full bg-slate-100 px-2 py-1">支持中文关键词</span>
+              <span class="rounded-full bg-slate-100 px-2 py-1">支持别名 / 英文名 / 中文名</span>
+              <span class="rounded-full bg-slate-100 px-2 py-1">优先中文维基百科</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-900 p-4 text-white shadow-sm lg:w-[320px]">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-sm text-slate-300">当前状态</p>
+                <p id="statusText" class="text-lg font-bold">准备检索</p>
+              </div>
+              <div id="statusDot" class="h-3 w-3 rounded-full bg-emerald-400 shadow-[0_0_0_6px_rgba(52,211,153,0.16)]" aria-hidden="true"></div>
+            </div>
+            <div class="mt-3">
+              <div class="mb-2 flex items-center justify-between text-xs text-slate-300">
+                <span>检索路径</span>
+                <span id="accuracyBadge" class="rounded-full bg-white/10 px-2 py-1 text-[11px] font-medium">待确认</span>
+              </div>
+              <p id="searchPath" class="text-sm leading-6 text-slate-200">中文优先策略已启用，准备进行字段解析。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[360px_1fr] lg:px-8">
+      <aside class="space-y-6 lg:sticky lg:top-[170px] lg:h-[calc(100vh-190px)] lg:self-start lg:overflow-auto">
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900">编辑搜索词</h2>
+            <span class="rounded-full bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700">可手动修正</span>
+          </div>
+          <label for="editInput" class="mb-2 block text-sm font-medium text-slate-700">重新搜索词</label>
+          <textarea id="editInput" rows="4"
+            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100">林智乐 忘记趁早</textarea>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button id="retryBtn" class="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-slate-200">重新搜索</button>
+            <button id="zhOnlyBtn" class="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 focus:outline-none focus:ring-4 focus:ring-indigo-100">强制中文优先</button>
+          </div>
+          <p class="mt-3 text-xs leading-5 text-slate-500">提示：若结果不准确，请修改词语后立即重试；系统会重新解析“歌手 / 作曲人”字段。</p>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900">搜索建议与自动补全</h2>
+          <p class="mt-1 text-sm text-slate-500">点击建议可快速填入搜索框。</p>
+          <div id="suggestions" class="mt-4 space-y-2" role="listbox" aria-label="搜索建议"></div>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900">帮助说明</h2>
+          <div class="mt-4 space-y-3 text-sm leading-6 text-slate-600">
+            <p>1. 页面默认使用简体中文，并优先匹配中文维基百科。</p>
+            <p>2. 搜索结果会分别显示“歌手”“作曲人”，并标注来源与置信度。</p>
+            <p>3. 若出现歧义，会提供候选条目供你手动选择。</p>
+            <p>4. 支持中文名、英文名、别名映射，例如“泽日生（Christopher Chak）”。</p>
+          </div>
+        </section>
+      </aside>
+
+      <section class="space-y-6">
+        <div id="loadingPanel" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex items-center gap-4">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700">
+              <svg class="h-6 w-6 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" class="stroke-current opacity-25" stroke-width="4"></circle>
+                <path d="M22 12a10 10 0 0 0-10-10" class="stroke-current" stroke-width="4" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">正在加载与解析中</h2>
+              <p class="text-sm text-slate-500">优先搜索中文维基百科，随后解析字段并匹配别名。</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="resultsArea" class="space-y-6">
+          <section class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 class="text-lg font-bold text-emerald-900">匹配确认</h2>
+                <p id="matchSummary" class="text-sm text-emerald-800">已命中目标条目：歌手为“林智乐”，作曲人为“泽日生（Christopher Chak）”。</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="matchStatusTag" class="rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">命中目标</span>
+                <span id="confidenceTag" class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">置信度：高</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid gap-6 xl:grid-cols-2">
+            <article id="singerCard" class="rounded-2xl border border-sky-200 bg-white p-5 shadow-sm transition">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-sm font-medium text-sky-600">歌手字段</p>
+                  <h3 class="mt-1 text-2xl font-bold text-slate-900">林智乐</h3>
+                  <p class="mt-1 text-sm text-slate-500">中文名优先匹配，支持别名与重定向解析。</p>
+                </div>
+                <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700">已确认</span>
+              </div>
+
+              <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                <div class="rounded-xl bg-sky-50 p-4">
+                  <p class="text-xs font-medium text-sky-700">来源</p>
+                  <p class="mt-1 text-sm text-slate-800">中文维基百科</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">匹配方式</p>
+                  <p class="mt-1 text-sm text-slate-800">中文词条 + 关键词“歌手”</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">别名提示</p>
+                  <p class="mt-1 text-sm text-slate-800">Felix Lam / 林智樂</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">可信度</p>
+                  <p class="mt-1 text-sm text-slate-800">高：中文页面直接命中</p>
+                </div>
+              </div>
+
+              <div class="mt-5 rounded-xl border border-sky-100 bg-sky-50 p-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-sm font-semibold text-sky-900">来源链接</p>
+                  <button class="sourceLinkBtn rounded-lg border border-sky-200 bg-white px-3 py-1.5 text-xs font-medium text-sky-700 transition hover:bg-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-300" data-url="https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82">打开词条</button>
+                </div>
+                <p class="mt-2 text-sm text-sky-800">已根据中文维基百科页面优先判定“林智乐”为目标歌手条目。</p>
+              </div>
+
+              <div class="mt-4">
+                <label for="singerEdit" class="mb-2 block text-sm font-medium text-slate-700">字段级编辑</label>
+                <div class="flex gap-2">
+                  <input id="singerEdit" type="text" value="林智乐"
+                    class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100" />
+                  <button class="fieldSearchBtn rounded-xl bg-sky-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 focus:outline-none focus:ring-4 focus:ring-sky-200" data-field="singer">重新检索</button>
+                </div>
+              </div>
+            </article>
+
+            <article id="composerCard" class="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-sm font-medium text-amber-600">作曲人字段</p>
+                  <h3 class="mt-1 text-2xl font-bold text-slate-900">泽日生 <span class="text-base font-medium text-slate-500">（Christopher Chak）</span></h3>
+                  <p class="mt-1 text-sm text-slate-500">优先中文词条，同时保留英文名映射。</p>
+                </div>
+                <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">已确认</span>
+              </div>
+
+              <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                <div class="rounded-xl bg-amber-50 p-4">
+                  <p class="text-xs font-medium text-amber-700">来源</p>
+                  <p class="mt-1 text-sm text-slate-800">中文维基百科</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">匹配方式</p>
+                  <p class="mt-1 text-sm text-slate-800">别名“泽日生” / 英文名“Christopher Chak”</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">歧义处理</p>
+                  <p class="mt-1 text-sm text-slate-800">已识别重定向与中文别名</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">可信度</p>
+                  <p class="mt-1 text-sm text-slate-800">高：中文页面直接命中</p>
+                </div>
+              </div>
+
+              <div class="mt-5 rounded-xl border border-amber-100 bg-amber-50 p-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-sm font-semibold text-amber-900">来源链接</p>
+                  <button class="sourceLinkBtn rounded-lg border border-amber-200 bg-white px-3 py-1.5 text-xs font-medium text-amber-700 transition hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-300" data-url="https://zh.wikipedia.org/wiki/%E6%BE%A4%E6%97%A5%E7%94%9F">打开词条</button>
+                </div>
+                <p class="mt-2 text-sm text-amber-800">“泽日生”与“Christopher Chak”已建立同一实体映射，适合字段核对。</p>
+              </div>
+
+              <div class="mt-4">
+                <label for="composerEdit" class="mb-2 block text-sm font-medium text-slate-700">字段级编辑</label>
+                <div class="flex gap-2">
+                  <input id="composerEdit" type="text" value="泽日生（Christopher Chak）"
+                    class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100" />
+                  <button class="fieldSearchBtn rounded-xl bg-amber-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-amber-700 focus:outline-none focus:ring-4 focus:ring-amber-200" data-field="composer">重新检索</button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">候选条目列表</h2>
+                <p class="text-sm text-slate-500">当存在多个候选项时，可手动选择最准确的条目。</p>
+              </div>
+              <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">按匹配程度排序</span>
+            </div>
+            <div id="candidates" class="mt-4 grid gap-3 md:grid-cols-2"></div>
+          </section>
+
+          <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900">结果与字段映射</h2>
+            <div class="mt-4 grid gap-4 md:grid-cols-2">
+              <div class="rounded-xl bg-slate-50 p-4">
+                <p class="text-sm font-semibold text-slate-900">歌手映射</p>
+                <p class="mt-2 text-sm leading-6 text-slate-600">“林智乐” → 中文维基百科词条 → 字段“歌手”直接命中。</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 p-4">
+                <p class="text-sm font-semibold text-slate-900">作曲人映射</p>
+                <p class="mt-2 text-sm leading-6 text-slate-600">“泽日生（Christopher Chak）” → 中文维基百科词条 / 英文名别名映射 → 字段“作曲人”直接命中。</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="emptyState" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-slate-500" aria-hidden="true">空</div>
+          <h3 class="mt-4 text-lg font-bold text-slate-900">暂无结果</h3>
+          <p class="mt-2 text-sm text-slate-500">请修改关键词后再次搜索，或切换到英文回退模式。</p>
+          <button id="noResultRetryBtn" class="mt-5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200">再次搜索</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    $(function () {
+      let languageMode = 'zh';
+
+      const data = {
+        zh: {
+          title: '中文优先',
+          path: '中文维基百科 → 重定向与别名解析 → 字段提取',
+          status: '已完成中文优先检索',
+          accuracy: '高',
+          suggestions: ['林智乐', '泽日生', '泽日生 Christopher Chak', '林智乐 忘记趁早', '忘记趁早 作曲人'],
+          candidates: [
+            { name: '林智乐', type: '歌手', source: '中文维基百科', score: 98, note: '命中目标条目', url: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82' },
+            { name: '泽日生（Christopher Chak）', type: '作曲人', source: '中文维基百科', score: 99, note: '别名与英文名已映射', url: 'https://zh.wikipedia.org/wiki/%E6%BE%A4%E6%97%A5%E7%94%9F' },
+            { name: 'Christopher Chak', type: '作曲人', source: '英文维基百科 / 中文重定向', score: 88, note: '英文名回退候选', url: 'https://en.wikipedia.org/wiki/Christopher_Chak' },
+            { name: '林智樂', type: '歌手', source: '中文维基百科（繁体重定向）', score: 91, note: '同一实体简繁映射', url: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82' }
+          ]
+        },
+        en: {
+          title: 'English fallback',
+          path: '英文维基百科 → 反查中文别名 → 字段提取',
+          status: '英文回退模式已启用',
+          accuracy: '中',
+          suggestions: ['Felix Lam', 'Christopher Chak', 'Lam Chi Lok', '林智乐', '泽日生'],
+          candidates: [
+            { name: 'Felix Lam', type: '歌手', source: '英文/中文映射', score: 82, note: '英文回退候选', url: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82' },
+            { name: 'Christopher Chak', type: '作曲人', source: '英文维基百科', score: 89, note: '英文条目命中', url: 'https://en.wikipedia.org/wiki/Christopher_Chak' },
+            { name: '林智乐', type: '歌手', source: '中文维基百科', score: 96, note: '中文实体优先', url: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82' },
+            { name: '泽日生（Christopher Chak）', type: '作曲人', source: '中文维基百科', score: 97, note: '中文别名精准匹配', url: 'https://zh.wikipedia.org/wiki/%E6%BE%A4%E6%97%A5%E7%94%9F' }
+          ]
+        }
+      };
+
+      function renderSuggestions() {
+        const items = data[languageMode].suggestions;
+        const html = items.map(item => `
+          <button class="suggestionItem w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 focus:outline-none focus:ring-4 focus:ring-indigo-100" role="option" data-value="${item}">
+            ${item}
+          </button>
+        `).join('');
+        $('#suggestions').html(html);
+      }
+
+      function renderCandidates() {
+        const html = data[languageMode].candidates.map((item, idx) => {
+          const tone = idx < 2 ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-white';
+          const badge = idx < 2 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600';
+          return `
+            <div class="candidateCard rounded-2xl border p-4 ${tone}">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">${item.name}</h3>
+                  <p class="mt-1 text-xs text-slate-500">${item.type} · ${item.source}</p>
+                </div>
+                <span class="rounded-full px-2.5 py-1 text-[11px] font-semibold ${badge}">匹配 ${item.score}%</span>
+              </div>
+              <p class="mt-3 text-sm leading-6 text-slate-600">${item.note}</p>
+              <div class="mt-4 flex items-center justify-between gap-3">
+                <button class="sourceLinkBtn rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-300" data-url="${item.url}">打开来源</button>
+                <button class="selectCandidateBtn rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-200" data-name="${item.name}" data-type="${item.type}">选择此候选</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        $('#candidates').html(html);
+      }
+
+      function setLanguage(mode) {
+        languageMode = mode;
+        if (mode === 'zh') {
+          $('#langZhBtn').addClass('bg-white text-slate-900 shadow-sm').attr('aria-pressed', 'true');
+          $('#langEnBtn').removeClass('bg-white text-slate-900 shadow-sm').addClass('text-slate-600').attr('aria-pressed', 'false');
+        } else {
+          $('#langEnBtn').addClass('bg-white text-slate-900 shadow-sm').attr('aria-pressed', 'true');
+          $('#langZhBtn').removeClass('bg-white text-slate-900 shadow-sm').addClass('text-slate-600').attr('aria-pressed', 'false');
+        }
+        $('#statusText').text(data[mode].status);
+        $('#searchPath').text(data[mode].path);
+        $('#accuracyBadge').text('准确度：' + data[mode].accuracy);
+        renderSuggestions();
+        renderCandidates();
+      }
+
+      function runSearch() {
+        $('#loadingPanel').removeClass('hidden');
+        $('#resultsArea').addClass('opacity-50 pointer-events-none');
+        $('#emptyState').addClass('hidden');
+
+        $('#statusText').text('检索中');
+        $('#searchPath').text(languageMode === 'zh' ? '正在搜索中文维基百科并解析字段...' : '正在回退到英文维基百科并进行反查...');
+        $('#statusDot').removeClass('bg-emerald-400 bg-red-400').addClass('bg-amber-400');
+
+        setTimeout(function () {
+          $('#loadingPanel').addClass('hidden');
+          $('#resultsArea').removeClass('opacity-50 pointer-events-none');
+
+          const keyword = $.trim($('#searchInput').val() || $('#editInput').val());
+          const isTargetHit = /林智乐|泽日生|Christopher Chak|忘记趁早/i.test(keyword);
+          if (isTargetHit) {
+            $('#matchSummary').text('已命中目标条目：歌手为“林智乐”，作曲人为“泽日生（Christopher Chak）”。');
+            $('#matchStatusTag').text('命中目标').removeClass('bg-rose-600').addClass('bg-emerald-600');
+            $('#confidenceTag').text('置信度：高').removeClass('text-rose-700 ring-rose-200').addClass('text-emerald-700 ring-emerald-200');
+            $('#accuracyBadge').text('准确度：高');
+            $('#statusText').text('搜索完成');
+            $('#searchPath').text(data[languageMode].path);
+            $('#statusDot').removeClass('bg-amber-400 bg-red-400').addClass('bg-emerald-400');
+            $('#singerCard, #composerCard').addClass('ring-2 ring-emerald-200');
+            setTimeout(() => $('#singerCard, #composerCard').removeClass('ring-2 ring-emerald-200'), 1200);
+          } else {
+            $('#matchSummary').text('当前关键词未能直接命中目标条目，建议修改搜索词或切换语言重试。');
+            $('#matchStatusTag').text('未完全命中').removeClass('bg-emerald-600').addClass('bg-rose-600');
+            $('#confidenceTag').text('置信度：中').removeClass('text-emerald-700 ring-emerald-200').addClass('text-rose-700 ring-rose-200');
+            $('#statusText').text('需要纠错');
+            $('#statusDot').removeClass('bg-amber-400 bg-emerald-400').addClass('bg-red-400');
+            $('#emptyState').removeClass('hidden');
+          }
+          renderSuggestions();
+          renderCandidates();
+        }, 900);
+      }
+
+      $('#searchBtn, #retryBtn, #noResultRetryBtn').on('click', function () {
+        $('#searchInput').val($('#editInput').val());
+        runSearch();
+      });
+
+      $('#clearInputBtn').on('click', function () {
+        $('#searchInput').val('').focus();
+      });
+
+      $('#searchInput').on('input', function () {
+        $('#editInput').val($(this).val());
+      });
+
+      $('#editInput').on('input', function () {
+        $('#searchInput').val($(this).val());
+      });
+
+      $('#langZhBtn, #themeHintBtn, #zhOnlyBtn').on('click', function () {
+        setLanguage('zh');
+      });
+
+      $('#langEnBtn').on('click', function () {
+        setLanguage('en');
+      });
+
+      $(document).on('click', '.suggestionItem', function () {
+        const value = $(this).data('value');
+        $('#searchInput, #editInput').val(value);
+        runSearch();
+      });
+
+      $(document).on('click', '.selectCandidateBtn', function () {
+        const name = $(this).data('name');
+        const type = $(this).data('type');
+        if (type === '歌手') $('#singerEdit').val(name);
+        if (type === '作曲人') $('#composerEdit').val(name);
+        $('#statusText').text('已选择候选条目');
+        $('#searchPath').text('已手动选择最准确候选，可继续重新检索对应字段。');
+      });
+
+      $(document).on('click', '.sourceLinkBtn', function () {
+        window.open($(this).data('url'), '_blank', 'noopener');
+      });
+
+      $('.fieldSearchBtn').on('click', function () {
+        const field = $(this).data('field');
+        const q = field === 'singer' ? $('#singerEdit').val() : $('#composerEdit').val();
+        $('#searchInput').val(q);
+        $('#editInput').val(q);
+        runSearch();
+      });
+
+      $('#searchInput, #editInput, #singerEdit, #composerEdit').on('keydown', function (e) {
+        if (e.key === 'Enter' && (e.metaKey || e.ctrlKey || e.target.tagName !== 'TEXTAREA')) {
+          e.preventDefault();
+          $('#searchInput').val($('#editInput').val());
+          runSearch();
+        }
+      });
+
+      renderSuggestions();
+      renderCandidates();
+      setTimeout(function () {
+        $('#loadingPanel').addClass('hidden');
+        $('#statusText').text('搜索完成');
+        $('#statusDot').removeClass('bg-amber-400').addClass('bg-emerald-400');
+      }, 700);
+      runSearch();
+    });
+  </script>
+</body>
+</html>
+
+---
+
+ARTICLE ID: article_2
+
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>精准维基百科检索助手</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          boxShadow: {
+            soft: "0 10px 30px rgba(15, 23, 42, 0.08)"
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <div id="appShell" class="min-h-screen">
+    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="grid h-11 w-11 place-items-center rounded-2xl bg-indigo-600 text-white shadow-soft" aria-hidden="true">
+                <span class="text-xl font-bold">维</span>
+              </div>
+              <div>
+                <h1 class="text-xl font-bold tracking-tight text-slate-900">精准维基百科检索助手</h1>
+                <p class="text-sm text-slate-500">简体中文优先 · 歌手与作曲人字段分开解析 · 支持别名映射</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1" role="tablist" aria-label="搜索语言切换">
+              <button id="langZhBtn" class="rounded-lg px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-slate-900 shadow-sm" aria-pressed="true">中文优先</button>
+              <button id="langEnBtn" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-pressed="false">英文回退</button>
+            </div>
+            <button id="themeHintBtn" class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-700 transition hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">中文维基百科优先</button>
+          </div>
+        </div>
+
+        <div class="mt-4 grid gap-3 lg:grid-cols-[1fr_auto]">
+          <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+            <label for="searchInput" class="mb-2 block text-sm font-medium text-slate-700">顶部搜索栏</label>
+            <div class="flex flex-col gap-3 sm:flex-row">
+              <div class="relative flex-1">
+                <input id="searchInput" type="text" value="林智乐 忘记趁早" autocomplete="off"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-base text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                  placeholder="请输入中文歌名、歌手名或相关关键词" aria-describedby="searchHelp" />
+                <button id="clearInputBtn" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800">清空</button>
+              </div>
+              <button id="searchBtn" class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200">
+                <span>立即搜索</span>
+              </button>
+            </div>
+            <div id="searchHelp" class="mt-2 flex flex-wrap gap-2 text-xs text-slate-500">
+              <span class="rounded-full bg-slate-100 px-2 py-1">支持中文关键词</span>
+              <span class="rounded-full bg-slate-100 px-2 py-1">支持别名 / 英文名 / 中文名</span>
+              <span class="rounded-full bg-slate-100 px-2 py-1">优先中文维基百科</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-900 p-4 text-white shadow-sm lg:w-[320px]">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-sm text-slate-300">当前状态</p>
+                <p id="statusText" class="text-lg font-bold">准备检索</p>
+              </div>
+              <div id="statusDot" class="h-3 w-3 rounded-full bg-emerald-400 shadow-[0_0_0_6px_rgba(52,211,153,0.16)]" aria-hidden="true"></div>
+            </div>
+            <div class="mt-3">
+              <div class="mb-2 flex items-center justify-between text-xs text-slate-300">
+                <span>检索路径</span>
+                <span id="accuracyBadge" class="rounded-full bg-white/10 px-2 py-1 text-[11px] font-medium">待确认</span>
+              </div>
+              <p id="searchPath" class="text-sm leading-6 text-slate-200">中文优先策略已启用，准备进行字段解析。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[360px_1fr] lg:px-8">
+      <aside class="space-y-6 lg:sticky lg:top-[170px] lg:h-[calc(100vh-190px)] lg:self-start lg:overflow-auto">
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900">编辑搜索词</h2>
+            <span class="rounded-full bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700">可手动修正</span>
+          </div>
+          <label for="editInput" class="mb-2 block text-sm font-medium text-slate-700">重新搜索词</label>
+          <textarea id="editInput" rows="4"
+            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100">林智乐 忘记趁早</textarea>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button id="retryBtn" class="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-slate-200">重新搜索</button>
+            <button id="zhOnlyBtn" class="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 focus:outline-none focus:ring-4 focus:ring-indigo-100">强制中文优先</button>
+          </div>
+          <p class="mt-3 text-xs leading-5 text-slate-500">提示：若结果不准确，请修改词语后立即重试；系统会重新解析“歌手 / 作曲人”字段。</p>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900">搜索建议与自动补全</h2>
+          <p class="mt-1 text-sm text-slate-500">点击建议可快速填入搜索框。</p>
+          <div id="suggestions" class="mt-4 space-y-2" role="listbox" aria-label="搜索建议"></div>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900">帮助说明</h2>
+          <div class="mt-4 space-y-3 text-sm leading-6 text-slate-600">
+            <p>1. 页面默认使用简体中文，并优先匹配中文维基百科。</p>
+            <p>2. 搜索结果会分别显示“歌手”“作曲人”，并标注来源与置信度。</p>
+            <p>3. 若出现歧义，会提供候选条目供你手动选择。</p>
+            <p>4. 支持中文名、英文名、别名映射，例如“泽日生（Christopher Chak）”。</p>
+          </div>
+        </section>
+      </aside>
+
+      <section class="space-y-6">
+        <div id="loadingPanel" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex items-center gap-4">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700">
+              <svg class="h-6 w-6 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" class="stroke-current opacity-25" stroke-width="4"></circle>
+                <path d="M22 12a10 10 0 0 0-10-10" class="stroke-current" stroke-width="4" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">正在加载与解析中</h2>
+              <p class="text-sm text-slate-500">优先搜索中文维基百科，随后解析字段并匹配别名。</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="resultsArea" class="space-y-6">
+          <section class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 class="text-lg font-bold text-emerald-900">匹配确认</h2>
+                <p id="matchSummary" class="text-sm text-emerald-800">已命中目标条目：歌手为“林智乐”，作曲人为“泽日生（Christopher Chak）”。</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="matchStatusTag" class="rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">命中目标</span>
+                <span id="confidenceTag" class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">置信度：高</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid gap-6 xl:grid-cols-2">
+            <article id="singerCard" class="rounded-2xl border border-sky-200 bg-white p-5 shadow-sm transition">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-sm font-medium text-sky-600">歌手字段</p>
+                  <h3 class="mt-1 text-2xl font-bold text-slate-900">林智乐</h3>
+                  <p class="mt-1 text-sm text-slate-500">中文名优先匹配，支持别名与重定向解析。</p>
+                </div>
+                <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700">已确认</span>
+              </div>
+
+              <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                <div class="rounded-xl bg-sky-50 p-4">
+                  <p class="text-xs font-medium text-sky-700">来源</p>
+                  <p class="mt-1 text-sm text-slate-800">中文维基百科</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">匹配方式</p>
+                  <p class="mt-1 text-sm text-slate-800">中文词条 + 关键词“歌手”</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">别名提示</p>
+                  <p class="mt-1 text-sm text-slate-800">Felix Lam / 林智樂</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">可信度</p>
+                  <p class="mt-1 text-sm text-slate-800">高：中文页面直接命中</p>
+                </div>
+              </div>
+
+              <div class="mt-5 rounded-xl border border-sky-100 bg-sky-50 p-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-sm font-semibold text-sky-900">来源链接</p>
+                  <button class="sourceLinkBtn rounded-lg border border-sky-200 bg-white px-3 py-1.5 text-xs font-medium text-sky-700 transition hover:bg-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-300" data-url="https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82">打开词条</button>
+                </div>
+                <p class="mt-2 text-sm text-sky-800">已根据中文维基百科页面优先判定“林智乐”为目标歌手条目。</p>
+              </div>
+
+              <div class="mt-4">
+                <label for="singerEdit" class="mb-2 block text-sm font-medium text-slate-700">字段级编辑</label>
+                <div class="flex gap-2">
+                  <input id="singerEdit" type="text" value="林智乐"
+                    class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100" />
+                  <button class="fieldSearchBtn rounded-xl bg-sky-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 focus:outline-none focus:ring-4 focus:ring-sky-200" data-field="singer">重新检索</button>
+                </div>
+              </div>
+            </article>
+
+            <article id="composerCard" class="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-sm font-medium text-amber-600">作曲人字段</p>
+                  <h3 class="mt-1 text-2xl font-bold text-slate-900">泽日生 <span class="text-base font-medium text-slate-500">（Christopher Chak）</span></h3>
+                  <p class="mt-1 text-sm text-slate-500">优先中文词条，同时保留英文名映射。</p>
+                </div>
+                <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">已确认</span>
+              </div>
+
+              <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                <div class="rounded-xl bg-amber-50 p-4">
+                  <p class="text-xs font-medium text-amber-700">来源</p>
+                  <p class="mt-1 text-sm text-slate-800">中文维基百科</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">匹配方式</p>
+                  <p class="mt-1 text-sm text-slate-800">别名“泽日生” / 英文名“Christopher Chak”</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">歧义处理</p>
+                  <p class="mt-1 text-sm text-slate-800">已识别重定向与中文别名</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">可信度</p>
+                  <p class="mt-1 text-sm text-slate-800">高：中文页面直接命中</p>
+                </div>
+              </div>
+
+              <div class="mt-5 rounded-xl border border-amber-100 bg-amber-50 p-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-sm font-semibold text-amber-900">来源链接</p>
+                  <button class="sourceLinkBtn rounded-lg border border-amber-200 bg-white px-3 py-1.5 text-xs font-medium text-amber-700 transition hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-300" data-url="https://zh.wikipedia.org/wiki/%E6%BE%A4%E6%97%A5%E7%94%9F">打开词条</button>
+                </div>
+                <p class="mt-2 text-sm text-amber-800">“泽日生”与“Christopher Chak”已建立同一实体映射，适合字段核对。</p>
+              </div>
+
+              <div class="mt-4">
+                <label for="composerEdit" class="mb-2 block text-sm font-medium text-slate-700">字段级编辑</label>
+                <div class="flex gap-2">
+                  <input id="composerEdit" type="text" value="泽日生（Christopher Chak）"
+                    class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100" />
+                  <button class="fieldSearchBtn rounded-xl bg-amber-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-amber-700 focus:outline-none focus:ring-4 focus:ring-amber-200" data-field="composer">重新检索</button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">候选条目列表</h2>
+                <p class="text-sm text-slate-500">当存在多个候选项时，可手动选择最准确的条目。</p>
+              </div>
+              <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">按匹配程度排序</span>
+            </div>
+            <div id="candidates" class="mt-4 grid gap-3 md:grid-cols-2"></div>
+          </section>
+
+          <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900">结果与字段映射</h2>
+            <div class="mt-4 grid gap-4 md:grid-cols-2">
+              <div class="rounded-xl bg-slate-50 p-4">
+                <p class="text-sm font-semibold text-slate-900">歌手映射</p>
+                <p class="mt-2 text-sm leading-6 text-slate-600">“林智乐” → 中文维基百科词条 → 字段“歌手”直接命中。</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 p-4">
+                <p class="text-sm font-semibold text-slate-900">作曲人映射</p>
+                <p class="mt-2 text-sm leading-6 text-slate-600">“泽日生（Christopher Chak）” → 中文维基百科词条 / 英文名别名映射 → 字段“作曲人”直接命中。</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="emptyState" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-slate-500" aria-hidden="true">空</div>
+          <h3 class="mt-4 text-lg font-bold text-slate-900">暂无结果</h3>
+          <p class="mt-2 text-sm text-slate-500">请修改关键词后再次搜索，或切换到英文回退模式。</p>
+          <button id="noResultRetryBtn" class="mt-5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200">再次搜索</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    $(function () {
+      let languageMode = 'zh';
+      let loading = true;
+
+      const data = {
+        zh: {
+          title: '中文优先',
+          path: '中文维基百科 → 重定向与别名解析 → 字段提取',
+          status: '已完成中文优先检索',
+          accuracy: '高',
+          suggestions: ['林智乐', '泽日生', '泽日生 Christopher Chak', '林智乐 忘记趁早', '忘记趁早 作曲人'],
+          candidates: [
+            { name: '林智乐', type: '歌手', source: '中文维基百科', score: 98, note: '命中目标条目', url: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82' },
+            { name: '泽日生（Christopher Chak）', type: '作曲人', source: '中文维基百科', score: 99, note: '别名与英文名已映射', url: 'https://zh.wikipedia.org/wiki/%E6%BE%A4%E6%97%A5%E7%94%9F' },
+            { name: 'Christopher Chak', type: '作曲人', source: '英文维基百科 / 中文重定向', score: 88, note: '英文名回退候选', url: 'https://en.wikipedia.org/wiki/Christopher_Chak' },
+            { name: '林智樂', type: '歌手', source: '中文维基百科（繁体重定向）', score: 91, note: '同一实体简繁映射', url: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82' }
+          ]
+        },
+        en: {
+          title: 'English fallback',
+          path: '英文维基百科 → 反查中文别名 → 字段提取',
+          status: '英文回退模式已启用',
+          accuracy: '中',
+          suggestions: ['Felix Lam', 'Christopher Chak', 'Lam Chi Lok', '林智乐', '泽日生'],
+          candidates: [
+            { name: 'Felix Lam', type: '歌手', source: '英文/中文映射', score: 82, note: '英文回退候选', url: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82' },
+            { name: 'Christopher Chak', type: '作曲人', source: '英文维基百科', score: 89, note: '英文条目命中', url: 'https://en.wikipedia.org/wiki/Christopher_Chak' },
+            { name: '林智乐', type: '歌手', source: '中文维基百科', score: 96, note: '中文实体优先', url: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82' },
+            { name: '泽日生（Christopher Chak）', type: '作曲人', source: '中文维基百科', score: 97, note: '中文别名精准匹配', url: 'https://zh.wikipedia.org/wiki/%E6%BE%A4%E6%97%A5%E7%94%9F' }
+          ]
+        }
+      };
+
+      function renderSuggestions() {
+        const items = data[languageMode].suggestions;
+        const html = items.map(item => `
+          <button class="suggestionItem w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 focus:outline-none focus:ring-4 focus:ring-indigo-100" role="option" data-value="${item}">
+            ${item}
+          </button>
+        `).join('');
+        $('#suggestions').html(html);
+      }
+
+      function renderCandidates() {
+        const html = data[languageMode].candidates.map((item, idx) => {
+          const tone = idx < 2 ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-white';
+          const badge = idx < 2 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600';
+          return `
+            <div class="candidateCard rounded-2xl border p-4 ${tone}">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">${item.name}</h3>
+                  <p class="mt-1 text-xs text-slate-500">${item.type} · ${item.source}</p>
+                </div>
+                <span class="rounded-full px-2.5 py-1 text-[11px] font-semibold ${badge}">匹配 ${item.score}%</span>
+              </div>
+              <p class="mt-3 text-sm leading-6 text-slate-600">${item.note}</p>
+              <div class="mt-4 flex items-center justify-between gap-3">
+                <button class="sourceLinkBtn rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-300" data-url="${item.url}">打开来源</button>
+                <button class="selectCandidateBtn rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-200" data-name="${item.name}" data-type="${item.type}">选择此候选</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        $('#candidates').html(html);
+      }
+
+      function setLanguage(mode) {
+        languageMode = mode;
+        if (mode === 'zh') {
+          $('#langZhBtn').addClass('bg-white text-slate-900 shadow-sm').attr('aria-pressed', 'true');
+          $('#langEnBtn').removeClass('bg-white text-slate-900 shadow-sm').addClass('text-slate-600').attr('aria-pressed', 'false');
+        } else {
+          $('#langEnBtn').addClass('bg-white text-slate-900 shadow-sm').attr('aria-pressed', 'true');
+          $('#langZhBtn').removeClass('bg-white text-slate-900 shadow-sm').addClass('text-slate-600').attr('aria-pressed', 'false');
+        }
+        $('#statusText').text(data[mode].status);
+        $('#searchPath').text(data[mode].path);
+        $('#accuracyBadge').text('准确度：' + data[mode].accuracy);
+        renderSuggestions();
+        renderCandidates();
+      }
+
+      function runSearch() {
+        loading = true;
+        $('#loadingPanel').removeClass('hidden');
+        $('#resultsArea').addClass('opacity-50 pointer-events-none');
+        $('#emptyState').addClass('hidden');
+
+        $('#statusText').text('检索中');
+        $('#searchPath').text(languageMode === 'zh' ? '正在搜索中文维基百科并解析字段...' : '正在回退到英文维基百科并进行反查...');
+        $('#statusDot').removeClass('bg-emerald-400 bg-red-400').addClass('bg-amber-400');
+
+        setTimeout(function () {
+          loading = false;
+          $('#loadingPanel').addClass('hidden');
+          $('#resultsArea').removeClass('opacity-50 pointer-events-none');
+
+          const keyword = $.trim($('#searchInput').val() || $('#editInput').val());
+          const isTargetHit = /林智乐|泽日生|Christopher Chak|忘记趁早/i.test(keyword);
+          if (isTargetHit) {
+            $('#matchSummary').text('已命中目标条目：歌手为“林智乐”，作曲人为“泽日生（Christopher Chak）”。');
+            $('#matchStatusTag').text('命中目标').removeClass('bg-rose-600').addClass('bg-emerald-600');
+            $('#confidenceTag').text('置信度：高').removeClass('text-rose-700 ring-rose-200').addClass('text-emerald-700 ring-emerald-200');
+            $('#accuracyBadge').text('准确度：高');
+            $('#statusText').text('搜索完成');
+            $('#searchPath').text(data[languageMode].path);
+            $('#statusDot').removeClass('bg-amber-400 bg-red-400').addClass('bg-emerald-400');
+            $('#singerCard, #composerCard').addClass('ring-2 ring-emerald-200');
+            setTimeout(() => $('#singerCard, #composerCard').removeClass('ring-2 ring-emerald-200'), 1200);
+          } else {
+            $('#matchSummary').text('当前关键词未能直接命中目标条目，建议修改搜索词或切换语言重试。');
+            $('#matchStatusTag').text('未完全命中').removeClass('bg-emerald-600').addClass('bg-rose-600');
+            $('#confidenceTag').text('置信度：中').removeClass('text-emerald-700 ring-emerald-200').addClass('text-rose-700 ring-rose-200');
+            $('#statusText').text('需要纠错');
+            $('#statusDot').removeClass('bg-amber-400 bg-emerald-400').addClass('bg-red-400');
+            $('#emptyState').removeClass('hidden');
+          }
+          renderSuggestions();
+          renderCandidates();
+        }, 900);
+      }
+
+      $('#searchBtn, #retryBtn, #noResultRetryBtn').on('click', function () {
+        $('#searchInput').val($('#editInput').val());
+        runSearch();
+      });
+
+      $('#clearInputBtn').on('click', function () {
+        $('#searchInput').val('').focus();
+      });
+
+      $('#searchInput').on('input', function () {
+        $('#editInput').val($(this).val());
+      });
+
+      $('#editInput').on('input', function () {
+        $('#searchInput').val($(this).val());
+      });
+
+      $('#langZhBtn, #themeHintBtn, #zhOnlyBtn').on('click', function () {
+        setLanguage('zh');
+      });
+
+      $('#langEnBtn').on('click', function () {
+        setLanguage('en');
+      });
+
+      $(document).on('click', '.suggestionItem', function () {
+        const value = $(this).data('value');
+        $('#searchInput, #editInput').val(value);
+        runSearch();
+      });
+
+      $(document).on('click', '.selectCandidateBtn', function () {
+        const name = $(this).data('name');
+        const type = $(this).data('type');
+        if (type === '歌手') $('#singerEdit').val(name);
+        if (type === '作曲人') $('#composerEdit').val(name);
+        $('#statusText').text('已选择候选条目');
+        $('#searchPath').text('已手动选择最准确候选，可继续重新检索对应字段。');
+      });
+
+      $(document).on('click', '.sourceLinkBtn', function () {
+        window.open($(this).data('url'), '_blank', 'noopener');
+      });
+
+      $('.fieldSearchBtn').on('click', function () {
+        const field = $(this).data('field');
+        const q = field === 'singer' ? $('#singerEdit').val() : $('#composerEdit').val();
+        $('#searchInput').val(q);
+        $('#editInput').val(q);
+        runSearch();
+      });
+
+      $('#searchInput, #editInput, #singerEdit, #composerEdit').on('keydown', function (e) {
+        if (e.key === 'Enter' && (e.metaKey || e.ctrlKey || e.target.tagName !== 'TEXTAREA')) {
+          e.preventDefault();
+          $('#searchInput').val($('#editInput').val());
+          runSearch();
+        }
+      });
+
+      renderSuggestions();
+      renderCandidates();
+      setTimeout(function () {
+        loading = false;
+        $('#loadingPanel').addClass('hidden');
+        $('#statusText').text('搜索完成');
+        $('#statusDot').removeClass('bg-amber-400').addClass('bg-emerald-400');
+      }, 700);
+      runSearch();
+    });
+  </script>
+</body>
+</html>
+
+---
+
+ARTICLE ID: article_3
+
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>精准维基百科检索助手</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          boxShadow: {
+            soft: "0 10px 30px rgba(15, 23, 42, 0.08)"
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <div id="appShell" class="min-h-screen">
+    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="grid h-11 w-11 place-items-center rounded-2xl bg-indigo-600 text-white shadow-soft" aria-hidden="true">
+                <span class="text-xl font-bold">维</span>
+              </div>
+              <div>
+                <h1 class="text-xl font-bold tracking-tight text-slate-900">精准维基百科检索助手</h1>
+                <p class="text-sm text-slate-500">简体中文优先 · 歌手与作曲人字段分开解析 · 支持别名映射</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1" role="tablist" aria-label="搜索语言切换">
+              <button id="langZhBtn" class="rounded-lg px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-slate-900 shadow-sm" aria-pressed="true">中文优先</button>
+              <button id="langEnBtn" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-pressed="false">英文回退</button>
+            </div>
+            <button id="themeHintBtn" class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-700 transition hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">中文维基百科优先</button>
+          </div>
+        </div>
+
+        <div class="mt-4 grid gap-3 lg:grid-cols-[1fr_auto]">
+          <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+            <label for="searchInput" class="mb-2 block text-sm font-medium text-slate-700">顶部搜索栏</label>
+            <div class="flex flex-col gap-3 sm:flex-row">
+              <div class="relative flex-1">
+                <input id="searchInput" type="text" value="林智乐 忘记趁早" autocomplete="off"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-base text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                  placeholder="请输入中文歌名、歌手名或相关关键词" aria-describedby="searchHelp" />
+                <button id="clearInputBtn" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800">清空</button>
+              </div>
+              <button id="searchBtn" class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200">
+                <span>立即搜索</span>
+              </button>
+            </div>
+            <div id="searchHelp" class="mt-2 flex flex-wrap gap-2 text-xs text-slate-500">
+              <span class="rounded-full bg-slate-100 px-2 py-1">支持中文关键词</span>
+              <span class="rounded-full bg-slate-100 px-2 py-1">支持别名 / 英文名 / 中文名</span>
+              <span class="rounded-full bg-slate-100 px-2 py-1">优先中文维基百科</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-900 p-4 text-white shadow-sm lg:w-[320px]">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-sm text-slate-300">当前状态</p>
+                <p id="statusText" class="text-lg font-bold">准备检索</p>
+              </div>
+              <div id="statusDot" class="h-3 w-3 rounded-full bg-emerald-400 shadow-[0_0_0_6px_rgba(52,211,153,0.16)]" aria-hidden="true"></div>
+            </div>
+            <div class="mt-3">
+              <div class="mb-2 flex items-center justify-between text-xs text-slate-300">
+                <span>检索路径</span>
+                <span id="accuracyBadge" class="rounded-full bg-white/10 px-2 py-1 text-[11px] font-medium">待确认</span>
+              </div>
+              <p id="searchPath" class="text-sm leading-6 text-slate-200">中文优先策略已启用，准备进行字段解析。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[360px_1fr] lg:px-8">
+      <aside class="space-y-6 lg:sticky lg:top-[170px] lg:h-[calc(100vh-190px)] lg:self-start lg:overflow-auto">
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900">编辑搜索词</h2>
+            <span class="rounded-full bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700">可手动修正</span>
+          </div>
+          <label for="editInput" class="mb-2 block text-sm font-medium text-slate-700">重新搜索词</label>
+          <textarea id="editInput" rows="4"
+            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100">林智乐 忘记趁早</textarea>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button id="retryBtn" class="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-slate-200">重新搜索</button>
+            <button id="zhOnlyBtn" class="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 focus:outline-none focus:ring-4 focus:ring-indigo-100">强制中文优先</button>
+          </div>
+          <p class="mt-3 text-xs leading-5 text-slate-500">提示：若结果不准确，请修改词语后立即重试；系统会重新解析“歌手 / 作曲人”字段。</p>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900">搜索建议与自动补全</h2>
+          <p class="mt-1 text-sm text-slate-500">点击建议可快速填入搜索框。</p>
+          <div id="suggestions" class="mt-4 space-y-2" role="listbox" aria-label="搜索建议"></div>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900">帮助说明</h2>
+          <div class="mt-4 space-y-3 text-sm leading-6 text-slate-600">
+            <p>1. 页面默认使用简体中文，并优先匹配中文维基百科。</p>
+            <p>2. 搜索结果会分别显示“歌手”“作曲人”，并标注来源与置信度。</p>
+            <p>3. 若出现歧义，会提供候选条目供你手动选择。</p>
+            <p>4. 支持中文名、英文名、别名映射，例如“泽日生（Christopher Chak）”。</p>
+          </div>
+        </section>
+      </aside>
+
+      <section class="space-y-6">
+        <div id="loadingPanel" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex items-center gap-4">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700">
+              <svg class="h-6 w-6 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" class="stroke-current opacity-25" stroke-width="4"></circle>
+                <path d="M22 12a10 10 0 0 0-10-10" class="stroke-current" stroke-width="4" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">正在加载与解析中</h2>
+              <p class="text-sm text-slate-500">优先搜索中文维基百科，随后解析字段并匹配别名。</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="resultsArea" class="space-y-6">
+          <section class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 class="text-lg font-bold text-emerald-900">匹配确认</h2>
+                <p id="matchSummary" class="text-sm text-emerald-800">已命中目标条目：歌手为“林智乐”，作曲人为“泽日生（Christopher Chak）”。</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="matchStatusTag" class="rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">命中目标</span>
+                <span id="confidenceTag" class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">置信度：高</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid gap-6 xl:grid-cols-2">
+            <article id="singerCard" class="rounded-2xl border border-sky-200 bg-white p-5 shadow-sm transition">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-sm font-medium text-sky-600">歌手字段</p>
+                  <h3 class="mt-1 text-2xl font-bold text-slate-900">林智乐</h3>
+                  <p class="mt-1 text-sm text-slate-500">中文名优先匹配，支持别名与重定向解析。</p>
+                </div>
+                <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700">已确认</span>
+              </div>
+
+              <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                <div class="rounded-xl bg-sky-50 p-4">
+                  <p class="text-xs font-medium text-sky-700">来源</p>
+                  <p class="mt-1 text-sm text-slate-800">中文维基百科</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">匹配方式</p>
+                  <p class="mt-1 text-sm text-slate-800">中文词条 + 关键词“歌手”</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">别名提示</p>
+                  <p class="mt-1 text-sm text-slate-800">Felix Lam / 林智樂</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">可信度</p>
+                  <p class="mt-1 text-sm text-slate-800">高：中文页面直接命中</p>
+                </div>
+              </div>
+
+              <div class="mt-5 rounded-xl border border-sky-100 bg-sky-50 p-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-sm font-semibold text-sky-900">来源链接</p>
+                  <button class="sourceLinkBtn rounded-lg border border-sky-200 bg-white px-3 py-1.5 text-xs font-medium text-sky-700 transition hover:bg-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-300" data-url="https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82">打开词条</button>
+                </div>
+                <p class="mt-2 text-sm text-sky-800">已根据中文维基百科页面优先判定“林智乐”为目标歌手条目。</p>
+              </div>
+
+              <div class="mt-4">
+                <label for="singerEdit" class="mb-2 block text-sm font-medium text-slate-700">字段级编辑</label>
+                <div class="flex gap-2">
+                  <input id="singerEdit" type="text" value="林智乐"
+                    class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-100" />
+                  <button class="fieldSearchBtn rounded-xl bg-sky-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 focus:outline-none focus:ring-4 focus:ring-sky-200" data-field="singer">重新检索</button>
+                </div>
+              </div>
+            </article>
+
+            <article id="composerCard" class="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-sm font-medium text-amber-600">作曲人字段</p>
+                  <h3 class="mt-1 text-2xl font-bold text-slate-900">泽日生 <span class="text-base font-medium text-slate-500">（Christopher Chak）</span></h3>
+                  <p class="mt-1 text-sm text-slate-500">优先中文词条，同时保留英文名映射。</p>
+                </div>
+                <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">已确认</span>
+              </div>
+
+              <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                <div class="rounded-xl bg-amber-50 p-4">
+                  <p class="text-xs font-medium text-amber-700">来源</p>
+                  <p class="mt-1 text-sm text-slate-800">中文维基百科</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">匹配方式</p>
+                  <p class="mt-1 text-sm text-slate-800">别名“泽日生” / 英文名“Christopher Chak”</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">歧义处理</p>
+                  <p class="mt-1 text-sm text-slate-800">已识别重定向与中文别名</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                  <p class="text-xs font-medium text-slate-700">可信度</p>
+                  <p class="mt-1 text-sm text-slate-800">高：中文页面直接命中</p>
+                </div>
+              </div>
+
+              <div class="mt-5 rounded-xl border border-amber-100 bg-amber-50 p-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-sm font-semibold text-amber-900">来源链接</p>
+                  <button class="sourceLinkBtn rounded-lg border border-amber-200 bg-white px-3 py-1.5 text-xs font-medium text-amber-700 transition hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-300" data-url="https://zh.wikipedia.org/wiki/%E6%BE%A4%E6%97%A5%E7%94%9F">打开词条</button>
+                </div>
+                <p class="mt-2 text-sm text-amber-800">“泽日生”与“Christopher Chak”已建立同一实体映射，适合字段核对。</p>
+              </div>
+
+              <div class="mt-4">
+                <label for="composerEdit" class="mb-2 block text-sm font-medium text-slate-700">字段级编辑</label>
+                <div class="flex gap-2">
+                  <input id="composerEdit" type="text" value="泽日生（Christopher Chak）"
+                    class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100" />
+                  <button class="fieldSearchBtn rounded-xl bg-amber-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-amber-700 focus:outline-none focus:ring-4 focus:ring-amber-200" data-field="composer">重新检索</button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">候选条目列表</h2>
+                <p class="text-sm text-slate-500">当存在多个候选项时，可手动选择最准确的条目。</p>
+              </div>
+              <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">按匹配程度排序</span>
+            </div>
+            <div id="candidates" class="mt-4 grid gap-3 md:grid-cols-2"></div>
+          </section>
+
+          <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900">结果与字段映射</h2>
+            <div class="mt-4 grid gap-4 md:grid-cols-2">
+              <div class="rounded-xl bg-slate-50 p-4">
+                <p class="text-sm font-semibold text-slate-900">歌手映射</p>
+                <p class="mt-2 text-sm leading-6 text-slate-600">“林智乐” → 中文维基百科词条 → 字段“歌手”直接命中。</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 p-4">
+                <p class="text-sm font-semibold text-slate-900">作曲人映射</p>
+                <p class="mt-2 text-sm leading-6 text-slate-600">“泽日生（Christopher Chak）” → 中文维基百科词条 / 英文名别名映射 → 字段“作曲人”直接命中。</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="emptyState" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-slate-500" aria-hidden="true">空</div>
+          <h3 class="mt-4 text-lg font-bold text-slate-900">暂无结果</h3>
+          <p class="mt-2 text-sm text-slate-500">请修改关键词后再次搜索，或切换到英文回退模式。</p>
+          <button id="noResultRetryBtn" class="mt-5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200">再次搜索</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    $(function () {
+      let languageMode = 'zh';
+      let loading = true;
+
+      const data = {
+        zh: {
+          title: '中文优先',
+          path: '中文维基百科 → 重定向与别名解析 → 字段提取',
+          status: '已完成中文优先检索',
+          accuracy: '高',
+          suggestions: ['林智乐', '泽日生', '泽日生 Christopher Chak', '林智乐 忘记趁早', '忘记趁早 作曲人'],
+          candidates: [
+            { name: '林智乐', type: '歌手', source: '中文维基百科', score: 98, note: '命中目标条目', url: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82' },
+            { name: '泽日生（Christopher Chak）', type: '作曲人', source: '中文维基百科', score: 99, note: '别名与英文名已映射', url: 'https://zh.wikipedia.org/wiki/%E6%BE%A4%E6%97%A5%E7%94%9F' },
+            { name: 'Christopher Chak', type: '作曲人', source: '英文维基百科 / 中文重定向', score: 88, note: '英文名回退候选', url: 'https://en.wikipedia.org/wiki/Christopher_Chak' },
+            { name: '林智樂', type: '歌手', source: '中文维基百科（繁体重定向）', score: 91, note: '同一实体简繁映射', url: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82' }
+          ]
+        },
+        en: {
+          title: 'English fallback',
+          path: '英文维基百科 → 反查中文别名 → 字段提取',
+          status: '英文回退模式已启用',
+          accuracy: '中',
+          suggestions: ['Felix Lam', 'Christopher Chak', 'Lam Chi Lok', '林智乐', '泽日生'],
+          candidates: [
+            { name: 'Felix Lam', type: '歌手', source: '英文/中文映射', score: 82, note: '英文回退候选', url: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82' },
+            { name: 'Christopher Chak', type: '作曲人', source: '英文维基百科', score: 89, note: '英文条目命中', url: 'https://en.wikipedia.org/wiki/Christopher_Chak' },
+            { name: '林智乐', type: '歌手', source: '中文维基百科', score: 96, note: '中文实体优先', url: 'https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%BA%E6%A8%82' },
+            { name: '泽日生（Christopher Chak）', type: '作曲人', source: '中文维基百科', score: 97, note: '中文别名精准匹配', url: 'https://zh.wikipedia.org/wiki/%E6%BE%A4%E6%97%A5%E7%94%9F' }
+          ]
+        }
+      };
+
+      function renderSuggestions() {
+        const items = data[languageMode].suggestions;
+        const html = items.map(item => `
+          <button class="suggestionItem w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 focus:outline-none focus:ring-4 focus:ring-indigo-100" role="option" data-value="${item}">
+            ${item}
+          </button>
+        `).join('');
+        $('#suggestions').html(html);
+      }
+
+      function renderCandidates() {
+        const html = data[languageMode].candidates.map((item, idx) => {
+          const tone = idx < 2 ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-white';
+          const badge = idx < 2 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600';
+          return `
+            <div class="candidateCard rounded-2xl border p-4 ${tone}">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">${item.name}</h3>
+                  <p class="mt-1 text-xs text-slate-500">${item.type} · ${item.source}</p>
+                </div>
+                <span class="rounded-full px-2.5 py-1 text-[11px] font-semibold ${badge}">匹配 ${item.score}%</span>
+              </div>
+              <p class="mt-3 text-sm leading-6 text-slate-600">${item.note}</p>
+              <div class="mt-4 flex items-center justify-between gap-3">
+                <button class="sourceLinkBtn rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-300" data-url="${item.url}">打开来源</button>
+                <button class="selectCandidateBtn rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-200" data-name="${item.name}" data-type="${item.type}">选择此候选</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        $('#candidates').html(html);
+      }
+
+      function setLanguage(mode) {
+        languageMode = mode;
+        if (mode === 'zh') {
+          $('#langZhBtn').addClass('bg-white text-slate-900 shadow-sm').attr('aria-pressed', 'true');
+          $('#langEnBtn').removeClass('bg-white text-slate-900 shadow-sm').addClass('text-slate-600').attr('aria-pressed', 'false');
+        } else {
+          $('#langEnBtn').addClass('bg-white text-slate-900 shadow-sm').attr('aria-pressed', 'true');
+          $('#langZhBtn').removeClass('bg-white text-slate-900 shadow-sm').addClass('text-slate-600').attr('aria-pressed', 'false');
+        }
+        $('#statusText').text(data[mode].status);
+        $('#searchPath').text(data[mode].path);
+        $('#accuracyBadge').text('准确度：' + data[mode].accuracy);
+        renderSuggestions();
+        renderCandidates();
+      }
+
+      function runSearch() {
+        loading = true;
+        $('#loadingPanel').removeClass('hidden');
+        $('#resultsArea').addClass('opacity-50 pointer-events-none');
+        $('#emptyState').addClass('hidden');
+
+        $('#statusText').text('检索中');
+        $('#searchPath').text(languageMode === 'zh' ? '正在搜索中文维基百科并解析字段...' : '正在回退到英文维基百科并进行反查...');
+        $('#statusDot').removeClass('bg-emerald-400 bg-red-400').addClass('bg-amber-400');
+
+        setTimeout(function () {
+          loading = false;
+          $('#loadingPanel').addClass('hidden');
+          $('#resultsArea').removeClass('opacity-50 pointer-events-none');
+
+          const keyword = $.trim($('#searchInput').val() || $('#editInput').val());
+          const isTargetHit = /林智乐|泽日生|Christopher Chak|忘记趁早/i.test(keyword);
+          if (isTargetHit) {
+            $('#matchSummary').text('已命中目标条目：歌手为“林智乐”，作曲人为“泽日生（Christopher Chak）”。');
+            $('#matchStatusTag').text('命中目标').removeClass('bg-rose-600').addClass('bg-emerald-600');
+            $('#confidenceTag').text('置信度：高').removeClass('text-rose-700 ring-rose-200').addClass('text-emerald-700 ring-emerald-200');
+            $('#accuracyBadge').text('准确度：高');
+            $('#statusText').text('搜索完成');
+            $('#searchPath').text(data[languageMode].path);
+            $('#statusDot').removeClass('bg-amber-400 bg-red-400').addClass('bg-emerald-400');
+            $('#singerCard, #composerCard').addClass('ring-2 ring-emerald-200');
+            setTimeout(() => $('#singerCard, #composerCard').removeClass('ring-2 ring-emerald-200'), 1200);
+          } else {
+            $('#matchSummary').text('当前关键词未能直接命中目标条目，建议修改搜索词或切换语言重试。');
+            $('#matchStatusTag').text('未完全命中').removeClass('bg-emerald-600').addClass('bg-rose-600');
+            $('#confidenceTag').text('置信度：中').removeClass('text-emerald-700 ring-emerald-200').addClass('text-rose-700 ring-rose-200');
+            $('#statusText').text('需要纠错');
+            $('#statusDot').removeClass('bg-amber-400 bg-emerald-400').addClass('bg-red-400');
+            $('#emptyState').removeClass('hidden');
+          }
+          renderSuggestions();
+          renderCandidates();
+        }, 900);
+      }
+
+      $('#searchBtn, #retryBtn, #noResultRetryBtn').on('click', function () {
+        $('#searchInput').val($('#editInput').val());
+        runSearch();
+      });
+
+      $('#clearInputBtn').on('click', function () {
+        $('#searchInput').val('').focus();
+      });
+
+      $('#searchInput').on('input', function () {
+        $('#editInput').val($(this).val());
+      });
+
+      $('#editInput').on('input', function () {
+        $('#searchInput').val($(this).val());
+      });
+
+      $('#langZhBtn, #themeHintBtn, #zhOnlyBtn').on('click', function () {
+        setLanguage('zh');
+      });
+
+      $('#langEnBtn').on('click', function () {
+        setLanguage('en');
+      });
+
+      $(document).on('click', '.suggestionItem', function () {
+        const value = $(this).data('value');
+        $('#searchInput, #editInput').val(value);
+        runSearch();
+      });
+
+      $(document).on('click', '.selectCandidateBtn', function () {
+        const name = $(this).data('name');
+        const type = $(this).data('type');
+        if (type === '歌手') $('#singerEdit').val(name);
+        if (type === '作曲人') $('#composerEdit').val(name);
+        $('#statusText').text('已选择候选条目');
+        $('#searchPath').text('已手动选择最准确候选，可继续重新检索对应字段。');
+      });
+
+      $(document).on('click', '.sourceLinkBtn', function () {
+        window.open($(this).data('url'), '_blank', 'noopener');
+      });
+
+      $('.fieldSearchBtn').on('click', function () {
+        const field = $(this).data('field');
+        const q = field === 'singer' ? $('#singerEdit').val() : $('#composerEdit').val();
+        $('#searchInput').val(q);
+        $('#editInput').val(q);
+        runSearch();
+      });
+
+      $('#searchInput, #editInput, #singerEdit, #composerEdit').on('keydown', function (e) {
+        if (e.key === 'Enter' && (e.metaKey || e.ctrlKey || e.target.tagName !== 'TEXTAREA')) {
+          e.preventDefault();
+          $('#searchInput').val($('#editInput').val());
+          runSearch();
+        }
+      });
+
+      renderSuggestions();
+      renderCandidates();
+      setTimeout(function () {
+        loading = false;
+        $('#loadingPanel').addClass('hidden');
+        $('#statusText').text('搜索完成');
+        $('#statusDot').removeClass('bg-amber-400').addClass('bg-emerald-400');
+      }, 700);
+      runSearch();
+    });
+  </script>
+</body>
+</html>
+
+Evaluation Guidelines:
+1. For each metric:
+   - Score: 0-100 (100 being perfect)
+   - Comment: One concise sentence (max 100 characters)
+   - Focus on specific, measurable aspects
+
+2. Content Preferences:
+   - Score: 0-100 based on how well it matches user's content preferences
+   - Comment: One sentence explaining the match
+
+3. Style Preferences:
+   - Score: 0-100 based on how well it matches user's style preferences
+   - Comment: One sentence explaining the match
+
+4. Overall Evaluation:
+   - Total Score: 0-100
+   - Strengths: List of one-sentence key strengths
+   - Weaknesses: List of one-sentence key weaknesses
+
+5. Best Article Selection:
+   - Choose the article with highest total score
+   - Provide one-sentence justification
+
+Scoring Scale:
+- 90-100: Excellent implementation
+- 80-89: Very good implementation
+- 70-79: Good implementation
+- 60-69: Satisfactory implementation
+- Below 60: Needs improvement
+
+IMPORTANT:
+- Keep all comments and justifications to one sentence
+- Focus on specific, measurable aspects
+- Be objective and consistent in scoring
+- Consider both technical and user experience aspects
+- Ensure content and style preferences are properly evaluated

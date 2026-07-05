@@ -1,0 +1,580 @@
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>原页面整合林智乐与泽日生</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+  <main id="pageShell" class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <header id="pageHeader" class="rounded-3xl border border-slate-200 bg-white/95 p-6 shadow-sm shadow-slate-200/60 backdrop-blur">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 rounded-full bg-sky-50 px-3 py-1 text-sm font-medium text-sky-700 ring-1 ring-inset ring-sky-200">
+            <span class="inline-block h-2 w-2 rounded-full bg-sky-500"></span>
+            原页面基础上整合林智乐与泽日生
+          </div>
+          <div>
+            <h1 id="pageTitle" class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">原页面基础上整合林智乐与泽日生</h1>
+            <p id="pageSubtitle" class="mt-2 max-w-3xl text-sm leading-6 text-slate-600 sm:text-base">
+              保留原有叙事主线，同时将林智乐与泽日生自然嵌入同一页面结构中，支持并列对比、独立介绍与统一预览。
+            </p>
+          </div>
+        </div>
+
+        <div class="w-full max-w-3xl space-y-4 lg:w-auto lg:min-w-[28rem]">
+          <div id="modeToggleGroup" class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <button id="originalModeButton" type="button" class="toggle-button rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2" aria-pressed="false">
+              只看原内容
+            </button>
+            <button id="combinedModeButton" type="button" class="toggle-button toggle-button-primary rounded-2xl border border-sky-500 bg-sky-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2" aria-pressed="true">
+              整合查看
+            </button>
+            <button id="artistsModeButton" type="button" class="toggle-button rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2" aria-pressed="false">
+              只看艺人补充
+            </button>
+          </div>
+
+          <div id="statusBadgeRow" class="flex flex-wrap gap-2">
+            <span id="originalContentStatusBadge" class="status-badge status-badge-original inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+              原内容：保留中
+            </span>
+            <span id="artistContentStatusBadge" class="status-badge status-badge-new inline-flex items-center gap-2 rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700 ring-1 ring-inset ring-violet-200">
+              <span class="h-2 w-2 rounded-full bg-violet-500"></span>
+              新增内容：待确认
+            </span>
+            <span id="integrationStatusBadge" class="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 ring-1 ring-inset ring-amber-200">
+              <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+              <span id="artistIntegrationStatus">整合展示中</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="stepGuidePanel" class="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/60">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 id="stepGuideTitle" class="text-lg font-bold text-slate-900">整合确认步骤</h2>
+          <p class="mt-1 text-sm text-slate-600">引导你确认新增内容是嵌入原页面，而不是只在末尾简单提及。</p>
+        </div>
+        <div class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+          当前步骤：<span id="currentStepLabel">1 / 4</span>
+        </div>
+      </div>
+      <ol id="stepGuideList" class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+        <li id="stepOne" class="step-item rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700 ring-1 ring-inset ring-transparent transition">
+          保留原页面核心结构，不破坏原有叙事。
+        </li>
+        <li id="stepTwo" class="step-item rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700 ring-1 ring-inset ring-transparent transition">
+          将林智乐与泽日生自然嵌入同一页面结构。
+        </li>
+        <li id="stepThree" class="step-item rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700 ring-1 ring-inset ring-transparent transition">
+          检查对比区，确认三者关系清晰。
+        </li>
+        <li id="stepFour" class="step-item rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700 ring-1 ring-inset ring-transparent transition">
+          预览并保存，确认整合成功。
+        </li>
+      </ol>
+    </section>
+
+    <section id="contentBody" class="mt-6 grid gap-6">
+      <section id="originalRetentionSection" class="original-section rounded-3xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/60">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div class="max-w-3xl">
+            <h2 id="originalSectionTitle" class="text-lg font-bold text-slate-900">原内容保留区</h2>
+            <p id="originalSectionDescription" class="mt-1 text-sm leading-6 text-slate-600">
+              此区域保持原页面的核心结构、标题层级和叙事节奏，新增林智乐与泽日生内容会以嵌入方式出现在相关段落之后或旁侧。
+            </p>
+          </div>
+          <div class="rounded-2xl bg-slate-100 px-4 py-3 text-sm text-slate-700">
+            状态：<span id="originalPageContentStatus" class="font-semibold">保留中</span>
+          </div>
+        </div>
+
+        <article id="originalMainContent" class="mt-5 rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+            <div>
+              <h3 id="originalContentTitle" class="text-base font-bold text-slate-900">原页面主内容</h3>
+              <p id="originalContentText" class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
+                这里保持第一个页面的原始内容逻辑与信息层级，并在其后自然补充两位艺人的信息，使整体叙事连续。
+              </p>
+            </div>
+            <div class="flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-medium text-slate-500 ring-1 ring-inset ring-slate-200">
+              <span class="h-2 w-2 rounded-full bg-sky-500"></span>
+              保留原始页面节奏
+            </div>
+          </div>
+
+          <div class="mt-5 grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl bg-white p-4 ring-1 ring-inset ring-slate-200">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">叙事主线</div>
+              <p class="mt-2 text-sm leading-6 text-slate-700">
+                原内容作为基底，保持可读性与结构连续，新增内容围绕同一主题向下延展，而不是拆成另一页。
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white p-4 ring-1 ring-inset ring-slate-200">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">内容承接</div>
+              <p class="mt-2 text-sm leading-6 text-slate-700">
+                两位艺人的信息会直接嵌入主内容后方和对比区中，形成同页联动关系。
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <aside id="insertHighlightBanner" class="highlight-banner rounded-3xl border border-dashed border-amber-300 bg-amber-50 p-6">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-3xl">
+            <h2 id="insertHighlightTitle" class="text-lg font-bold text-amber-900">新增位置提示</h2>
+            <p id="insertHighlightText" class="mt-1 text-sm leading-6 text-amber-800">
+              林智乐与泽日生的内容并非独立页面，而是被嵌入到原页面结构中，与原内容保持连续、并列和关联展示。
+            </p>
+          </div>
+          <button id="toggleHighlightButton" type="button" class="rounded-2xl bg-amber-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2">
+            关闭高亮提示
+          </button>
+        </div>
+      </aside>
+
+      <section id="artistGridSection" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/60">
+        <div class="flex flex-col gap-2">
+          <h2 id="artistGridTitle" class="text-lg font-bold text-slate-900">艺人专属内容区</h2>
+          <p id="artistGridDescription" class="text-sm leading-6 text-slate-600">
+            以下内容在同一页面中自然展开，支持独立介绍、与原内容关联和并列对比。
+          </p>
+        </div>
+
+        <div class="mt-5 grid gap-5 lg:grid-cols-2">
+          <article id="linZhileCard" class="artist-card artist-card-accent overflow-hidden rounded-3xl border border-sky-200 bg-gradient-to-br from-sky-50 to-white p-5 transition duration-300">
+            <header id="linZhileCardHeader" class="flex items-start justify-between gap-4">
+              <div>
+                <h3 id="linZhileName" class="text-xl font-bold text-slate-900">林智乐</h3>
+                <div class="mt-2 inline-flex items-center gap-2 rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700">
+                  <span class="h-2 w-2 rounded-full bg-sky-500"></span>
+                  新增内容
+                </div>
+              </div>
+              <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-sky-700 ring-1 ring-inset ring-sky-200">与原页面主线相连</span>
+            </header>
+
+            <p id="linZhileSummary" class="card-summary mt-4 text-sm leading-6 text-slate-700">
+              以卡片式信息层级呈现林智乐的简介与内容归属，并与原页面叙事保持关联。
+            </p>
+
+            <ul id="linZhileMetaList" class="meta-list mt-4 space-y-2 text-sm text-slate-700">
+              <li id="linZhileMetaItemOne" class="meta-item flex items-start gap-2 rounded-2xl bg-white/80 p-3 ring-1 ring-inset ring-slate-200">
+                <span class="mt-1 h-2 w-2 rounded-full bg-sky-500"></span>
+                <span>内容归属：与原页面主线相连</span>
+              </li>
+              <li id="linZhileMetaItemTwo" class="meta-item flex items-start gap-2 rounded-2xl bg-white/80 p-3 ring-1 ring-inset ring-slate-200">
+                <span class="mt-1 h-2 w-2 rounded-full bg-sky-500"></span>
+                <span>展示形式：可展开、可对比</span>
+              </li>
+            </ul>
+
+            <button id="linZhileExpandButton" type="button" class="mt-4 inline-flex items-center gap-2 rounded-2xl border border-sky-200 bg-white px-4 py-3 text-sm font-semibold text-sky-700 transition hover:bg-sky-50 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2" aria-expanded="true">
+              <span class="lin-toggle-text">折叠详情</span>
+            </button>
+
+            <div id="linZhileDetailPanel" class="detail-panel mt-4 overflow-hidden rounded-2xl border border-sky-100 bg-white p-4">
+              <p id="linZhileDetailText" class="detail-text text-sm leading-6 text-slate-700">
+                详细内容区域用于补充更完整的介绍信息，并将其与原页面对应内容建立视觉与语义联系。可以把它理解为原有页面中的自然延伸段落，而不是单独拆分的附加页。
+              </p>
+              <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-xl bg-sky-50 p-3 text-sm text-slate-700 ring-1 ring-inset ring-sky-100">
+                  <div class="text-xs font-semibold uppercase tracking-wider text-sky-700">独立介绍</div>
+                  <p class="mt-1 leading-6">清晰呈现林智乐信息层级，方便单独阅读。</p>
+                </div>
+                <div class="rounded-xl bg-sky-50 p-3 text-sm text-slate-700 ring-1 ring-inset ring-sky-100">
+                  <div class="text-xs font-semibold uppercase tracking-wider text-sky-700">关联叙事</div>
+                  <p class="mt-1 leading-6">与原内容和另一位艺人形成同页语境。</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="zeRiShengCard" class="artist-card artist-card-secondary overflow-hidden rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-50 to-white p-5 transition duration-300">
+            <header id="zeRiShengCardHeader" class="flex items-start justify-between gap-4">
+              <div>
+                <h3 id="zeRiShengName" class="text-xl font-bold text-slate-900">泽日生</h3>
+                <div class="mt-2 inline-flex items-center gap-2 rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-700">
+                  <span class="h-2 w-2 rounded-full bg-violet-500"></span>
+                  新增内容
+                </div>
+              </div>
+              <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-violet-700 ring-1 ring-inset ring-violet-200">与林智乐并列展示</span>
+            </header>
+
+            <p id="zeRiShengSummary" class="card-summary mt-4 text-sm leading-6 text-slate-700">
+              以统一视觉风格呈现泽日生的简介与内容归属，并与林智乐形成自然并列。
+            </p>
+
+            <ul id="zeRiShengMetaList" class="meta-list mt-4 space-y-2 text-sm text-slate-700">
+              <li id="zeRiShengMetaItemOne" class="meta-item flex items-start gap-2 rounded-2xl bg-white/80 p-3 ring-1 ring-inset ring-slate-200">
+                <span class="mt-1 h-2 w-2 rounded-full bg-violet-500"></span>
+                <span>内容归属：与原页面叙事相容</span>
+              </li>
+              <li id="zeRiShengMetaItemTwo" class="meta-item flex items-start gap-2 rounded-2xl bg-white/80 p-3 ring-1 ring-inset ring-slate-200">
+                <span class="mt-1 h-2 w-2 rounded-full bg-violet-500"></span>
+                <span>展示形式：支持折叠与预览</span>
+              </li>
+            </ul>
+
+            <button id="zeRiShengExpandButton" type="button" class="mt-4 inline-flex items-center gap-2 rounded-2xl border border-violet-200 bg-white px-4 py-3 text-sm font-semibold text-violet-700 transition hover:bg-violet-50 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2" aria-expanded="true">
+              <span class="zr-toggle-text">折叠详情</span>
+            </button>
+
+            <div id="zeRiShengDetailPanel" class="detail-panel mt-4 overflow-hidden rounded-2xl border border-violet-100 bg-white p-4">
+              <p id="zeRiShengDetailText" class="detail-text text-sm leading-6 text-slate-700">
+                详细内容区域用于补充更完整的介绍信息，并将其与原页面对应内容建立视觉与语义联系。它在页面中应承担“补充原结构”的角色，而不是仅作末尾补充。
+              </p>
+              <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-xl bg-violet-50 p-3 text-sm text-slate-700 ring-1 ring-inset ring-violet-100">
+                  <div class="text-xs font-semibold uppercase tracking-wider text-violet-700">并列关系</div>
+                  <p class="mt-1 leading-6">与林智乐共同形成新增内容层级。</p>
+                </div>
+                <div class="rounded-xl bg-violet-50 p-3 text-sm text-slate-700 ring-1 ring-inset ring-violet-100">
+                  <div class="text-xs font-semibold uppercase tracking-wider text-violet-700">预览确认</div>
+                  <p class="mt-1 leading-6">在保存前可检查整合效果与布局顺序。</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="comparisonSection" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/60">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 id="comparisonSectionTitle" class="text-lg font-bold text-slate-900">对比展示区</h2>
+            <p id="comparisonSectionDescription" class="mt-1 text-sm leading-6 text-slate-600">
+              这里用于对照原内容与新增艺人内容，强调三者在同一页面中的关系，而不是拆分为独立页面。
+            </p>
+          </div>
+          <button id="comparisonToggleButton" type="button" class="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2" aria-expanded="true">
+            折叠对比
+          </button>
+        </div>
+
+        <div id="comparisonTable" class="mt-5 grid gap-4 lg:grid-cols-3">
+          <div id="comparisonOriginalColumn" class="comparison-column comparison-column-original rounded-3xl border border-slate-200 bg-slate-50 p-5">
+            <h3 id="comparisonOriginalLabel" class="text-base font-bold text-slate-900">原内容</h3>
+            <p id="comparisonOriginalText" class="mt-2 text-sm leading-6 text-slate-700">
+              保留原有第一个页面的叙事、标题层级与主要信息。
+            </p>
+          </div>
+          <div id="comparisonLinZhileColumn" class="comparison-column comparison-column-new rounded-3xl border border-sky-200 bg-sky-50 p-5">
+            <h3 id="comparisonLinZhileLabel" class="text-base font-bold text-slate-900">林智乐</h3>
+            <p id="comparisonLinZhileText" class="mt-2 text-sm leading-6 text-slate-700">
+              作为新增内容之一，嵌入到原页面结构中，保持与主线叙事一致。
+            </p>
+          </div>
+          <div id="comparisonZeRiShengColumn" class="comparison-column comparison-column-new rounded-3xl border border-violet-200 bg-violet-50 p-5">
+            <h3 id="comparisonZeRiShengLabel" class="text-base font-bold text-slate-900">泽日生</h3>
+            <p id="comparisonZeRiShengText" class="mt-2 text-sm leading-6 text-slate-700">
+              作为新增内容之一，与林智乐并列展示，强化同页整合感。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="editorHintSection" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/60">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div class="max-w-3xl">
+            <h2 id="editorHintTitle" class="text-lg font-bold text-slate-900">编辑提示</h2>
+            <p id="editorHintText" class="mt-1 text-sm leading-6 text-slate-600">
+              请将林智乐与泽日生的内容作为原页面结构的一部分进行补充，避免只在末尾添加简单文字提及。建议通过卡片、对比和展开区形成完整信息层级。
+            </p>
+          </div>
+          <div class="flex items-center gap-2 rounded-2xl bg-slate-100 px-4 py-3 text-sm text-slate-700">
+            <span class="h-2 w-2 rounded-full bg-rose-500"></span>
+            结构提醒：<span id="structureReminderState" class="font-semibold">未触发</span>
+          </div>
+        </div>
+
+        <div id="structureWarning" class="warning-banner mt-4 hidden rounded-2xl border border-rose-200 bg-rose-50 p-4">
+          <p id="structureWarningText" class="warning-text text-sm leading-6 text-rose-700">
+            提醒：当前新增内容过于单薄。请将林智乐与泽日生内容嵌入原页面结构中，并补充卡片、对比与展开信息。
+          </p>
+        </div>
+
+        <div class="mt-5 grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-sm font-semibold text-slate-900">结构要求</div>
+            <p class="mt-2 text-sm leading-6 text-slate-600">
+              新内容应出现在原结构内，而非单纯追加一段简介文本。
+            </p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-sm font-semibold text-slate-900">显示逻辑</div>
+            <p class="mt-2 text-sm leading-6 text-slate-600">
+              通过切换、折叠和对比，让三者的关系在一页中清晰可见。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="previewSection" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/60">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 id="previewSectionTitle" class="text-lg font-bold text-slate-900">预览确认区</h2>
+            <p id="previewSectionDescription" class="mt-1 text-sm leading-6 text-slate-600">
+              在保存前检查原内容与新增内容是否自然衔接、层级是否清晰、移动端是否可折叠展示。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="openPreviewButton" type="button" class="primary-button rounded-2xl bg-sky-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2">
+              打开预览
+            </button>
+            <button id="closePreviewButton" type="button" class="secondary-button rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2">
+              关闭预览
+            </button>
+            <button id="saveButton" type="button" class="primary-button primary-button-success rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2">
+              保存整合结果
+            </button>
+          </div>
+        </div>
+
+        <div id="previewPanel" class="preview-panel mt-5 hidden rounded-3xl border border-slate-200 bg-slate-50 p-5">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-semibold text-slate-900">整合预览</div>
+              <p class="mt-1 text-sm text-slate-600">原内容、林智乐、泽日生将以同页结构呈现。</p>
+            </div>
+            <div class="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-200">
+              预览状态：<span id="previewStateText">已打开</span>
+            </div>
+          </div>
+
+          <div class="mt-4 grid gap-4 lg:grid-cols-3">
+            <div class="rounded-2xl bg-white p-4 ring-1 ring-inset ring-slate-200">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">原内容保留</div>
+              <p class="mt-2 text-sm leading-6 text-slate-700">原页面结构完整保留，保持第一页面的逻辑主轴。</p>
+            </div>
+            <div class="rounded-2xl bg-white p-4 ring-1 ring-inset ring-sky-200">
+              <div class="text-xs font-semibold uppercase tracking-wider text-sky-600">林智乐内容</div>
+              <p class="mt-2 text-sm leading-6 text-slate-700">在主内容后方与艺人区中自然出现，并可展开查看。</p>
+            </div>
+            <div class="rounded-2xl bg-white p-4 ring-1 ring-inset ring-violet-200">
+              <div class="text-xs font-semibold uppercase tracking-wider text-violet-600">泽日生内容</div>
+              <p class="mt-2 text-sm leading-6 text-slate-700">与林智乐形成并列关系，同时与原页面形成关联。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <div id="saveSuccessToast" class="toast-success pointer-events-none fixed bottom-4 right-4 hidden max-w-sm rounded-2xl bg-emerald-600 px-4 py-3 text-white shadow-lg shadow-emerald-900/20">
+      <p id="saveSuccessText" class="toast-text text-sm font-medium">整合成功：林智乐与泽日生内容已自然融入原页面结构。</p>
+    </div>
+  </main>
+
+  <script>
+    $(function () {
+      const state = {
+        activeContentMode: 'combined',
+        isLinZhileSectionExpanded: true,
+        isZeRiShengSectionExpanded: true,
+        isComparisonExpanded: true,
+        isEditHintVisible: true,
+        isPreviewPanelOpen: false,
+        isSaveSuccessVisible: false,
+        isStructureWarningVisible: false,
+        layoutMode: window.innerWidth < 768 ? 'mobile' : 'desktop',
+        currentStepIndex: 0,
+        originalPageContentStatus: '保留中',
+        artistIntegrationStatus: '整合展示中',
+        highlightNewInsertions: true
+      };
+
+      function updateStepUI() {
+        $('.step-item').removeClass('ring-2 ring-sky-400 bg-sky-50 border-sky-200 text-slate-900');
+        const stepMap = [
+          '#stepOne', '#stepTwo', '#stepThree', '#stepFour'
+        ];
+        const activeIndex = Math.max(0, Math.min(3, state.currentStepIndex));
+        $(stepMap[activeIndex]).addClass('ring-2 ring-sky-400 bg-sky-50 border-sky-200 text-slate-900');
+        $('#currentStepLabel').text((activeIndex + 1) + ' / 4');
+      }
+
+      function updateModeUI() {
+        const buttons = [
+          { id: '#originalModeButton', mode: 'original' },
+          { id: '#combinedModeButton', mode: 'combined' },
+          { id: '#artistsModeButton', mode: 'artists' }
+        ];
+        buttons.forEach(btn => {
+          const active = state.activeContentMode === btn.mode;
+          $(btn.id)
+            .attr('aria-pressed', active ? 'true' : 'false')
+            .toggleClass('bg-sky-600 text-white border-sky-500 shadow-sm', active)
+            .toggleClass('bg-white text-slate-700 border-slate-200', !active);
+        });
+
+        if (state.activeContentMode === 'original') {
+          $('.artist-card, #comparisonSection, #editorHintSection').removeClass('ring-2 ring-sky-200 ring-violet-200');
+          $('#artistGridSection').addClass('opacity-60');
+          $('#comparisonSection').addClass('opacity-70');
+          $('#artistIntegrationStatus').text('原内容查看中');
+          state.currentStepIndex = 0;
+        } else if (state.activeContentMode === 'artists') {
+          $('#artistGridSection').removeClass('opacity-60');
+          $('#comparisonSection').addClass('opacity-70');
+          $('#artistIntegrationStatus').text('艺人补充查看中');
+          state.currentStepIndex = 2;
+        } else {
+          $('#artistGridSection, #comparisonSection').removeClass('opacity-60 opacity-70');
+          $('#artistIntegrationStatus').text('整合展示中');
+        }
+        updateStepUI();
+      }
+
+      function updateExpandState() {
+        if (state.isLinZhileSectionExpanded) {
+          $('#linZhileDetailPanel').stop(true, true).slideDown(220);
+          $('#linZhileExpandButton .lin-toggle-text').text('折叠详情');
+          $('#linZhileExpandButton').attr('aria-expanded', 'true');
+        } else {
+          $('#linZhileDetailPanel').stop(true, true).slideUp(220);
+          $('#linZhileExpandButton .lin-toggle-text').text('展开详情');
+          $('#linZhileExpandButton').attr('aria-expanded', 'false');
+        }
+
+        if (state.isZeRiShengSectionExpanded) {
+          $('#zeRiShengDetailPanel').stop(true, true).slideDown(220);
+          $('#zeRiShengExpandButton .zr-toggle-text').text('折叠详情');
+          $('#zeRiShengExpandButton').attr('aria-expanded', 'true');
+        } else {
+          $('#zeRiShengDetailPanel').stop(true, true).slideUp(220);
+          $('#zeRiShengExpandButton .zr-toggle-text').text('展开详情');
+          $('#zeRiShengExpandButton').attr('aria-expanded', 'false');
+        }
+
+        if (state.isComparisonExpanded) {
+          $('#comparisonTable').stop(true, true).slideDown(220);
+          $('#comparisonToggleButton').text('折叠对比').attr('aria-expanded', 'true');
+        } else {
+          $('#comparisonTable').stop(true, true).slideUp(220);
+          $('#comparisonToggleButton').text('展开对比').attr('aria-expanded', 'false');
+        }
+      }
+
+      function updateHighlightState() {
+        $('#insertHighlightBanner').toggleClass('hidden', !state.highlightNewInsertions);
+        $('#toggleHighlightButton').text(state.highlightNewInsertions ? '关闭高亮提示' : '开启高亮提示');
+      }
+
+      function updatePreviewState() {
+        $('#previewPanel').toggleClass('hidden', !state.isPreviewPanelOpen);
+        $('#previewStateText').text(state.isPreviewPanelOpen ? '已打开' : '已关闭');
+      }
+
+      function updateWarningState() {
+        $('#structureWarning').toggleClass('hidden', !state.isStructureWarningVisible);
+        $('#structureReminderState').text(state.isStructureWarningVisible ? '已触发' : '未触发');
+      }
+
+      function syncLayoutMode() {
+        state.layoutMode = window.innerWidth < 768 ? 'mobile' : 'desktop';
+      }
+
+      $('#originalModeButton').on('click', function () {
+        state.activeContentMode = 'original';
+        state.artistIntegrationStatus = '原内容查看中';
+        updateModeUI();
+      });
+
+      $('#combinedModeButton').on('click', function () {
+        state.activeContentMode = 'combined';
+        state.artistIntegrationStatus = '整合展示中';
+        updateModeUI();
+      });
+
+      $('#artistsModeButton').on('click', function () {
+        state.activeContentMode = 'artists';
+        state.artistIntegrationStatus = '艺人补充查看中';
+        updateModeUI();
+      });
+
+      $('#linZhileExpandButton').on('click', function () {
+        state.isLinZhileSectionExpanded = !state.isLinZhileSectionExpanded;
+        state.artistIntegrationStatus = '林智乐内容已切换';
+        state.currentStepIndex = 1;
+        updateExpandState();
+        updateStepUI();
+        $('#artistIntegrationStatus').text(state.artistIntegrationStatus);
+      });
+
+      $('#zeRiShengExpandButton').on('click', function () {
+        state.isZeRiShengSectionExpanded = !state.isZeRiShengSectionExpanded;
+        state.artistIntegrationStatus = '泽日生内容已切换';
+        state.currentStepIndex = 1;
+        updateExpandState();
+        updateStepUI();
+        $('#artistIntegrationStatus').text(state.artistIntegrationStatus);
+      });
+
+      $('#comparisonToggleButton').on('click', function () {
+        state.isComparisonExpanded = !state.isComparisonExpanded;
+        state.currentStepIndex = 2;
+        updateExpandState();
+        updateStepUI();
+      });
+
+      $('#toggleHighlightButton').on('click', function () {
+        state.highlightNewInsertions = !state.highlightNewInsertions;
+        updateHighlightState();
+      });
+
+      $('#openPreviewButton').on('click', function () {
+        state.isPreviewPanelOpen = true;
+        state.currentStepIndex = 3;
+        updatePreviewState();
+        updateStepUI();
+      });
+
+      $('#closePreviewButton').on('click', function () {
+        state.isPreviewPanelOpen = false;
+        updatePreviewState();
+      });
+
+      $('#saveButton').on('click', function () {
+        state.isSaveSuccessVisible = true;
+        state.artistIntegrationStatus = '整合成功';
+        state.currentStepIndex = 3;
+        $('#artistIntegrationStatus').text(state.artistIntegrationStatus);
+        updateStepUI();
+        $('#saveSuccessToast').removeClass('hidden').hide().fadeIn(180);
+        setTimeout(function () {
+          $('#saveSuccessToast').fadeOut(300, function () {
+            $(this).addClass('hidden').show();
+          });
+        }, 2200);
+      });
+
+      $(window).on('resize', function () {
+        syncLayoutMode();
+      });
+
+      syncLayoutMode();
+      updateStepUI();
+      updateModeUI();
+      updateExpandState();
+      updateHighlightState();
+      updatePreviewState();
+      updateWarningState();
+
+      function triggerStructureWarningIfNeeded() {
+        const text = $('#artistGridDescription, #linZhileSummary, #zeRiShengSummary').text().trim();
+        state.isStructureWarningVisible = text.length < 40;
+        updateWarningState();
+      }
+
+      triggerStructureWarningIfNeeded();
+    });
+  </script>
+</body>
+</html>

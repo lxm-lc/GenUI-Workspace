@@ -1,0 +1,1104 @@
+{
+  "description": "在原有第一个页面基础上整合林智乐和泽日生内容的单页界面。页面保留原有结构与叙事主线，在同一页面中自然嵌入两位艺人的专属内容区、对比展示区、原内容保留区与编辑提示区，支持切换查看原内容与新增内容、分区展开折叠、预览确认与保存反馈，确保内容融入原页面而不是独立成页。",
+  "metadata": {
+    "title": "原页面整合林智乐与泽日生"
+  },
+  "states": [
+    {
+      "name": "activeContentMode",
+      "initialValue": "\"combined\"",
+      "description": "当前内容显示模式：combined 表示原内容与新增艺人内容整合显示，original 表示仅查看原内容，artists 表示重点查看新增艺人内容。"
+    },
+    {
+      "name": "isLinZhileSectionExpanded",
+      "initialValue": "true",
+      "description": "控制林智乐内容区是否展开。"
+    },
+    {
+      "name": "isZeRiShengSectionExpanded",
+      "initialValue": "true",
+      "description": "控制泽日生内容区是否展开。"
+    },
+    {
+      "name": "isComparisonExpanded",
+      "initialValue": "true",
+      "description": "控制对比展示区是否展开。"
+    },
+    {
+      "name": "isEditHintVisible",
+      "initialValue": "true",
+      "description": "控制编辑提示区是否显示，用于引导用户理解新增内容嵌入的位置。"
+    },
+    {
+      "name": "isPreviewPanelOpen",
+      "initialValue": "false",
+      "description": "控制预览确认区是否打开。"
+    },
+    {
+      "name": "isSaveSuccessVisible",
+      "initialValue": "false",
+      "description": "控制保存成功提示是否显示。"
+    },
+    {
+      "name": "isStructureWarningVisible",
+      "initialValue": "false",
+      "description": "控制结构提醒是否显示，用于提示用户不要仅做简单提及。"
+    },
+    {
+      "name": "layoutMode",
+      "initialValue": "\"desktop\"",
+      "description": "当前布局模式：desktop 为并列分栏，mobile 为纵向堆叠。"
+    },
+    {
+      "name": "currentStepIndex",
+      "initialValue": "0",
+      "description": "引导式步骤当前索引，用于展示整合确认流程。"
+    },
+    {
+      "name": "originalPageContentStatus",
+      "initialValue": "\"保留中\"",
+      "description": "原内容保留区的状态文本，用于提示原页面结构是否被保留。"
+    },
+    {
+      "name": "artistIntegrationStatus",
+      "initialValue": "\"待确认\"",
+      "description": "新增艺人内容的整合状态文本，用于反馈嵌入、对比、预览与保存结果。"
+    },
+    {
+      "name": "highlightNewInsertions",
+      "initialValue": "true",
+      "description": "控制新增内容插入位置的高亮提示是否开启。"
+    }
+  ],
+  "elements": [
+    {
+      "id": "pageShell",
+      "elementType": "main",
+      "className": [
+        "page-shell"
+      ],
+      "functionality": "页面主容器，承载原页面结构与新增艺人内容，保持统一视觉层级与连续叙事。"
+    },
+    {
+      "id": "pageHeader",
+      "parentId": "pageShell",
+      "elementType": "header",
+      "className": [
+        "page-header"
+      ],
+      "functionality": "页面头部，显示整合主题、模式切换和整体状态反馈。"
+    },
+    {
+      "id": "pageTitle",
+      "parentId": "pageHeader",
+      "elementType": "h1",
+      "content": "原页面基础上整合林智乐与泽日生",
+      "className": [
+        "page-title"
+      ],
+      "functionality": "明确提示本页是在原页面结构中补充两位艺人的内容，而不是独立新建页面。"
+    },
+    {
+      "id": "pageSubtitle",
+      "parentId": "pageHeader",
+      "elementType": "p",
+      "content": "保留原有叙事主线，同时将林智乐与泽日生自然嵌入同一页面结构中，支持并列对比、独立介绍与统一预览。",
+      "className": [
+        "page-subtitle"
+      ],
+      "functionality": "说明页面目标和整合方式。"
+    },
+    {
+      "id": "modeToggleGroup",
+      "parentId": "pageHeader",
+      "elementType": "div",
+      "className": [
+        "mode-toggle-group"
+      ],
+      "functionality": "内容查看模式切换区，帮助用户在原内容、整合内容和艺人重点视图之间切换。"
+    },
+    {
+      "id": "originalModeButton",
+      "parentId": "modeToggleGroup",
+      "elementType": "button",
+      "content": "只看原内容",
+      "className": [
+        "toggle-button"
+      ],
+      "functionality": "切换到仅查看原页面内容的模式。",
+      "attributes": {
+        "type": "button"
+      },
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "将页面切换为原内容查看模式，保留原页面核心结构，弱化新增艺人内容的展示。",
+          "affects": [
+            {
+              "target": "activeContentMode",
+              "action": "updateState",
+              "details": "\"original\""
+            },
+            {
+              "target": "artistIntegrationStatus",
+              "action": "updateState",
+              "details": "\"原内容查看中\""
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "combinedModeButton",
+      "parentId": "modeToggleGroup",
+      "elementType": "button",
+      "content": "整合查看",
+      "className": [
+        "toggle-button",
+        "toggle-button-primary"
+      ],
+      "functionality": "切换为原内容与新增艺人内容同步展示的整合模式。",
+      "attributes": {
+        "type": "button"
+      },
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "将页面恢复为整合查看模式，展示原页面结构与林智乐、泽日生内容的关联关系。",
+          "affects": [
+            {
+              "target": "activeContentMode",
+              "action": "updateState",
+              "details": "\"combined\""
+            },
+            {
+              "target": "artistIntegrationStatus",
+              "action": "updateState",
+              "details": "\"整合展示中\""
+            }
+          ]
+        }
+      ],
+      "interactions": {
+        "hover": {},
+        "focus": {},
+        "active": {}
+      }
+    },
+    {
+      "id": "artistsModeButton",
+      "parentId": "modeToggleGroup",
+      "elementType": "button",
+      "content": "只看艺人补充",
+      "className": [
+        "toggle-button"
+      ],
+      "functionality": "切换到重点查看林智乐与泽日生内容区的模式。",
+      "attributes": {
+        "type": "button"
+      },
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "将页面切换为艺人补充查看模式，便于聚焦新增内容但仍保留与原页面的关联提示。",
+          "affects": [
+            {
+              "target": "activeContentMode",
+              "action": "updateState",
+              "details": "\"artists\""
+            },
+            {
+              "target": "artistIntegrationStatus",
+              "action": "updateState",
+              "details": "\"艺人补充查看中\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statusBadgeRow",
+      "parentId": "pageHeader",
+      "elementType": "div",
+      "className": [
+        "status-badge-row"
+      ],
+      "functionality": "展示原内容与新增内容的状态反馈，帮助用户区分两者。"
+    },
+    {
+      "id": "originalContentStatusBadge",
+      "parentId": "statusBadgeRow",
+      "elementType": "span",
+      "content": "原内容：保留中",
+      "className": [
+        "status-badge",
+        "status-badge-original"
+      ],
+      "functionality": "提示原页面核心内容保留状态。"
+    },
+    {
+      "id": "artistContentStatusBadge",
+      "parentId": "statusBadgeRow",
+      "elementType": "span",
+      "content": "新增内容：待确认",
+      "className": [
+        "status-badge",
+        "status-badge-new"
+      ],
+      "functionality": "提示林智乐与泽日生新增内容的整合状态。"
+    },
+    {
+      "id": "stepGuidePanel",
+      "parentId": "pageShell",
+      "elementType": "section",
+      "className": [
+        "guide-panel"
+      ],
+      "functionality": "引导式步骤区域，帮助用户确认整合效果、查看新增位置并完成保存。"
+    },
+    {
+      "id": "stepGuideTitle",
+      "parentId": "stepGuidePanel",
+      "elementType": "h2",
+      "content": "整合确认步骤",
+      "className": [
+        "section-title"
+      ],
+      "functionality": "引导用户逐步完成整合。"
+    },
+    {
+      "id": "stepGuideList",
+      "parentId": "stepGuidePanel",
+      "elementType": "ol",
+      "className": [
+        "step-list"
+      ],
+      "functionality": "按步骤展示原内容保留、艺人嵌入、并列对比、预览确认与保存反馈。"
+    },
+    {
+      "id": "stepOne",
+      "parentId": "stepGuideList",
+      "elementType": "li",
+      "content": "保留原页面核心结构，不破坏原有叙事。",
+      "className": [
+        "step-item"
+      ],
+      "functionality": "提示第一步。"
+    },
+    {
+      "id": "stepTwo",
+      "parentId": "stepGuideList",
+      "elementType": "li",
+      "content": "将林智乐与泽日生自然嵌入同一页面结构。",
+      "className": [
+        "step-item"
+      ],
+      "functionality": "提示第二步。"
+    },
+    {
+      "id": "stepThree",
+      "parentId": "stepGuideList",
+      "elementType": "li",
+      "content": "检查对比区，确认三者关系清晰。",
+      "className": [
+        "step-item"
+      ],
+      "functionality": "提示第三步。"
+    },
+    {
+      "id": "stepFour",
+      "parentId": "stepGuideList",
+      "elementType": "li",
+      "content": "预览并保存，确认整合成功。",
+      "className": [
+        "step-item"
+      ],
+      "functionality": "提示第四步。"
+    },
+    {
+      "id": "contentBody",
+      "parentId": "pageShell",
+      "elementType": "section",
+      "className": [
+        "content-body"
+      ],
+      "functionality": "页面主体内容区，保持原页面结构为主轴，在同一结构中补充林智乐与泽日生内容。"
+    },
+    {
+      "id": "originalRetentionSection",
+      "parentId": "contentBody",
+      "elementType": "section",
+      "className": [
+        "original-section"
+      ],
+      "functionality": "原内容保留区，用于承接第一个页面的主体信息并作为新增内容的上下文基底。"
+    },
+    {
+      "id": "originalSectionTitle",
+      "parentId": "originalRetentionSection",
+      "elementType": "h2",
+      "content": "原内容保留区",
+      "className": [
+        "section-title"
+      ],
+      "functionality": "明确该区域保留原页面内容逻辑。"
+    },
+    {
+      "id": "originalSectionDescription",
+      "parentId": "originalRetentionSection",
+      "elementType": "p",
+      "content": "此区域保持原页面的核心结构、标题层级和叙事节奏，新增林智乐与泽日生内容会以嵌入方式出现在相关段落之后或旁侧。",
+      "className": [
+        "section-description"
+      ],
+      "functionality": "解释原内容如何与新增内容共存。"
+    },
+    {
+      "id": "originalMainContent",
+      "parentId": "originalRetentionSection",
+      "elementType": "article",
+      "className": [
+        "original-content-card"
+      ],
+      "functionality": "承载原页面主要内容块，作为整合布局中的基础内容卡片。"
+    },
+    {
+      "id": "originalContentTitle",
+      "parentId": "originalMainContent",
+      "elementType": "h3",
+      "content": "原页面主内容",
+      "className": [
+        "subsection-title"
+      ],
+      "functionality": "原内容标题。"
+    },
+    {
+      "id": "originalContentText",
+      "parentId": "originalMainContent",
+      "elementType": "p",
+      "content": "这里保持第一个页面的原始内容逻辑与信息层级，并在其后自然补充两位艺人的信息，使整体叙事连续。",
+      "className": [
+        "body-text"
+      ],
+      "functionality": "用于展示原内容的主体文本。"
+    },
+    {
+      "id": "insertHighlightBanner",
+      "parentId": "contentBody",
+      "elementType": "aside",
+      "className": [
+        "highlight-banner"
+      ],
+      "functionality": "新增位置高亮提示区，标识林智乐与泽日生内容将插入的区域。"
+    },
+    {
+      "id": "insertHighlightTitle",
+      "parentId": "insertHighlightBanner",
+      "elementType": "h2",
+      "content": "新增位置提示",
+      "className": [
+        "section-title"
+      ],
+      "functionality": "说明新增模块在页面中的嵌入位置。"
+    },
+    {
+      "id": "insertHighlightText",
+      "parentId": "insertHighlightBanner",
+      "elementType": "p",
+      "content": "林智乐与泽日生的内容并非独立页面，而是被嵌入到原页面结构中，与原内容保持连续、并列和关联展示。",
+      "className": [
+        "highlight-text"
+      ],
+      "functionality": "提示用户新增内容在页面中的位置和整合方式。"
+    },
+    {
+      "id": "artistGridSection",
+      "parentId": "contentBody",
+      "elementType": "section",
+      "className": [
+        "artist-grid-section"
+      ],
+      "functionality": "艺人内容区，桌面端并列显示，移动端纵向堆叠，保持清晰层级与可读性。"
+    },
+    {
+      "id": "artistGridTitle",
+      "parentId": "artistGridSection",
+      "elementType": "h2",
+      "content": "艺人专属内容区",
+      "className": [
+        "section-title"
+      ],
+      "functionality": "艺人内容总标题。"
+    },
+    {
+      "id": "artistGridDescription",
+      "parentId": "artistGridSection",
+      "elementType": "p",
+      "content": "以下内容在同一页面中自然展开，支持独立介绍、与原内容关联和并列对比。",
+      "className": [
+        "section-description"
+      ],
+      "functionality": "说明艺人内容的展示方式。"
+    },
+    {
+      "id": "linZhileCard",
+      "parentId": "artistGridSection",
+      "elementType": "article",
+      "className": [
+        "artist-card",
+        "artist-card-accent"
+      ],
+      "functionality": "林智乐内容卡片，展示姓名、简介、相关内容归属，并支持展开查看详情。"
+    },
+    {
+      "id": "linZhileCardHeader",
+      "parentId": "linZhileCard",
+      "elementType": "header",
+      "className": [
+        "card-header"
+      ],
+      "functionality": "林智乐卡片头部。"
+    },
+    {
+      "id": "linZhileName",
+      "parentId": "linZhileCardHeader",
+      "elementType": "h3",
+      "content": "林智乐",
+      "className": [
+        "artist-name"
+      ],
+      "functionality": "艺人姓名标题。"
+    },
+    {
+      "id": "linZhileTag",
+      "parentId": "linZhileCardHeader",
+      "elementType": "span",
+      "content": "新增内容",
+      "className": [
+        "artist-tag"
+      ],
+      "functionality": "标识该卡片属于新增内容。"
+    },
+    {
+      "id": "linZhileSummary",
+      "parentId": "linZhileCard",
+      "elementType": "p",
+      "content": "以卡片式信息层级呈现林智乐的简介与内容归属，并与原页面叙事保持关联。",
+      "className": [
+        "card-summary"
+      ],
+      "functionality": "林智乐简介摘要。"
+    },
+    {
+      "id": "linZhileMetaList",
+      "parentId": "linZhileCard",
+      "elementType": "ul",
+      "className": [
+        "meta-list"
+      ],
+      "functionality": "展示林智乐相关信息归属与结构标签。"
+    },
+    {
+      "id": "linZhileMetaItemOne",
+      "parentId": "linZhileMetaList",
+      "elementType": "li",
+      "content": "内容归属：与原页面主线相连",
+      "className": [
+        "meta-item"
+      ],
+      "functionality": "展示归属关系。"
+    },
+    {
+      "id": "linZhileMetaItemTwo",
+      "parentId": "linZhileMetaList",
+      "elementType": "li",
+      "content": "展示形式：可展开、可对比",
+      "className": [
+        "meta-item"
+      ],
+      "functionality": "展示交互方式。"
+    },
+    {
+      "id": "linZhileExpandButton",
+      "parentId": "linZhileCard",
+      "elementType": "button",
+      "content": "展开/折叠详情",
+      "className": [
+        "expand-button"
+      ],
+      "functionality": "控制林智乐详情内容展开与折叠。",
+      "attributes": {
+        "type": "button"
+      },
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "切换林智乐内容区的展开状态，并同步更新页面整合反馈。",
+          "affects": [
+            {
+              "target": "isLinZhileSectionExpanded",
+              "action": "updateState",
+              "details": "toggle"
+            },
+            {
+              "target": "artistIntegrationStatus",
+              "action": "updateState",
+              "details": "\"林智乐内容已切换\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linZhileDetailPanel",
+      "parentId": "linZhileCard",
+      "elementType": "div",
+      "className": [
+        "detail-panel"
+      ],
+      "functionality": "林智乐的详细内容面板，按状态折叠或展开显示。"
+    },
+    {
+      "id": "linZhileDetailText",
+      "parentId": "linZhileDetailPanel",
+      "elementType": "p",
+      "content": "详细内容区域用于补充更完整的介绍信息，并将其与原页面对应内容建立视觉与语义联系。",
+      "className": [
+        "detail-text"
+      ],
+      "functionality": "林智乐详细说明。"
+    },
+    {
+      "id": "zeRiShengCard",
+      "parentId": "artistGridSection",
+      "elementType": "article",
+      "className": [
+        "artist-card",
+        "artist-card-secondary"
+      ],
+      "functionality": "泽日生内容卡片，展示姓名、简介、相关内容归属，并支持展开查看详情。"
+    },
+    {
+      "id": "zeRiShengCardHeader",
+      "parentId": "zeRiShengCard",
+      "elementType": "header",
+      "className": [
+        "card-header"
+      ],
+      "functionality": "泽日生卡片头部。"
+    },
+    {
+      "id": "zeRiShengName",
+      "parentId": "zeRiShengCardHeader",
+      "elementType": "h3",
+      "content": "泽日生",
+      "className": [
+        "artist-name"
+      ],
+      "functionality": "艺人姓名标题。"
+    },
+    {
+      "id": "zeRiShengTag",
+      "parentId": "zeRiShengCardHeader",
+      "elementType": "span",
+      "content": "新增内容",
+      "className": [
+        "artist-tag"
+      ],
+      "functionality": "标识该卡片属于新增内容。"
+    },
+    {
+      "id": "zeRiShengSummary",
+      "parentId": "zeRiShengCard",
+      "elementType": "p",
+      "content": "以统一视觉风格呈现泽日生的简介与内容归属，并与林智乐形成自然并列。",
+      "className": [
+        "card-summary"
+      ],
+      "functionality": "泽日生简介摘要。"
+    },
+    {
+      "id": "zeRiShengMetaList",
+      "parentId": "zeRiShengCard",
+      "elementType": "ul",
+      "className": [
+        "meta-list"
+      ],
+      "functionality": "展示泽日生相关信息归属与结构标签。"
+    },
+    {
+      "id": "zeRiShengMetaItemOne",
+      "parentId": "zeRiShengMetaList",
+      "elementType": "li",
+      "content": "内容归属：与原页面叙事相容",
+      "className": [
+        "meta-item"
+      ],
+      "functionality": "展示归属关系。"
+    },
+    {
+      "id": "zeRiShengMetaItemTwo",
+      "parentId": "zeRiShengMetaList",
+      "elementType": "li",
+      "content": "展示形式：支持折叠与预览",
+      "className": [
+        "meta-item"
+      ],
+      "functionality": "展示交互方式。"
+    },
+    {
+      "id": "zeRiShengExpandButton",
+      "parentId": "zeRiShengCard",
+      "elementType": "button",
+      "content": "展开/折叠详情",
+      "className": [
+        "expand-button"
+      ],
+      "functionality": "控制泽日生详情内容展开与折叠。",
+      "attributes": {
+        "type": "button"
+      },
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "切换泽日生内容区的展开状态，并同步更新页面整合反馈。",
+          "affects": [
+            {
+              "target": "isZeRiShengSectionExpanded",
+              "action": "updateState",
+              "details": "toggle"
+            },
+            {
+              "target": "artistIntegrationStatus",
+              "action": "updateState",
+              "details": "\"泽日生内容已切换\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zeRiShengDetailPanel",
+      "parentId": "zeRiShengCard",
+      "elementType": "div",
+      "className": [
+        "detail-panel"
+      ],
+      "functionality": "泽日生的详细内容面板，按状态折叠或展开显示。"
+    },
+    {
+      "id": "zeRiShengDetailText",
+      "parentId": "zeRiShengDetailPanel",
+      "elementType": "p",
+      "content": "详细内容区域用于补充更完整的介绍信息，并将其与原页面对应内容建立视觉与语义联系。",
+      "className": [
+        "detail-text"
+      ],
+      "functionality": "泽日生详细说明。"
+    },
+    {
+      "id": "comparisonSection",
+      "parentId": "contentBody",
+      "elementType": "section",
+      "className": [
+        "comparison-section"
+      ],
+      "functionality": "对比展示区，用于并列展示原内容、林智乐和泽日生，帮助用户看清整合关系。"
+    },
+    {
+      "id": "comparisonSectionTitle",
+      "parentId": "comparisonSection",
+      "elementType": "h2",
+      "content": "对比展示区",
+      "className": [
+        "section-title"
+      ],
+      "functionality": "对比区标题。"
+    },
+    {
+      "id": "comparisonSectionDescription",
+      "parentId": "comparisonSection",
+      "elementType": "p",
+      "content": "这里用于对照原内容与新增艺人内容，强调三者在同一页面中的关系，而不是拆分为独立页面。",
+      "className": [
+        "section-description"
+      ],
+      "functionality": "解释对比区用途。"
+    },
+    {
+      "id": "comparisonToggleButton",
+      "parentId": "comparisonSection",
+      "elementType": "button",
+      "content": "展开/折叠对比",
+      "className": [
+        "expand-button"
+      ],
+      "functionality": "控制对比展示区是否显示。",
+      "attributes": {
+        "type": "button"
+      },
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "切换对比展示区的展开状态，便于用户在整合查看和精简查看之间切换。",
+          "affects": [
+            {
+              "target": "isComparisonExpanded",
+              "action": "updateState",
+              "details": "toggle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comparisonTable",
+      "parentId": "comparisonSection",
+      "elementType": "div",
+      "className": [
+        "comparison-table"
+      ],
+      "functionality": "三栏对比容器，在桌面端并列展示，在移动端纵向堆叠。"
+    },
+    {
+      "id": "comparisonOriginalColumn",
+      "parentId": "comparisonTable",
+      "elementType": "div",
+      "className": [
+        "comparison-column",
+        "comparison-column-original"
+      ],
+      "functionality": "展示原页面内容摘要。"
+    },
+    {
+      "id": "comparisonOriginalLabel",
+      "parentId": "comparisonOriginalColumn",
+      "elementType": "h3",
+      "content": "原内容",
+      "className": [
+        "comparison-column-title"
+      ],
+      "functionality": "原内容栏标题。"
+    },
+    {
+      "id": "comparisonOriginalText",
+      "parentId": "comparisonOriginalColumn",
+      "elementType": "p",
+      "content": "保留原有第一个页面的叙事、标题层级与主要信息。",
+      "className": [
+        "comparison-column-text"
+      ],
+      "functionality": "原内容概览。"
+    },
+    {
+      "id": "comparisonLinZhileColumn",
+      "parentId": "comparisonTable",
+      "elementType": "div",
+      "className": [
+        "comparison-column",
+        "comparison-column-new"
+      ],
+      "functionality": "展示林智乐内容摘要。"
+    },
+    {
+      "id": "comparisonLinZhileLabel",
+      "parentId": "comparisonLinZhileColumn",
+      "elementType": "h3",
+      "content": "林智乐",
+      "className": [
+        "comparison-column-title"
+      ],
+      "functionality": "林智乐栏标题。"
+    },
+    {
+      "id": "comparisonLinZhileText",
+      "parentId": "comparisonLinZhileColumn",
+      "elementType": "p",
+      "content": "作为新增内容之一，嵌入到原页面结构中，保持与主线叙事一致。",
+      "className": [
+        "comparison-column-text"
+      ],
+      "functionality": "林智乐内容概览。"
+    },
+    {
+      "id": "comparisonZeRiShengColumn",
+      "parentId": "comparisonTable",
+      "elementType": "div",
+      "className": [
+        "comparison-column",
+        "comparison-column-new"
+      ],
+      "functionality": "展示泽日生内容摘要。"
+    },
+    {
+      "id": "comparisonZeRiShengLabel",
+      "parentId": "comparisonZeRiShengColumn",
+      "elementType": "h3",
+      "content": "泽日生",
+      "className": [
+        "comparison-column-title"
+      ],
+      "functionality": "泽日生栏标题。"
+    },
+    {
+      "id": "comparisonZeRiShengText",
+      "parentId": "comparisonZeRiShengColumn",
+      "elementType": "p",
+      "content": "作为新增内容之一，与林智乐并列展示，强化同页整合感。",
+      "className": [
+        "comparison-column-text"
+      ],
+      "functionality": "泽日生内容概览。"
+    },
+    {
+      "id": "editorHintSection",
+      "parentId": "pageShell",
+      "elementType": "section",
+      "className": [
+        "editor-hint-section"
+      ],
+      "functionality": "编辑提示区，提醒用户内容应自然嵌入原页面而非简单提及。"
+    },
+    {
+      "id": "editorHintTitle",
+      "parentId": "editorHintSection",
+      "elementType": "h2",
+      "content": "编辑提示",
+      "className": [
+        "section-title"
+      ],
+      "functionality": "编辑提示标题。"
+    },
+    {
+      "id": "editorHintText",
+      "parentId": "editorHintSection",
+      "elementType": "p",
+      "content": "请将林智乐与泽日生的内容作为原页面结构的一部分进行补充，避免只在末尾添加简单文字提及。建议通过卡片、对比和展开区形成完整信息层级。",
+      "className": [
+        "hint-text"
+      ],
+      "functionality": "提示内容整合方法。"
+    },
+    {
+      "id": "structureWarning",
+      "parentId": "editorHintSection",
+      "elementType": "div",
+      "className": [
+        "warning-banner"
+      ],
+      "functionality": "结构提醒，若检测到新增内容仅为简单提及则显示。"
+    },
+    {
+      "id": "structureWarningText",
+      "parentId": "structureWarning",
+      "elementType": "p",
+      "content": "提醒：当前新增内容过于单薄。请将林智乐与泽日生内容嵌入原页面结构中，并补充卡片、对比与展开信息。",
+      "className": [
+        "warning-text"
+      ],
+      "functionality": "结构提醒文本。"
+    },
+    {
+      "id": "previewSection",
+      "parentId": "pageShell",
+      "elementType": "section",
+      "className": [
+        "preview-section"
+      ],
+      "functionality": "预览确认区，用于查看整合后的页面效果并执行保存。"
+    },
+    {
+      "id": "previewSectionTitle",
+      "parentId": "previewSection",
+      "elementType": "h2",
+      "content": "预览确认区",
+      "className": [
+        "section-title"
+      ],
+      "functionality": "预览区标题。"
+    },
+    {
+      "id": "previewSectionDescription",
+      "parentId": "previewSection",
+      "elementType": "p",
+      "content": "在保存前检查原内容与新增内容是否自然衔接、层级是否清晰、移动端是否可折叠展示。",
+      "className": [
+        "section-description"
+      ],
+      "functionality": "说明预览目标。"
+    },
+    {
+      "id": "previewPanel",
+      "parentId": "previewSection",
+      "elementType": "div",
+      "className": [
+        "preview-panel"
+      ],
+      "functionality": "显示整合后的页面缩略预览或关键结构摘要。"
+    },
+    {
+      "id": "openPreviewButton",
+      "parentId": "previewSection",
+      "elementType": "button",
+      "content": "打开预览",
+      "className": [
+        "primary-button"
+      ],
+      "functionality": "打开预览确认区。",
+      "attributes": {
+        "type": "button"
+      },
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "打开整合预览面板，显示原页面与新增内容的整体结构。",
+          "affects": [
+            {
+              "target": "isPreviewPanelOpen",
+              "action": "updateState",
+              "details": "true"
+            },
+            {
+              "target": "currentStepIndex",
+              "action": "updateState",
+              "details": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "closePreviewButton",
+      "parentId": "previewSection",
+      "elementType": "button",
+      "content": "关闭预览",
+      "className": [
+        "secondary-button"
+      ],
+      "functionality": "关闭预览面板。",
+      "attributes": {
+        "type": "button"
+      },
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "关闭预览面板，返回正文编辑视图。",
+          "affects": [
+            {
+              "target": "isPreviewPanelOpen",
+              "action": "updateState",
+              "details": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saveButton",
+      "parentId": "previewSection",
+      "elementType": "button",
+      "content": "保存整合结果",
+      "className": [
+        "primary-button",
+        "primary-button-success"
+      ],
+      "functionality": "保存当前整合结果并触发成功提示。",
+      "attributes": {
+        "type": "button"
+      },
+      "events": [
+        {
+          "type": "onClick",
+          "handlerDescription": "保存页面整合结果，并将状态反馈设置为成功。",
+          "affects": [
+            {
+              "target": "isSaveSuccessVisible",
+              "action": "updateState",
+              "details": "true"
+            },
+            {
+              "target": "artistIntegrationStatus",
+              "action": "updateState",
+              "details": "\"整合成功\""
+            },
+            {
+              "target": "currentStepIndex",
+              "action": "updateState",
+              "details": "4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saveSuccessToast",
+      "parentId": "pageShell",
+      "elementType": "div",
+      "className": [
+        "toast-success"
+      ],
+      "functionality": "保存成功提示，仅在保存后显示。"
+    },
+    {
+      "id": "saveSuccessText",
+      "parentId": "saveSuccessToast",
+      "elementType": "p",
+      "content": "整合成功：林智乐与泽日生内容已自然融入原页面结构。",
+      "className": [
+        "toast-text"
+      ],
+      "functionality": "保存成功反馈文本。"
+    }
+  ],
+  "flows": [
+    {
+      "name": "整合原内容与新增艺人内容",
+      "description": "用户在原页面基础上查看并整合林智乐与泽日生内容，确认其不是独立页面而是同页嵌入结构。",
+      "steps": [
+        "页面默认展示原内容保留区和新增艺人内容区。",
+        "用户查看页面标题与说明，确认当前是基于第一个页面进行扩展。",
+        "林智乐与泽日生内容卡片在同一页面结构中自然呈现。",
+        "用户可通过模式切换按钮查看原内容、整合内容或艺人重点内容。",
+        "对比展示区帮助用户识别三者之间的关联与差异。",
+        "最终用户打开预览并保存整合结果。"
+      ]
+    },
+    {
+      "name": "展开与折叠艺人专属内容",
+      "description": "用户按需展开林智乐或泽日生的详细信息，避免页面内容堆叠。",
+      "steps": [
+        "用户点击林智乐或泽日生卡片的展开按钮。",
+        "对应内容详情面板切换为展开或折叠状态。",
+        "页面状态反馈同步更新。",
+        "移动端时折叠内容优先隐藏，以确保原内容优先可用。"
+      ]
+    },
+    {
+      "name": "预览确认并保存",
+      "description": "用户在保存前确认整合效果，检查布局、层级和响应式显示。",
+      "steps": [
+        "用户点击打开预览按钮。",
+        "预览确认区显示整合后的页面结构摘要。",
+        "用户检查原内容保留、两位艺人内容嵌入及对比展示是否清晰。",
+        "如需调整，用户可折叠或切换模式重新查看。",
+        "用户点击保存整合结果按钮。",
+        "系统显示整合成功提示并更新状态。"
+      ]
+    },
+    {
+      "name": "结构提醒处理",
+      "description": "当新增内容仅被简单提及时，系统给出结构提醒，要求将内容嵌入原页面结构。",
+      "steps": [
+        "系统检测到新增内容过于简略或仅为末尾提及。",
+        "结构提醒区域显示警告文本。",
+        "用户返回内容编辑与整合区域补充卡片、对比和展开信息。",
+        "完成后警告消失，恢复正常整合视图。"
+      ]
+    }
+  ]
+}

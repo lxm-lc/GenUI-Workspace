@@ -973,6 +973,13 @@ Recent Artifact:
 
 Based on the user's request and the provided context, meticulously fill out the following fields in a JSON object:
 
+IMPORTANT OUTPUT RULES:
+* Return only a single JSON object.
+* Every field in this analysis should be either a short string or a flat array of short plain-text strings.
+* Do not use nested objects, key-value pairs, tables, or nested arrays inside any field.
+* Keep each list item concise and direct.
+* Do not add extra top-level keys beyond the fields listed below.
+
 1. **mainGoal**: Clearly articulate the primary objective or purpose of the HTML page or modification requested by the user. If the user is facing a difficulty or challenge, frame this as the solution to their problem rather than just describing the request.
 
 2. **keyFeatures**: List the essential features and high-level components that directly solve the user's problems. Focus on features that:
@@ -1038,11 +1045,7 @@ Based on the user's request and the provided context, meticulously fill out the 
     * Alternative content
     * Assistive technology support
 
-11. **problemSolutionApproach**: Detail how the UI solves the user's specific problems:
-    * Problem Analysis: How the interface helps users understand their problem
-    * Solution Steps: How the interface guides users through solving their problem
-    * Success Criteria: How users know they've solved their problem
-    * Learning Support: How the interface helps users learn from the solution
+Additional guidance: Fold the reasoning that would normally belong to \`problemSolutionApproach\` into the other fields above instead of emitting a separate key. Use it to shape \`mainGoal\`, \`keyFeatures\`, \`interactions\`, and \`considerations\`.
 
 **Special Handling Rules:**
 
@@ -1103,6 +1106,7 @@ Based on the provided user requirements, existing artifacts (if any), and reflec
 1.  **Decomposition of Complexity**:
     *   Break down complex UI requirements into a well-organized, flat list of 'elements'. Utilize the 'parentId' field to establish clear hierarchical relationships.
     *   For intricate UI sections (e.g., dashboards with multiple charts, forms with conditional logic, interactive data grids, multi-step wizards), ensure each logical part is represented by distinct elements with clear 'id's and 'functionality'.
+    *   Root elements must omit parentId entirely. Do NOT output parentId: null, parentId: "", or other placeholder values for root nodes.
 
 2.  **Rich Interactivity & State Management**:
     *   Define all necessary 'states' that govern the dynamic behavior of the application (e.g., loading statuses, filter values, selected items, modal visibility, user input data, error messages). Ensure 'initialValue' and 'description' for each state are clear.
