@@ -4,6 +4,13 @@ import { Client } from "langsmith";
 const MAX_RETRIES = 5;
 const RETRY_DELAY = 5000; // 5 seconds
 
+function isNonRetryableShareRunError(error: unknown): boolean {
+  return (
+    error instanceof Error &&
+    /invalid response from server/i.test(error.message)
+  );
+}
+
 async function shareRunWithRetry(
   lsClient: Client,
   runId: string
@@ -12,7 +19,7 @@ async function shareRunWithRetry(
     try {
       return await lsClient.shareRun(runId);
     } catch (error) {
-      if (attempt === MAX_RETRIES) {
+      if (attempt === MAX_RETRIES || isNonRetryableShareRunError(error)) {
         throw error;
       }
       console.warn(
@@ -39,6 +46,19 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  if (!process.env.LANGCHAIN_API_KEY) {
+    return new NextResponse(
+      JSON.stringify({
+        sharedRunURL: null,
+        warning: "LANGCHAIN_API_KEY is not configured; skipping run share.",
+      }),
+      {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
+  }
+
   const lsClient = new Client({
     apiKey: process.env.LANGCHAIN_API_KEY,
   });
@@ -51,10 +71,16 @@ export async function POST(req: NextRequest) {
       headers: { "Content-Type": "application/json" },
     });
   } catch (error) {
-    console.error(
-      `Failed to share run with id ${runId} after ${MAX_RETRIES} attempts:\n`,
-      error
-    );
+    if (isNonRetryableShareRunError(error)) {
+      console.warn(
+        `Skipping LangSmith run share for ${runId}: ${error instanceof Error ? error.message : String(error)}`
+      );
+    } else {
+      console.error(
+        `Failed to share run with id ${runId} after ${MAX_RETRIES} attempts:\n`,
+        error
+      );
+    }
     return new NextResponse(
       JSON.stringify({ sharedRunURL: null, warning: "Failed to share run after multiple attempts." }),
       {
