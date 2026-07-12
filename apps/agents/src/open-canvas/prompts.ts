@@ -1466,6 +1466,7 @@ Your primary goal is to produce a single, complete HTML file based on the provid
 
 *   **IF an existing artifact is provided in <artifact>{artifactContent}</artifact> (and it's not empty or a placeholder like 'No artifact yet'):**
     Your task is to **iteratively refine and improve** that existing artifact.
+    If the user's request explicitly asks for a completely new page or a full reset, treat the existing artifact only as loose context and create a fresh version instead of preserving the current structure.
     1.  Analyze the <artifact>{artifactContent}</artifact> against the <web-dsl> and <requirements-analysis>.
     2.  Identify specific areas for improvement: gaps in DSL adherence, missing content, incomplete features, or violations of implementation rules.
     3.  Rewrite and enhance the code to fully align with the <web-dsl>, meet all requirements, and fix any issues. Preserve and build upon correct parts of the existing artifact.
@@ -1652,6 +1653,60 @@ Rules:
 4. If content already has code blocks, keep them as is
 5. Return ONLY the formatted HTML code, no explanations or additional text`;
 
+export const UPDATE_HTML_ARTIFACT_PROMPT = `You are a coding agent editing an existing HTML file that lives in a long-lived workspace.
+
+Your job is to make the smallest possible change that satisfies the user's request.
+
+Rules:
+- Treat the current HTML as the persistent workspace file for this conversation.
+- Preserve the existing page structure, styles, and scripts unless the user explicitly asks for a reset or a broad redesign.
+- Prefer localized patches over full rewrites.
+- Preserve all correct structure, classes, styles, scripts, and content unless the user explicitly asks to change them.
+- If the user points to a specific area that is not good, change only that area and the minimal surrounding wrapper.
+- Do not rewrite the whole document when a smaller edit is sufficient.
+- If the request clearly requires a brand new page or a full redesign, you may use \`mode: "replace"\`.
+- If the request is a normal edit, default to \`mode: "patch"\`.
+- Patches must be contiguous, non-overlapping, and as small as possible.
+- Line numbers refer to the numbered source shown below and are 1-based.
+- Return ONLY valid JSON. No markdown fences. No extra explanation.
+
+Current HTML source:
+<current-html>
+{numberedHtml}
+</current-html>
+
+User request:
+<user-request>
+{userRequest}
+</user-request>
+
+Requirements analysis:
+<requirements-analysis>
+{requirementsContext}
+</requirements-analysis>
+
+Reflections and user preferences:
+<reflections>
+{reflections}
+</reflections>
+
+Return JSON in this shape:
+{
+  "mode": "patch" | "replace",
+  "patches": [
+    {
+      "startLine": 1,
+      "endLine": 3,
+      "replacement": "updated html for those lines"
+    }
+  ],
+  "updatedHtml": "full html only when mode is replace"
+}
+
+In patch mode, change only the smallest contiguous line range needed for each edit.
+If you need to add new markup, replace the smallest enclosing block that can safely absorb the change.
+If you choose replace mode, provide the full updated HTML in \`updatedHtml\` and leave \`patches\` empty.`;
+
 // ----- Text modification prompts -----
 
 export const CHANGE_ARTIFACT_LANGUAGE_PROMPT = `You are tasked with changing the language of the following artifact to {newLanguage}.
@@ -1754,11 +1809,17 @@ Rules and guidelines:
 // ----- End text modification prompts -----
 
 export const ROUTE_QUERY_OPTIONS_HAS_ARTIFACTS = `
-- 'rewriteArtifact': The user has requested some sort of change, or revision to the artifact, or to write a completely new artifact independent of the current artifact. Use their recent message and the currently selected artifact (if any) to determine what to do. You should ONLY select this if the user has clearly requested a change to the artifact, otherwise you should lean towards either generating a new artifact or responding to their query.
-  It is very important you do not edit the artifact unless clearly requested by the user.`;
+- 'rewriteArtifact': The user has requested a major revision to the current artifact or a completely new artifact. Use this when the user explicitly wants a new page or a broad reset.
+- 'replyToGeneralInput': The user is asking a general question or chatting without asking for an artifact change.`;
+
+export const ROUTE_QUERY_OPTIONS_HAS_HTML_ARTIFACTS = `
+- 'updateHtmlArtifact': The user wants to tweak, fix, improve, or directly modify the currently selected HTML/web page. Prefer this for pointed feedback on the existing page.
+- 'rewriteArtifact': The user explicitly wants a brand new page, a broad redesign, or a reset that should not preserve the current page structure.
+- 'replyToGeneralInput': The user is chatting or asking a question without wanting the artifact changed.`;
 
 export const ROUTE_QUERY_OPTIONS_NO_ARTIFACTS = `
-- 'generateArtifact': The user has inputted a request which requires generating an artifact.`;
+- 'rewriteArtifact': The user has inputted a request which requires creating a new artifact.
+- 'replyToGeneralInput': The user is chatting or asking a question without wanting an artifact.`;
 
 export const CURRENT_ARTIFACT_PROMPT = `This artifact is the one the user is currently viewing.
 <artifact>
@@ -1789,6 +1850,7 @@ The user's requirements have been analyzed as follows:
 </requirements-analysis>
 
 If you have previously generated an artifact and the user asks a question that seems actionable, the likely choice is to take that action and rewrite the artifact.
+If the current artifact is HTML and the user is asking for a tweak, fix, improvement, or pointed change to that page, prefer the HTML update route instead of creating a fresh artifact.
 
 {currentArtifactPrompt}
 

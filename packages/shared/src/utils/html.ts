@@ -31,3 +31,9 @@ export function normalizeHtmlSource(
 
   return extractHtmlPreviewSource(content) ?? content.trim();
 }
+
+export function isHtmlArtifactSource(
+  content: string | undefined | null
+): boolean {
+  return Boolean(extractHtmlPreviewSource(content));
+}

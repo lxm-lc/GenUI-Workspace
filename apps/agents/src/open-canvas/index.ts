@@ -11,6 +11,7 @@ import { replyToGeneralInput } from "./nodes/replyToGeneralInput";
 import { rewriteCodeArtifactTheme } from "./nodes/rewriteCodeArtifactTheme";
 import { generateTitleNode } from "./nodes/generateTitle";
 import { updateHighlightedText } from "./nodes/updateHighlightedText";
+import { updateHtmlArtifact } from "./nodes/update-html-artifact";
 import { OpenCanvasGraphAnnotation } from "./state";
 import { summarizer } from "./nodes/summarizer";
 import { graph as webSearchGraph } from "@/web-search/index";
@@ -121,6 +122,7 @@ const builder = new StateGraph(OpenCanvasGraphAnnotation)
   .addNode("rewriteCodeArtifactTheme", rewriteCodeArtifactTheme)
   .addNode("updateArtifact", updateArtifact)
   .addNode("updateHighlightedText", updateHighlightedText)
+  .addNode("updateHtmlArtifact", updateHtmlArtifact)
   // .addNode("generateArtifact", generateArtifact)
   .addNode("customAction", customAction)
   .addNode("generateFollowup", generateFollowup)
@@ -138,6 +140,7 @@ const builder = new StateGraph(OpenCanvasGraphAnnotation)
     "rewriteArtifactTheme",
     "rewriteCodeArtifactTheme",
     "replyToGeneralInput",
+    "updateHtmlArtifact",
     // "generateArtifact",
     "rewriteArtifact",
     "customAction",
@@ -153,6 +156,7 @@ const builder = new StateGraph(OpenCanvasGraphAnnotation)
   .addEdge("rewriteArtifact", "generateFollowup")
   .addEdge("rewriteArtifactTheme", "generateFollowup")
   .addEdge("rewriteCodeArtifactTheme", "generateFollowup")
+  .addEdge("updateHtmlArtifact", "generateFollowup")
   .addEdge("customAction", "generateFollowup")
   .addEdge("webSearch", "routePostWebSearch")
   // End edges

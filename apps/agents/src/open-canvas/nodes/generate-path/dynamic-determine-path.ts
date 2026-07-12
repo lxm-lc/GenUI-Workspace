@@ -1,6 +1,7 @@
 import {
   ROUTE_QUERY_PROMPT,
   ROUTE_QUERY_OPTIONS_HAS_ARTIFACTS,
+  ROUTE_QUERY_OPTIONS_HAS_HTML_ARTIFACTS,
   ROUTE_QUERY_OPTIONS_NO_ARTIFACTS,
   CURRENT_ARTIFACT_PROMPT,
   NO_ARTIFACT_PROMPT,
@@ -13,7 +14,11 @@ import {
   getRequirementsContext,
 } from "@/utils";
 import { LangGraphRunnableConfig } from "@langchain/langgraph";
-import { getArtifactContent } from "@opencanvas/shared/utils/artifacts";
+import {
+  getArtifactContent,
+  isArtifactMarkdownContent,
+} from "@opencanvas/shared/utils/artifacts";
+import { isHtmlArtifactSource } from "@opencanvas/shared/utils/html";
 import z from "zod";
 import { BaseMessage } from "@langchain/core/messages";
 import { traceable } from "langsmith/traceable";
@@ -32,22 +37,36 @@ async function dynamicDeterminePathFunc({
   newMessages,
   config,
 }: DynamicDeterminePathParams) {
-
   const requirementsContext = getRequirementsContext(state.analyzedRequirements);
-
-  if (requirementsContext) {
-    return { "route": "rewriteArtifact" };
-  }
 
   const currentArtifactContent = state.artifact
     ? getArtifactContent(state.artifact)
     : undefined;
+  const currentArtifactSource = currentArtifactContent
+    ? isArtifactMarkdownContent(currentArtifactContent)
+      ? currentArtifactContent.fullMarkdown
+      : currentArtifactContent.code
+    : "";
+  const isHtmlArtifact = isHtmlArtifactSource(currentArtifactSource);
+
+  type RouteName =
+    | "rewriteArtifact"
+    | "updateHtmlArtifact"
+    | "replyToGeneralInput";
+
+  const allowedRoutes: [RouteName, ...RouteName[]] = currentArtifactContent
+    ? isHtmlArtifact
+      ? ["updateHtmlArtifact", "rewriteArtifact", "replyToGeneralInput"]
+      : ["rewriteArtifact", "replyToGeneralInput"]
+    : ["rewriteArtifact", "replyToGeneralInput"];
 
   // Call model and decide if we need to respond to a users query, or generate a new artifact
   const formattedPrompt = ROUTE_QUERY_PROMPT.replace(
     "{artifactOptions}",
     currentArtifactContent
-      ? ROUTE_QUERY_OPTIONS_HAS_ARTIFACTS
+      ? isHtmlArtifact
+        ? ROUTE_QUERY_OPTIONS_HAS_HTML_ARTIFACTS
+        : ROUTE_QUERY_OPTIONS_HAS_ARTIFACTS
       : ROUTE_QUERY_OPTIONS_NO_ARTIFACTS
   )
     .replace(
@@ -62,18 +81,15 @@ async function dynamicDeterminePathFunc({
       currentArtifactContent
         ? formatArtifactContentWithTemplate(
           CURRENT_ARTIFACT_PROMPT,
-          currentArtifactContent
+          currentArtifactContent,
+          true
         )
         : NO_ARTIFACT_PROMPT
     )
     .replace(
       "{requirementsAnalysis}",
-      requirementsContext
+      requirementsContext || "No requirements analysis provided."
     );
-
-  const artifactRoute = currentArtifactContent
-    ? "rewriteArtifact"
-    : "generateArtifact";
 
   const model = await getModelFromConfig(config, {
     temperature: 0,
@@ -82,7 +98,7 @@ async function dynamicDeterminePathFunc({
 
   const schema = z.object({
     route: z
-      .enum([artifactRoute]) // remove replyToGeneralInput
+      .enum(allowedRoutes)
       .describe("The route to take based on the user's query."),
   });
 
