@@ -123,6 +123,24 @@ export interface ArtifactV3 {
   contents: (ArtifactMarkdownV3 | ArtifactCodeV3)[];
 }
 
+/**
+ * A single ranked HTML candidate generated for the current conversation.
+ */
+export interface HtmlWorkspaceCandidate {
+  id: string;
+  iteration: number;
+  score: number;
+  content: string;
+}
+
+/**
+ * The HTML workspace for the conversation, including the current ranked
+ * candidates the user can preview and choose from.
+ */
+export interface HtmlWorkspaceState {
+  candidates: HtmlWorkspaceCandidate[];
+}
+
 export interface TextHighlight {
   fullMarkdown: string;
   markdownBlock: string;

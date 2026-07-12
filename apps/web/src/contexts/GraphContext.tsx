@@ -10,6 +10,7 @@ import {
   ArtifactType,
   ArtifactV3,
   CustomModelConfig,
+  HtmlWorkspaceState,
   GraphInput,
   ProgrammingLanguageOptions,
   RewriteArtifactMetaToolResponse,
@@ -70,6 +71,7 @@ interface GraphData {
   selectedBlocks: TextHighlight | undefined;
   messages: BaseMessage[];
   artifact: ArtifactV3 | undefined;
+  htmlWorkspace: HtmlWorkspaceState | undefined;
   updateRenderedArtifactRequired: boolean;
   isArtifactSaved: boolean;
   firstTokenReceived: boolean;
@@ -87,6 +89,7 @@ interface GraphData {
   setMessages: Dispatch<SetStateAction<BaseMessage[]>>;
   streamMessage: (params: GraphInput) => Promise<void>;
   setArtifactContent: (index: number, content: string) => void;
+  saveArtifact: (artifact: ArtifactV3) => Promise<boolean>;
   clearState: () => void;
   switchSelectedThread: (thread: Thread) => void;
   setUpdateRenderedArtifactRequired: Dispatch<SetStateAction<boolean>>;
@@ -122,6 +125,7 @@ export function GraphProvider({ children }: { children: ReactNode }) {
   const [chatStarted, setChatStarted] = useState(false);
   const [messages, setMessages] = useState<BaseMessage[]>([]);
   const [artifact, setArtifact] = useState<ArtifactV3>();
+  const [htmlWorkspace, setHtmlWorkspace] = useState<HtmlWorkspaceState>();
   const [selectedBlocks, setSelectedBlocks] = useState<TextHighlight>();
   const [isStreaming, setIsStreaming] = useState(false);
   const [updateRenderedArtifactRequired, setUpdateRenderedArtifactRequired] =
@@ -130,7 +134,7 @@ export function GraphProvider({ children }: { children: ReactNode }) {
   const debouncedAPIUpdate = useRef(
     debounce(
       (artifact: ArtifactV3, threadId: string) =>
-        updateArtifact(artifact, threadId),
+        persistArtifact(artifact, threadId),
       5000
     )
   ).current;
@@ -229,12 +233,12 @@ export function GraphProvider({ children }: { children: ReactNode }) {
     });
   }, [threadData.threadId, userData.user]);
 
-  const updateArtifact = async (
+  const persistArtifact = async (
     artifactToUpdate: ArtifactV3,
     threadId: string
-  ) => {
+  ): Promise<boolean> => {
     setArtifactUpdateFailed(false);
-    if (isStreaming) return;
+    if (isStreaming) return false;
 
     try {
       const client = createClient();
@@ -245,14 +249,26 @@ export function GraphProvider({ children }: { children: ReactNode }) {
       });
       setIsArtifactSaved(true);
       lastSavedArtifact.current = artifactToUpdate;
+      return true;
     } catch (_) {
       setArtifactUpdateFailed(true);
+      return false;
     }
+  };
+
+  const saveArtifact = async (artifactToUpdate: ArtifactV3) => {
+    if (!threadData.threadId) {
+      return false;
+    }
+
+    debouncedAPIUpdate.cancel();
+    return await persistArtifact(artifactToUpdate, threadData.threadId);
   };
 
   const clearState = () => {
     setMessages([]);
     setArtifact(undefined);
+    setHtmlWorkspace(undefined);
     setFirstTokenReceived(true);
   };
 
@@ -1389,9 +1405,11 @@ export function GraphProvider({ children }: { children: ReactNode }) {
 
     const castValues: {
       artifact: ArtifactV3 | undefined;
+      htmlWorkspace: HtmlWorkspaceState | undefined;
       messages: Record<string, any>[] | undefined;
     } = {
       artifact: undefined,
+      htmlWorkspace: undefined,
       messages: (thread.values as Record<string, any>)?.messages || undefined,
     };
     const castThreadValues = thread.values as Record<string, any>;
@@ -1404,14 +1422,19 @@ export function GraphProvider({ children }: { children: ReactNode }) {
     } else {
       castValues.artifact = undefined;
     }
+    castValues.htmlWorkspace =
+      (castThreadValues?.htmlWorkspace as HtmlWorkspaceState | undefined) ||
+      undefined;
     lastSavedArtifact.current = castValues?.artifact;
 
     if (!castValues?.messages?.length) {
       setMessages([]);
       setArtifact(castValues?.artifact);
+      setHtmlWorkspace(castValues.htmlWorkspace);
       return;
     }
     setArtifact(castValues?.artifact);
+    setHtmlWorkspace(castValues.htmlWorkspace);
     setMessages(
       castValues.messages.map((msg: Record<string, any>) => {
         if (msg.response_metadata?.langSmithRunURL) {
@@ -1437,6 +1460,7 @@ export function GraphProvider({ children }: { children: ReactNode }) {
       selectedBlocks,
       messages,
       artifact,
+      htmlWorkspace,
       updateRenderedArtifactRequired,
       isArtifactSaved,
       firstTokenReceived,
@@ -1454,6 +1478,7 @@ export function GraphProvider({ children }: { children: ReactNode }) {
       setMessages,
       streamMessage: streamMessageV2,
       setArtifactContent,
+      saveArtifact,
       clearState,
       switchSelectedThread,
       setUpdateRenderedArtifactRequired,

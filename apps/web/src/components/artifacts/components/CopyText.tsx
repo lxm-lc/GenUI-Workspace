@@ -7,6 +7,7 @@ import { Copy } from "lucide-react";
 
 interface CopyTextProps {
   currentArtifactContent: ArtifactCodeV3 | ArtifactMarkdownV3;
+  text?: string;
 }
 
 export function CopyText(props: CopyTextProps) {
@@ -26,9 +27,11 @@ export function CopyText(props: CopyTextProps) {
         delayDuration={400}
         onClick={() => {
           try {
-            const text = isArtifactCodeContent(props.currentArtifactContent)
-              ? props.currentArtifactContent.code
-              : props.currentArtifactContent.fullMarkdown;
+            const text =
+              props.text ??
+              (isArtifactCodeContent(props.currentArtifactContent)
+                ? props.currentArtifactContent.code
+                : props.currentArtifactContent.fullMarkdown);
             navigator.clipboard.writeText(text).then(() => {
               toast({
                 title: "Copied to clipboard",

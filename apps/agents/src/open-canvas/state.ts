@@ -2,6 +2,7 @@ import { BaseMessage, BaseMessageLike } from "@langchain/core/messages";
 import {
   ArtifactLengthOptions,
   LanguageOptions,
+  HtmlWorkspaceState,
   ProgrammingLanguageOptions,
   ReadingLevelOptions,
   CodeHighlight,
@@ -143,6 +144,10 @@ export const OpenCanvasGraphAnnotation = Annotation.Root({
    * The generated Domain Specific Language (DSL) describing the web page structure and behavior.
    */
   webDSL: Annotation<any | undefined>,
+  /**
+   * The ranked HTML workspace candidates for the current conversation.
+   */
+  htmlWorkspace: Annotation<HtmlWorkspaceState | undefined>,
 });
 
 export type OpenCanvasGraphReturnType = Partial<

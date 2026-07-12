@@ -4,7 +4,10 @@ import {
   OpenCanvasGraphAnnotation,
   OpenCanvasGraphReturnType,
 } from "../../state";
-import { ArtifactV3 } from "@opencanvas/shared/types";
+import {
+  ArtifactV3,
+  HtmlWorkspaceState,
+} from "@opencanvas/shared/types";
 import { LangGraphRunnableConfig } from "@langchain/langgraph";
 import { optionallyUpdateArtifactMeta } from "./update-meta";
 import {
@@ -24,6 +27,7 @@ import {
   optionallyGetSystemPromptFromConfig,
 } from "@/utils";
 import { isArtifactMarkdownContent } from "@opencanvas/shared/utils/artifacts";
+import { normalizeHtmlSource } from "@opencanvas/shared/utils/html";
 import { AIMessage } from "@langchain/core/messages";
 import {
   extractThinkingAndResponseTokens,
@@ -35,8 +39,15 @@ import { OC_WEB_SEARCH_RESULTS_MESSAGE_KEY } from "@opencanvas/shared/constants"
 import { SimpleLLMLogger, extractSystemPrompt, extractUserPrompt, extractOutputContent, extractRequestInfo } from "@/open-canvas/utils/llm-logger";
 
 const MAX_PAGE_COUNT = 3;
-const MAX_ITERATIONS = 5;
+const MAX_ITERATIONS = 2;
 const MIN_ACCEPTABLE_SCORE = 90;
+
+type GeneratedHtmlCandidate = {
+  id: string;
+  content: string;
+  iteration: number;
+  score: number;
+};
 
 /**
  * Initialize artifact if missing
@@ -150,13 +161,59 @@ const generateArticleContents = async (
         }
 
         return {
-          id: `article_${index + 1}`,
+          id: `iteration_${iteration}_article_${index + 1}`,
           content: responseContent,
         };
       })
   );
 
   return results;
+};
+
+const getCandidateScore = (
+  evaluationResult: ArticleEvaluation | null,
+  candidateId: string
+): number => {
+  return (
+    evaluationResult?.details.articleComparison.find(
+      (ac) => ac.articleId === candidateId
+    )?.overall.totalScore ?? 0
+  );
+};
+
+const dedupeAndRankCandidates = (
+  candidates: GeneratedHtmlCandidate[]
+): GeneratedHtmlCandidate[] => {
+  const dedupedByContent = new Map<string, GeneratedHtmlCandidate>();
+
+  for (const candidate of candidates) {
+    const normalizedContent = normalizeHtmlSource(candidate.content);
+    const existing = dedupedByContent.get(normalizedContent);
+
+    if (
+      !existing ||
+      candidate.score > existing.score ||
+      (candidate.score === existing.score &&
+        candidate.iteration < existing.iteration)
+    ) {
+      dedupedByContent.set(normalizedContent, {
+        ...candidate,
+        content: normalizedContent,
+      });
+    }
+  }
+
+  return Array.from(dedupedByContent.values()).sort((left, right) => {
+    if (right.score !== left.score) {
+      return right.score - left.score;
+    }
+
+    if (left.iteration !== right.iteration) {
+      return left.iteration - right.iteration;
+    }
+
+    return left.id.localeCompare(right.id);
+  });
 };
 
 /**
@@ -175,13 +232,13 @@ const saveAllArtifacts = async (
 ): Promise<void> => {
   try {
     await saveArtifactsToFile(`rewrite_artifact_set_${timestamp}_${uuid}`, {
-      artifacts: contents.map((c, index) => {
+      artifacts: contents.map((c) => {
         const articleComparison = evaluationResult?.details.articleComparison.find(
           (ac) => ac.articleId === c.id
         );
         return {
-          content: c.content.replace(/```html\n|```/g, ""),
-          filename: `artifact_${index}_score_${articleComparison?.overall.totalScore || 0}.html`,
+          content: normalizeHtmlSource(c.content),
+          filename: `${c.id}_score_${articleComparison?.overall.totalScore || 0}.html`,
           rating: articleComparison,
           userPrompt: recentHumanMessage.content,
         };
@@ -220,7 +277,7 @@ const saveBestArtifact = async (
     );
 
     await saveBestArtifactToFile(`rewrite_artifact_set_${timestamp}_${uuid}`, {
-      content: evaluationResults.bestArticle.content.replace(/```html\n|```/g, "") || "",
+      content: normalizeHtmlSource(evaluationResults.bestArticle.content) || "",
       filename: `iterations_${iterations}_${evaluationResults.bestArticle.id}_score_${articleComparison?.overall.totalScore || 0
         }.html`,
       rating: articleComparison,
@@ -289,13 +346,16 @@ const runGenerationIterations = async (
 ): Promise<{
   validatedHtml: string;
   evaluationResults: ArticleEvaluation | null;
+  htmlWorkspace: HtmlWorkspaceState | undefined;
 }> => {
   let evaluationResults: ArticleEvaluation | null = null;
   let iterations = 0;
+  const generatedCandidates: GeneratedHtmlCandidate[] = [];
   const timestamp = format(new Date(), "yyyy-MM-dd-HH-mm-ss");
   const uuid = uuidv4();
 
   while (iterations < MAX_ITERATIONS) {
+    const currentIteration = iterations + 1;
     const formattedEvaluationResults = formatEvaluationResults(evaluationResults);
 
     const formattedPrompt = buildPrompt({
@@ -320,13 +380,21 @@ const runGenerationIterations = async (
       contextDocumentMessages,
       recentHumanMessage,
       isO1MiniModel,
-      iterations + 1,
+      currentIteration,
       state,
       config,
       requestInfo
     );
 
-    const result = await evaluateArtifact(contents, iterations + 1, state, config);
+    const result = await evaluateArtifact(contents, currentIteration, state, config);
+
+    const iterationCandidates = contents.map((content) => ({
+      id: content.id,
+      content: content.content,
+      iteration: iterations + 1,
+      score: getCandidateScore(result, content.id),
+    }));
+    generatedCandidates.push(...iterationCandidates);
 
     await saveAllArtifacts(
       timestamp,
@@ -344,25 +412,73 @@ const runGenerationIterations = async (
       evaluationResults = result;
     }
 
+    iterations = currentIteration;
+
     if ((evaluationResults?.bestArticle.score || 0) >= MIN_ACCEPTABLE_SCORE) {
       break;
     }
 
-    console.log(`[Iteration ${iterations + 1}] current best version: ${evaluationResults?.bestArticle.score}`);
-    iterations++;
+    console.log(`[Iteration ${currentIteration}] current best version: ${evaluationResults?.bestArticle.score}`);
   }
 
   await saveBestArtifact(timestamp, uuid, evaluationResults, iterations, recentHumanMessage);
 
-  const validatedHtml = await validateAndFixHtml(
-    evaluationResults?.bestArticle.content || "",
-    smallModel,
-    state,
-    config,
-    requestInfo
+  const rankedCandidates = dedupeAndRankCandidates(generatedCandidates).slice(
+    0,
+    2
   );
 
-  return { validatedHtml, evaluationResults };
+  const validatedCandidates = await Promise.all(
+    rankedCandidates.map(async (candidate) => {
+      const validatedHtml = await validateAndFixHtml(
+        candidate.content,
+        smallModel,
+        state,
+        config,
+        requestInfo
+      );
+
+      return {
+        id: candidate.id,
+        iteration: candidate.iteration,
+        score: candidate.score,
+        content: normalizeHtmlSource(validatedHtml),
+      };
+    })
+  );
+
+  let validatedHtml = "";
+  if (validatedCandidates[0]) {
+    validatedHtml = validatedCandidates[0].content;
+  } else if (evaluationResults?.bestArticle.content) {
+    validatedHtml = normalizeHtmlSource(
+      await validateAndFixHtml(
+        evaluationResults.bestArticle.content,
+        smallModel,
+        state,
+        config,
+        requestInfo
+      )
+    );
+  } else {
+    validatedHtml = normalizeHtmlSource(
+      await validateAndFixHtml(
+        artifactContent,
+        smallModel,
+        state,
+        config,
+        requestInfo
+      )
+    );
+  }
+
+  const htmlWorkspace = validatedCandidates.length
+    ? {
+        candidates: validatedCandidates,
+      }
+    : undefined;
+
+  return { validatedHtml, evaluationResults, htmlWorkspace };
 };
 
 /**
@@ -404,7 +520,8 @@ export const rewriteArtifact = async (
   const webDSL = state.webDSL;
 
   // Run the generation iterations
-  const { validatedHtml, evaluationResults } = await runGenerationIterations(
+  const { validatedHtml, evaluationResults, htmlWorkspace } =
+    await runGenerationIterations(
     state,
     config,
     model,
@@ -451,6 +568,7 @@ export const rewriteArtifact = async (
       currentIndex: state.artifact.contents.length + 1,
       contents: [...state.artifact.contents, newArtifactContent],
     },
+    htmlWorkspace,
     messages: [...(thinkingMessage ? [thinkingMessage] : [])],
     _messages: [...(thinkingMessage ? [thinkingMessage] : [])],
   };
