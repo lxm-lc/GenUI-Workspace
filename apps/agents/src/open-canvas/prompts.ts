@@ -975,7 +975,7 @@ Based on the user's request and the provided context, meticulously fill out the 
 
 IMPORTANT OUTPUT RULES:
 * Return only a single JSON object.
-* Every field in this analysis should be either a short string or a flat array of short plain-text strings.
+* mainGoal should be a short string. Every other field should be a flat array of short plain-text strings.
 * Do not use nested objects, key-value pairs, tables, or nested arrays inside any field.
 * Keep each list item concise and direct.
 * Do not add extra top-level keys beyond the fields listed below.

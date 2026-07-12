@@ -24,8 +24,11 @@ import {
   OC_WEB_SEARCH_RESULTS_MESSAGE_KEY,
 } from "@opencanvas/shared/constants";
 import {
+  NON_STREAMING_TEXT_MODELS,
+  NON_STREAMING_TOOL_CALLING_MODELS,
   TEMPERATURE_EXCLUDED_MODELS,
 } from "@opencanvas/shared/models";
+import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 
 type PdfParseFn = (
   dataBuffer: Buffer,
@@ -34,6 +37,54 @@ type PdfParseFn = (
 
 const require = createRequire(import.meta.url);
 let pdfParsePromise: Promise<PdfParseFn> | undefined;
+
+const GOOGLE_GENAI_NON_STREAMING_MODELS = new Set(
+  [...NON_STREAMING_TEXT_MODELS, ...NON_STREAMING_TOOL_CALLING_MODELS].filter(
+    (modelName): modelName is string => modelName.startsWith("gemini-")
+  )
+);
+
+function shouldDisableGoogleGenAIStreaming(modelName: string): boolean {
+  return GOOGLE_GENAI_NON_STREAMING_MODELS.has(modelName);
+}
+
+function ensureGoogleGenAINonStreamingPatch(): void {
+  const proto = ChatGoogleGenerativeAI.prototype as typeof ChatGoogleGenerativeAI.prototype & {
+    __oc_non_streaming_patched?: boolean;
+  };
+
+  if (proto.__oc_non_streaming_patched) {
+    return;
+  }
+
+  const originalInvoke = proto.invoke;
+  proto.invoke = async function (
+    this: ChatGoogleGenerativeAI,
+    ...args: any[]
+  ) {
+    if (shouldDisableGoogleGenAIStreaming(this.model)) {
+      this.disableStreaming = true;
+    }
+
+    return (originalInvoke as any).apply(this, args);
+  };
+
+  const originalStream = proto.stream;
+  proto.stream = async function (
+    this: ChatGoogleGenerativeAI,
+    ...args: any[]
+  ) {
+    if (shouldDisableGoogleGenAIStreaming(this.model)) {
+      this.disableStreaming = true;
+    }
+
+    return (originalStream as any).apply(this, args);
+  };
+
+  proto.__oc_non_streaming_patched = true;
+}
+
+ensureGoogleGenAINonStreamingPatch();
 
 async function getPdfParse(): Promise<PdfParseFn> {
   if (!pdfParsePromise) {
@@ -204,6 +255,8 @@ export const getModelConfig = (
   };
   apiKey?: string;
   baseUrl?: string;
+  reasoningEffort?: string;
+  disableStreaming?: boolean;
 } => {
   const customModelName = config.configurable?.customModelName as string;
   if (!customModelName) throw new Error("Model name is missing in config.");
@@ -273,6 +326,9 @@ export const getModelConfig = (
       modelName: actualModelName,
       modelProvider: "openai",
       apiKey: process.env.OPENAI_API_KEY,
+      ...(customModelName.startsWith("gpt-5.6")
+        ? { reasoningEffort: "medium" }
+        : {}),
       ...(openAIBaseUrl ? { baseUrl: openAIBaseUrl } : {}),
     };
   }
@@ -337,21 +393,7 @@ export const getModelConfig = (
       modelName: actualModelName,
       modelProvider: "google-genai",
       apiKey: process.env.GOOGLE_API_KEY,
-      ...(googleBaseUrl ? { baseUrl: googleBaseUrl } : {}),
-    };
-  }
-
-  if (customModelName.includes("gemini-")) {
-    let actualModelName = providerConfig.modelName;
-    if (extra?.isToolCalling && actualModelName.includes("thinking")) {
-      // Gemini thinking does not support tools.
-      actualModelName = "gemini-2.0-flash-exp";
-    }
-    return {
-      ...providerConfig,
-      modelName: actualModelName,
-      modelProvider: "google-genai",
-      apiKey: process.env.GOOGLE_API_KEY,
+      disableStreaming: shouldDisableGoogleGenAIStreaming(actualModelName),
       ...(googleBaseUrl ? { baseUrl: googleBaseUrl } : {}),
     };
   }
@@ -421,6 +463,8 @@ export async function getModelFromConfig(
     baseUrl,
     bedrockConfig,
     modelConfig,
+    reasoningEffort,
+    disableStreaming,
   } = getModelConfig(config, {
     isToolCalling: extra?.isToolCalling,
   });
@@ -458,7 +502,9 @@ export async function getModelFromConfig(
       ? { maxTokens, temperature }
       : {
         max_completion_tokens: maxTokens,
-      }),
+    }),
+    ...(reasoningEffort ? { reasoningEffort } : {}),
+    ...(disableStreaming ? { disableStreaming } : {}),
     ...(baseUrl ? { baseUrl } : {}),
     ...(apiKey ? { apiKey } : {}),
     ...(azureConfig != null

@@ -33,23 +33,17 @@ const REQUIREMENT_TEXT_KEYS = [
     "notes",
 ] as const;
 
-const flexibleRequirementValueSchema = z.union([
-    z.string(),
-    z.record(z.unknown()),
-    z.array(z.union([z.string(), z.record(z.unknown())])),
-]);
-
 const requirementsAnalysisSchema = z.object({
-    mainGoal: flexibleRequirementValueSchema.describe("The main goal or objective of the HTML page to be created"),
-    keyFeatures: flexibleRequirementValueSchema.describe("Key features and components of the HTML page, including layout structure, navigation, and main content areas"),
-    technicalRequirements: flexibleRequirementValueSchema.describe("Technical requirements including HTML structure, CSS styling, JavaScript functionality, and any required libraries or frameworks"),
-    preferences: flexibleRequirementValueSchema.describe("Design preferences including color schemes, typography, spacing, animations, and overall visual style"),
-    considerations: flexibleRequirementValueSchema.describe("Accessibility requirements, responsive design breakpoints, cross-browser compatibility, performance optimization, and other technical considerations"),
-    uiComponents: flexibleRequirementValueSchema.describe("Detailed UI components needed, including buttons, forms, cards, modals, navigation elements, and other interactive elements"),
-    interactions: flexibleRequirementValueSchema.describe("Specific user interactions and behaviors, including hover effects, click actions, form validations, animations, and transitions"),
-    dataVisualization: flexibleRequirementValueSchema.describe("Data visualization requirements, including charts, graphs, tables, or other data display components if needed"),
-    responsiveLayouts: flexibleRequirementValueSchema.describe("Responsive design requirements for different screen sizes and devices"),
-    accessibilityFeatures: flexibleRequirementValueSchema.describe("Accessibility features including ARIA attributes, keyboard navigation, screen reader support, and color contrast requirements"),
+    mainGoal: z.string().describe("The main goal or objective of the HTML page to be created"),
+    keyFeatures: z.array(z.string()).describe("Key features and components of the HTML page, including layout structure, navigation, and main content areas"),
+    technicalRequirements: z.array(z.string()).describe("Technical requirements including HTML structure, CSS styling, JavaScript functionality, and any required libraries or frameworks"),
+    preferences: z.array(z.string()).describe("Design preferences including color schemes, typography, spacing, animations, and overall visual style"),
+    considerations: z.array(z.string()).describe("Accessibility requirements, responsive design breakpoints, cross-browser compatibility, performance optimization, and other technical considerations"),
+    uiComponents: z.array(z.string()).describe("Detailed UI components needed, including buttons, forms, cards, modals, navigation elements, and other interactive elements"),
+    interactions: z.array(z.string()).describe("Specific user interactions and behaviors, including hover effects, click actions, form validations, animations, and transitions"),
+    dataVisualization: z.array(z.string()).describe("Data visualization requirements, including charts, graphs, tables, or other data display components if needed"),
+    responsiveLayouts: z.array(z.string()).describe("Responsive design requirements for different screen sizes and devices"),
+    accessibilityFeatures: z.array(z.string()).describe("Accessibility features including ARIA attributes, keyboard navigation, screen reader support, and color contrast requirements"),
 });
 
 type RequirementsAnalysisResponse = z.infer<typeof requirementsAnalysisSchema>;

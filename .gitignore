@@ -5,3 +5,4 @@ app/agents/llm_logs
 app/web/.env
 .env
 .langgraph_api
+idea*

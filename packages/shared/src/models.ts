@@ -25,6 +25,66 @@ const AZURE_MODELS: ModelConfigurationParams[] = [
 
 const OPENAI_MODELS: ModelConfigurationParams[] = [
   {
+    name: "gpt-5.6-sol",
+    label: "GPT-5.6 Sol",
+    config: {
+      provider: "openai",
+      temperatureRange: {
+        min: 0,
+        max: 2,
+        default: 1,
+        current: 1,
+      },
+      maxTokens: {
+        min: 1,
+        max: 128000,
+        default: 16384,
+        current: 16384,
+      },
+    },
+    isNew: true,
+  },
+  {
+    name: "gpt-5.6-terra",
+    label: "GPT-5.6 Terra",
+    config: {
+      provider: "openai",
+      temperatureRange: {
+        min: 0,
+        max: 2,
+        default: 1,
+        current: 1,
+      },
+      maxTokens: {
+        min: 1,
+        max: 128000,
+        default: 16384,
+        current: 16384,
+      },
+    },
+    isNew: true,
+  },
+  {
+    name: "gpt-5.6-luna",
+    label: "GPT-5.6 Luna",
+    config: {
+      provider: "openai",
+      temperatureRange: {
+        min: 0,
+        max: 2,
+        default: 1,
+        current: 1,
+      },
+      maxTokens: {
+        min: 1,
+        max: 128000,
+        default: 16384,
+        current: 16384,
+      },
+    },
+    isNew: true,
+  },
+  {
     name: "gpt-4o",
     label: "GPT 4o",
     config: {
@@ -82,7 +142,7 @@ const OPENAI_MODELS: ModelConfigurationParams[] = [
         current: 4096,
       },
     },
-    isNew: true,
+    isNew: false,
   },
   {
     name: "o3-mini",
@@ -102,7 +162,7 @@ const OPENAI_MODELS: ModelConfigurationParams[] = [
         current: 4096,
       },
     },
-    isNew: true,
+    isNew: false,
   },
   {
     name: "o1-mini",
@@ -118,11 +178,11 @@ const OPENAI_MODELS: ModelConfigurationParams[] = [
       maxTokens: {
         min: 1,
         max: 65536,
-        default: 4096,
-        current: 4096,
+        default: 8192,
+        current: 8192,
       },
     },
-    isNew: true,
+    isNew: false,
   },
   {
     name: "o1",
@@ -142,7 +202,7 @@ const OPENAI_MODELS: ModelConfigurationParams[] = [
         current: 4096,
       },
     },
-    isNew: true,
+    isNew: false,
   },
 ];
 
@@ -168,7 +228,7 @@ const OLLAMA_MODELS = [
         current: 2048,
       },
     },
-    isNew: true,
+    isNew: false,
   },
 ];
 
@@ -191,7 +251,7 @@ const ANTHROPIC_MODELS = [
         current: 4096,
       },
     },
-    isNew: true,
+    isNew: false,
   },
   {
     name: "claude-3-7-sonnet-latest",
@@ -211,7 +271,7 @@ const ANTHROPIC_MODELS = [
         current: 4096,
       },
     },
-    isNew: true,
+    isNew: false,
   },
   {
     name: "claude-3-5-sonnet-latest",
@@ -231,7 +291,7 @@ const ANTHROPIC_MODELS = [
         current: 4096,
       },
     },
-    isNew: true,
+    isNew: false,
   },
   {
     name: "claude-3-5-haiku-20241022",
@@ -294,7 +354,7 @@ const FIREWORKS_MODELS: ModelConfigurationParams[] = [
         current: 4096,
       },
     },
-    isNew: true,
+    isNew: false,
   },
   {
     name: "accounts/fireworks/models/llama-v3p1-70b-instruct",
@@ -334,7 +394,7 @@ const FIREWORKS_MODELS: ModelConfigurationParams[] = [
         current: 4096,
       },
     },
-    isNew: true,
+    isNew: false,
   },
   {
     name: "accounts/fireworks/models/deepseek-r1",
@@ -354,7 +414,7 @@ const FIREWORKS_MODELS: ModelConfigurationParams[] = [
         current: 4096,
       },
     },
-    isNew: true,
+    isNew: false,
   },
 ];
 
@@ -397,7 +457,7 @@ const GEMINI_MODELS: ModelConfigurationParams[] = [
         current: 524288,
       },
     },
-    isNew: true,
+    isNew: false,
   },
   {
     name: "gemini-2.0-flash-thinking-exp-01-21",
@@ -417,7 +477,7 @@ const GEMINI_MODELS: ModelConfigurationParams[] = [
         current: 4096,
       },
     },
-    isNew: true,
+    isNew: false,
   },
   {
     name: "gemini-2.5-flash-lite-preview-06-17",
@@ -437,7 +497,7 @@ const GEMINI_MODELS: ModelConfigurationParams[] = [
         current: 524288,
       },
     },
-    isNew: true,
+    isNew: false,
   },
   {
     name: "gemini-2.5-pro",
@@ -457,7 +517,7 @@ const GEMINI_MODELS: ModelConfigurationParams[] = [
         current: 524288,
       },
     },
-    isNew: true,
+    isNew: false,
   },
   {
     name: "gemini-2.5-flash",
@@ -475,6 +535,46 @@ const GEMINI_MODELS: ModelConfigurationParams[] = [
         max: 1048576,
         default: 524288,
         current: 524288,
+      },
+    },
+    isNew: false,
+  },
+  {
+    name: "gemini-3.5-flash",
+    label: "Gemini 3.5 Flash",
+    config: {
+      provider: "google-genai",
+      temperatureRange: {
+        min: 0,
+        max: 2,
+        default: 1,
+        current: 1,
+      },
+      maxTokens: {
+        min: 1,
+        max: 65536,
+        default: 16384,
+        current: 16384,
+      },
+    },
+    isNew: true,
+  },
+  {
+    name: "gemini-3.1-flash-lite",
+    label: "Gemini 3.1 Flash Lite",
+    config: {
+      provider: "google-genai",
+      temperatureRange: {
+        min: 0,
+        max: 2,
+        default: 1,
+        current: 1,
+      },
+      maxTokens: {
+        min: 1,
+        max: 65536,
+        default: 8192,
+        current: 8192,
       },
     },
     isNew: true,
@@ -500,7 +600,7 @@ const GROQ_MODELS: ModelConfigurationParams[] = [
         current: 4096,
       },
     },
-    isNew: true,
+    isNew: false,
   },
 ];
 
@@ -524,7 +624,7 @@ const AWS_BEDROCK_MODELS: ModelConfigurationParams[] = [
         current: 4096,
       },
     },
-    isNew: true,
+    isNew: false,
   },
 ];
 
@@ -544,18 +644,27 @@ export const TEMPERATURE_EXCLUDED_MODELS = ["o1-mini", "o3-mini", "o1"];
 export const NON_STREAMING_TOOL_CALLING_MODELS = [
   "gemini-2.0-flash-exp",
   "gemini-1.5-flash",
+  "gemini-3.5-flash",
+  "gemini-3.1-flash-lite",
 ];
 
 // Models which do NOT stream back text.
 export const NON_STREAMING_TEXT_MODELS = [
   "o1",
   "gemini-2.0-flash-thinking-exp-01-21",
+  "gemini-3.5-flash",
+  "gemini-3.1-flash-lite",
 ];
 
 // Models which preform CoT before generating a final response.
 export const THINKING_MODELS = [
   "accounts/fireworks/models/deepseek-r1",
   "groq/deepseek-r1-distill-llama-70b",
+  "gpt-5.6-sol",
+  "gpt-5.6-terra",
+  "gpt-5.6-luna",
+  "gemini-3.5-flash",
+  "gemini-3.1-flash-lite",
 ];
 
 export const ALL_MODELS: ModelConfigurationParams[] = [
