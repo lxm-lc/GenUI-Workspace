@@ -250,7 +250,12 @@ export const analyzeRequirements = async (
         .replace("{recentArtifact}", currentArtifactContent ? formatArtifactContentWithTemplate(
             CURRENT_ARTIFACT_PROMPT,
             currentArtifactContent
-        ) : "No artifact found");
+        ) : "No artifact found")
+        .concat(
+            state.pendingWebGenerationRequest?.plannedWebGeneration
+                ? `\n\nPlanned web generation:\n${state.pendingWebGenerationRequest.plannedWebGeneration}\n`
+                : ""
+        );
 
     const recentHumanMessage = state._messages.findLast(
         (message) => message.getType() === "human"

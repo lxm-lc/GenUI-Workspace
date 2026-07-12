@@ -513,7 +513,13 @@ export const rewriteArtifact = async (
   const artifactContent = getArtifactContent(currentArtifactContent);
 
   // Get context data
-  const requirementsContext = getRequirementsContext(state.analyzedRequirements);
+  const plannedWebGenerationContext =
+    state.pendingWebGenerationRequest?.plannedWebGeneration
+      ? `\nPlanned Web Generation: ${state.pendingWebGenerationRequest.plannedWebGeneration}`
+      : "";
+  const requirementsContext =
+    getRequirementsContext(state.analyzedRequirements) +
+    plannedWebGenerationContext;
   const webSearchResultsContent = getWebSearchResults(state);
   const contextDocumentMessages = await createContextDocumentMessages(config);
   const isO1MiniModel = isUsingO1MiniModel(config);
@@ -571,5 +577,6 @@ export const rewriteArtifact = async (
     htmlWorkspace,
     messages: [...(thinkingMessage ? [thinkingMessage] : [])],
     _messages: [...(thinkingMessage ? [thinkingMessage] : [])],
+    pendingWebGenerationRequest: undefined,
   };
 };

@@ -18,6 +18,7 @@ import { graph as webSearchGraph } from "@/web-search/index";
 import { createAIMessageFromWebResults } from "@/utils";
 import { analyzeRequirements } from "./nodes/analyze-requirements";
 import { generateWebDSL } from "./nodes/generate-web-dsl/index";
+import { preWebRouter } from "./nodes/pre-web-router";
 
 const routeNode = (state: typeof OpenCanvasGraphAnnotation.State) => {
   if (!state.next) {
@@ -115,6 +116,7 @@ const builder = new StateGraph(OpenCanvasGraphAnnotation)
   .addEdge(START, "generatePath")
   // Nodes
   .addNode("analyzeRequirements", analyzeRequirements)
+  .addNode("preWebRouter", preWebRouter)
   .addNode("generateWebDSL", generateWebDSL)
   .addNode("replyToGeneralInput", replyToGeneralInput)
   .addNode("rewriteArtifact", rewriteArtifact)
@@ -135,6 +137,7 @@ const builder = new StateGraph(OpenCanvasGraphAnnotation)
   // Initial router
   .addConditionalEdges("generatePath", routeNode, [
     "analyzeRequirements",
+    "preWebRouter",
     "generateWebDSL",
     "updateArtifact",
     "rewriteArtifactTheme",
@@ -148,6 +151,10 @@ const builder = new StateGraph(OpenCanvasGraphAnnotation)
     "webSearch",
   ])
   // Edges
+  .addConditionalEdges("preWebRouter", routeNode, [
+    "analyzeRequirements",
+    "replyToGeneralInput",
+  ])
   .addEdge("analyzeRequirements", "generateWebDSL")
   .addEdge("generateWebDSL", "generatePath")
   // .addEdge("generateArtifact", "generateFollowup")

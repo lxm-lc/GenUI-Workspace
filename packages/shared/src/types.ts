@@ -141,6 +141,30 @@ export interface HtmlWorkspaceState {
   candidates: HtmlWorkspaceCandidate[];
 }
 
+export type WebGenerationRouterDecision =
+  | "AUTO_GENERATE"
+  | "ASK_USER"
+  | "NO_GENERATE";
+
+export type WebGenerationRequestStatus =
+  | "pending"
+  | "confirmed"
+  | "rejected";
+
+export interface PendingWebGenerationRequest {
+  requestId: string;
+  originalUserInput: string;
+  explicitWebRequest: -1 | 0 | 1;
+  webGenerationScore: number;
+  reason: string;
+  suggestedWebContent: string;
+  plannedWebGeneration: string;
+  routerDecision: WebGenerationRouterDecision;
+  status: WebGenerationRequestStatus;
+  userConfirmed: boolean;
+  userRejected: boolean;
+}
+
 export interface TextHighlight {
   fullMarkdown: string;
   markdownBlock: string;

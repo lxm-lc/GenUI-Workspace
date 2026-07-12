@@ -2,6 +2,7 @@ import { ProgrammingLanguageOptions } from "./types.js";
 export declare const OC_SUMMARIZED_MESSAGE_KEY = "__oc_summarized_message";
 export declare const OC_HIDE_FROM_UI_KEY = "__oc_hide_from_ui";
 export declare const OC_WEB_SEARCH_RESULTS_MESSAGE_KEY = "__oc_web_search_results_message";
+export declare const OC_WEB_GENERATION_CONFIRMATION_MESSAGE_KEY = "__oc_web_generation_confirmation_message";
 export declare const CONTEXT_DOCUMENTS_NAMESPACE: string[];
 export declare const DEFAULT_INPUTS: {
     highlightedCode: undefined;

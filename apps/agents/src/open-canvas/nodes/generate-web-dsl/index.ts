@@ -263,7 +263,13 @@ export async function generateWebDSL(
     ? currentArtifactContent.fullMarkdown
     : currentArtifactContent.code;
 
-  const requirements = getRequirementsContext(state.analyzedRequirements);
+  const plannedWebGenerationContext =
+    state.pendingWebGenerationRequest?.plannedWebGeneration
+      ? `\nPlanned Web Generation: ${state.pendingWebGenerationRequest.plannedWebGeneration}`
+      : "";
+  const requirements =
+    getRequirementsContext(state.analyzedRequirements) +
+    plannedWebGenerationContext;
   const userSystemPrompt = optionallyGetSystemPromptFromConfig(config);
   const formattedPrompt = buildPrompt({
     artifactContent,

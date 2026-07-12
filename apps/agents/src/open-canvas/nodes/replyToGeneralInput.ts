@@ -14,7 +14,17 @@ import {
   OpenCanvasGraphAnnotation,
   OpenCanvasGraphReturnType,
 } from "../state";
-import { SimpleLLMLogger, extractSystemPrompt, extractUserPrompt, extractOutputContent, extractRequestInfo } from "../utils/llm-logger";
+import {
+  SimpleLLMLogger,
+  extractSystemPrompt,
+  extractUserPrompt,
+  extractOutputContent,
+  extractRequestInfo,
+} from "../utils/llm-logger";
+import {
+  OC_WEB_GENERATION_CONFIRMATION_MESSAGE_KEY,
+} from "@opencanvas/shared/constants";
+import { WEB_GENERATION_CONFIRMATION_PROMPT } from "./pre-web-router/prompts";
 
 /**
  * Generate responses to questions. Does not generate artifacts.
@@ -25,6 +35,10 @@ export const replyToGeneralInput = async (
 ): Promise<OpenCanvasGraphReturnType> => {
   const requestInfo = extractRequestInfo(config);
   const smallModel = await getModelFromConfig(config);
+  const pendingWebGenerationRequest = state.pendingWebGenerationRequest;
+  const isWebGenerationConfirmation =
+    pendingWebGenerationRequest?.status === "pending" &&
+    pendingWebGenerationRequest.routerDecision === "ASK_USER";
 
   const prompt = `You are an AI assistant tasked with responding to the users question.
   
@@ -65,14 +79,39 @@ You also have the following reflections on style guidelines and general memories
         : NO_ARTIFACT_PROMPT
     );
 
+  const confirmationPrompt = WEB_GENERATION_CONFIRMATION_PROMPT.replace(
+    "{plannedWebGeneration}",
+    pendingWebGenerationRequest?.plannedWebGeneration ||
+      pendingWebGenerationRequest?.suggestedWebContent ||
+      "No web plan available."
+  )
+    .replace(
+      "{originalUserInput}",
+      pendingWebGenerationRequest?.originalUserInput || "No user request available."
+    )
+    .replace(
+      "{reason}",
+      pendingWebGenerationRequest?.reason ||
+        "The router considered this request to be web-worthy."
+    );
+
   const contextDocumentMessages = await createContextDocumentMessages(config);
   const isO1MiniModel = isUsingO1MiniModel(config);
 
-  const messages = [
-    { role: isO1MiniModel ? "user" : "system", content: formattedPrompt },
-    ...contextDocumentMessages,
-    ...state._messages,
-  ];
+  const messages = isWebGenerationConfirmation
+    ? [
+        {
+          role: isO1MiniModel ? "user" : "system",
+          content: confirmationPrompt,
+        },
+        ...contextDocumentMessages,
+        ...state._messages,
+      ]
+    : [
+        { role: isO1MiniModel ? "user" : "system", content: formattedPrompt },
+        ...contextDocumentMessages,
+        ...state._messages,
+      ];
 
   let response;
   try {
@@ -89,6 +128,14 @@ You also have the following reflections on style guidelines and general memories
   } catch (e) {
     console.error("Error in replyToGeneralInput:", e);
     throw e;
+  }
+
+  if (isWebGenerationConfirmation) {
+    response.additional_kwargs = {
+      ...(response.additional_kwargs || {}),
+      [OC_WEB_GENERATION_CONFIRMATION_MESSAGE_KEY]: true,
+      pendingWebGenerationRequest,
+    };
   }
 
   return {

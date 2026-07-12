@@ -106,6 +106,32 @@ export async function generatePath(
     };
   }
 
+  if (
+    state.pendingWebGenerationRequest?.routerDecision === "AUTO_GENERATE" &&
+    state.pendingWebGenerationRequest.status === "confirmed" &&
+    state.webDSL
+  ) {
+    return {
+      next: "rewriteArtifact",
+      ...(newMessages.length
+        ? { messages: newMessages, _messages: newMessages }
+        : {}),
+    };
+  }
+
+  const shouldRunWebRouter =
+    !state.webSearchEnabled &&
+    (!state.artifact || state.webDSL || state.pendingWebGenerationRequest);
+
+  if (shouldRunWebRouter) {
+    return {
+      next: "preWebRouter",
+      ...(newMessages.length
+        ? { messages: newMessages, _messages: newMessages }
+        : {}),
+    };
+  }
+
   // First analyze the requirements
   if (!state.analyzedRequirements) {
     return {

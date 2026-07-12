@@ -3,6 +3,7 @@ import {
   ArtifactLengthOptions,
   LanguageOptions,
   HtmlWorkspaceState,
+  PendingWebGenerationRequest,
   ProgrammingLanguageOptions,
   ReadingLevelOptions,
   CodeHighlight,
@@ -148,6 +149,12 @@ export const OpenCanvasGraphAnnotation = Annotation.Root({
    * The ranked HTML workspace candidates for the current conversation.
    */
   htmlWorkspace: Annotation<HtmlWorkspaceState | undefined>,
+  /**
+   * The latest router judgment about whether the current request should
+   * become a webpage.
+   */
+  pendingWebGenerationRequest:
+    Annotation<PendingWebGenerationRequest | undefined>,
 });
 
 export type OpenCanvasGraphReturnType = Partial<

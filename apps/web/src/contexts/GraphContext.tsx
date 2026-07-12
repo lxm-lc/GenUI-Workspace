@@ -11,6 +11,7 @@ import {
   ArtifactV3,
   CustomModelConfig,
   HtmlWorkspaceState,
+  PendingWebGenerationRequest,
   GraphInput,
   ProgrammingLanguageOptions,
   RewriteArtifactMetaToolResponse,
@@ -72,6 +73,7 @@ interface GraphData {
   messages: BaseMessage[];
   artifact: ArtifactV3 | undefined;
   htmlWorkspace: HtmlWorkspaceState | undefined;
+  pendingWebGenerationRequest: PendingWebGenerationRequest | undefined;
   updateRenderedArtifactRequired: boolean;
   isArtifactSaved: boolean;
   firstTokenReceived: boolean;
@@ -116,6 +118,49 @@ function extractStreamDataOutput(output: any) {
   return output;
 }
 
+function resolveAssistantMessage(output: any): AIMessage | undefined {
+  const candidate = extractStreamDataOutput(output);
+  if (!candidate) {
+    return undefined;
+  }
+
+  if (candidate instanceof AIMessage) {
+    return candidate;
+  }
+
+  if (
+    typeof candidate === "object" &&
+    candidate !== null &&
+    "messages" in candidate &&
+    Array.isArray((candidate as { messages?: unknown[] }).messages)
+  ) {
+    const messages = (candidate as { messages?: unknown[] }).messages;
+    const lastMessage = messages?.at(-1);
+    if (lastMessage instanceof AIMessage) {
+      return lastMessage;
+    }
+    if (
+      lastMessage &&
+      typeof lastMessage === "object" &&
+      "id" in lastMessage &&
+      "content" in lastMessage
+    ) {
+      return lastMessage as AIMessage;
+    }
+  }
+
+  if (
+    typeof candidate === "object" &&
+    candidate !== null &&
+    "id" in candidate &&
+    "content" in candidate
+  ) {
+    return candidate as AIMessage;
+  }
+
+  return undefined;
+}
+
 export function GraphProvider({ children }: { children: ReactNode }) {
   const userData = useUserContext();
   const assistantsData = useAssistantContext();
@@ -126,6 +171,8 @@ export function GraphProvider({ children }: { children: ReactNode }) {
   const [messages, setMessages] = useState<BaseMessage[]>([]);
   const [artifact, setArtifact] = useState<ArtifactV3>();
   const [htmlWorkspace, setHtmlWorkspace] = useState<HtmlWorkspaceState>();
+  const [pendingWebGenerationRequest, setPendingWebGenerationRequest] =
+    useState<PendingWebGenerationRequest>();
   const [selectedBlocks, setSelectedBlocks] = useState<TextHighlight>();
   const [isStreaming, setIsStreaming] = useState(false);
   const [updateRenderedArtifactRequired, setUpdateRenderedArtifactRequired] =
@@ -269,6 +316,7 @@ export function GraphProvider({ children }: { children: ReactNode }) {
     setMessages([]);
     setArtifact(undefined);
     setHtmlWorkspace(undefined);
+    setPendingWebGenerationRequest(undefined);
     setFirstTokenReceived(true);
   };
 
@@ -1216,6 +1264,28 @@ export function GraphProvider({ children }: { children: ReactNode }) {
               });
             }
 
+            if (langgraphNode === "replyToGeneralInput" && !followupMessageId) {
+              const message = resolveAssistantMessage(nodeOutput);
+              if (message?.id) {
+                if (!followupMessageId) {
+                  followupMessageId = message.id;
+                }
+
+                setMessages((prevMessages) =>
+                  replaceOrInsertMessageChunk(prevMessages, message as any)
+                );
+
+                const confirmationRequest =
+                  message.additional_kwargs
+                    ?.pendingWebGenerationRequest as
+                    | PendingWebGenerationRequest
+                    | undefined;
+                if (confirmationRequest) {
+                  setPendingWebGenerationRequest(confirmationRequest);
+                }
+              }
+            }
+
             if (
               langgraphNode === "generateArtifact" &&
               !generateArtifactToolCallStr &&
@@ -1413,6 +1483,11 @@ export function GraphProvider({ children }: { children: ReactNode }) {
       messages: (thread.values as Record<string, any>)?.messages || undefined,
     };
     const castThreadValues = thread.values as Record<string, any>;
+    setPendingWebGenerationRequest(
+      (castThreadValues?.pendingWebGenerationRequest as
+        | PendingWebGenerationRequest
+        | undefined) || undefined
+    );
     if (castThreadValues?.artifact) {
       if (isDeprecatedArtifactType(castThreadValues.artifact)) {
         castValues.artifact = convertToArtifactV3(castThreadValues.artifact);
@@ -1461,6 +1536,7 @@ export function GraphProvider({ children }: { children: ReactNode }) {
       messages,
       artifact,
       htmlWorkspace,
+      pendingWebGenerationRequest,
       updateRenderedArtifactRequired,
       isArtifactSaved,
       firstTokenReceived,

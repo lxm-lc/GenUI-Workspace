@@ -27,6 +27,8 @@ import { Button } from "../ui/button";
 import { WEB_SEARCH_RESULTS_QUERY_PARAM } from "@/constants";
 import { Globe } from "lucide-react";
 import { useQueryState } from "nuqs";
+import { useGraphContext } from "@/contexts/GraphContext";
+import { v4 as uuidv4 } from "uuid";
 
 interface AssistantMessageProps {
   runId: string | undefined;
@@ -100,6 +102,73 @@ const WebSearchMessageComponent = ({ message }: { message: MessageState }) => {
 
 const WebSearchMessage = React.memo(WebSearchMessageComponent);
 
+const WebGenerationConfirmationComponent = ({
+  isLast,
+}: {
+  isLast: boolean;
+}) => {
+  const {
+    graphData: {
+      pendingWebGenerationRequest: currentPendingWebGenerationRequest,
+      streamMessage,
+    },
+  } = useGraphContext();
+
+  const isActive = Boolean(
+    isLast &&
+      currentPendingWebGenerationRequest?.requestId &&
+      currentPendingWebGenerationRequest?.status === "pending" &&
+      currentPendingWebGenerationRequest.routerDecision === "ASK_USER"
+  );
+
+  if (!isActive) {
+    return null;
+  }
+
+  const handleAction = async (webGenerationAction: "confirm" | "reject") => {
+    if (!currentPendingWebGenerationRequest) {
+      return;
+    }
+
+    await streamMessage({
+      messages: [
+        {
+          id: `web-generation-action-${uuidv4()}`,
+          role: "user",
+          content: currentPendingWebGenerationRequest.originalUserInput,
+          additional_kwargs: {
+            [OC_HIDE_FROM_UI_KEY]: true,
+            webGenerationAction,
+            webGenerationRequestId:
+              currentPendingWebGenerationRequest.requestId,
+          },
+        },
+      ],
+    });
+  };
+
+  return (
+    <div className="mx-8 mt-3 flex flex-wrap gap-2">
+      <Button
+        type="button"
+        onClick={() => handleAction("confirm")}
+        className="rounded-full bg-slate-900 text-white hover:bg-slate-800"
+      >
+        {"\u786e\u8ba4\u751f\u6210\u7f51\u9875"}
+      </Button>
+      <Button
+        type="button"
+        variant="secondary"
+        onClick={() => handleAction("reject")}
+        className="rounded-full"
+      >
+        {"\u4e0d\u7528\u751f\u6210"}
+      </Button>
+    </div>
+  );
+};
+const WebGenerationConfirmation = React.memo(WebGenerationConfirmationComponent);
+
 export const AssistantMessage: FC<AssistantMessageProps> = ({
   runId,
   feedbackSubmitted,
@@ -126,6 +195,7 @@ export const AssistantMessage: FC<AssistantMessageProps> = ({
 
       <div className="text-foreground col-span-2 col-start-2 row-start-1 my-1.5 max-w-xl break-words leading-7">
         <MessagePrimitive.Content components={{ Text: MarkdownText }} />
+        <WebGenerationConfirmation isLast={isLast} />
         {isLast && runId && (
           <MessagePrimitive.If lastOrHover assistant>
             <AssistantMessageBar
