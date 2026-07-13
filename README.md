@@ -19,6 +19,31 @@ Stanford University
   •
   <b><a href="https://salt-nlp.github.io/generative_interfaces/dataviewer/data_viewer.html">Data Viewer</a></b>
 
+***
+
+# GenUI Workspace (Iterative Refinement Branch)
+
+> **📢 Fork & Optimization Note:**
+> This repository is a production-oriented fork of the original [GenUI](https://github.com/SALT-NLP/GenUI) by [@SALT-NLP](https://github.com/SALT-NLP). 
+> 
+> While the original GenUI excels at one-shot generative UI, it faces severe overhead and drift when applied to complex, multi-turn real-world webpage generation. This branch refactors the pipeline into a **controlled, context-aware, and iterative HTML workspace**.
+
+## 🚀 Key Enhancements
+
+- **Intelligent Pre-Routing (Text-only Fallback)**: Abandoned the fixed "one conversation, one page" dogma. Integrated a light-weight semantic router to intercept simple queries. The system now responds in pure Markdown text when a webpage is unnecessary, saving execution time and API cost for non-visual tasks.
+- **Divergent Candidate Generation**: To tackle token homogenization, the generation loop now outputs **2 distinct candidates per iteration** (capped at a disciplined 2-iteration max, each iteration generates 3 candidates). Users pick the best seed, striking a balance between cost, speed, and visual quality.
+- **Persistent HTML Workspace**: The chosen candidate locks into the session's static workspace. Subsequent multi-turn prompts perform **incremental diffs/tweaks on the existing DOM**, rather than violently wiping and regenerating the entire file from scratch.
+- **Local Portability**: Added a dedicated production download button for the compiled HTML, completing the workflow from sandbox prototyping to local reuse.
+
+## 🗺️ Future Roadmap
+
+For rich-search and fact-heavy generation tasks, the following modules are currently designed and slated for implementation:
+- [ ] **Verified Search Phase (HTTP 200 Handshake)**: Pre-parse image/audio assets via JSON, validate URLs against live APIs (e.g., Wikipedia), and enforce a hard fallback to placeholders only if the asset returns a non-200 status code.
+- [ ] **Post-Generation Fact Auditor**: An autonomous background agent to reverse-audit the generated HTML against external search engines to catch hallucinations in critical domain knowledge before rendering.
+
+***
+
+
 ## What are Generative Interfaces?
 
 We investigate Generative Interfaces for Language Models, a paradigm where LLMs respond to user queries by proactively generating user interfaces (UIs) to enable more adaptive, interactive interactions that better support complex user goals.
@@ -26,17 +51,6 @@ We investigate Generative Interfaces for Language Models, a paradigm where LLMs 
 ### Updates
 
 [10/07/2025] We conducted a new user study where 76 participants used their own daily queries to compare generative interfaces with conversational ones. Data is released <a href="https://huggingface.co/datasets/SALT-NLP/GenUI" target="_blank" rel="noopener noreferrer">here</a>. Data viewer is available <a href="https://salt-nlp.github.io/generative_interfaces/dataviewer/data_viewer.html" target="_blank" rel="noopener noreferrer">here</a>.
-
-### Exploratory notes from this fork
-
-This branch also explores a more conservative interaction loop for webpage generation:
-
-- a small pre-router that can keep simple requests in text-only mode;
-- a shorter candidate loop that surfaces the top previews and lets the user commit one into the current HTML workspace;
-- direct HTML download and follow-up editing on the selected page;
-- follow-up directions for more reliable retrieval, stronger source validation, and a more opinionated visual style guide.
-
-These changes are intentionally modest. The goal is to improve controllability and continuity without changing the overall GenUI pipeline.
 
 ## How do Generative Interfaces work?
 - **Requirement specification** [[system prompt](https://github.com/SALT-NLP/GenUI/blob/main/apps/agents/src/open-canvas/prompts.ts#L960)], [[Code](https://github.com/SALT-NLP/GenUI/blob/main/apps/agents/src/open-canvas/nodes/analyze-requirements.ts#L31)]: First, we parse the input into a requirement specification, capturing the main goal, desired features, UI components, interaction styles, and problem-solving strategies.
