@@ -27,6 +27,17 @@ We investigate Generative Interfaces for Language Models, a paradigm where LLMs 
 
 [10/07/2025] We conducted a new user study where 76 participants used their own daily queries to compare generative interfaces with conversational ones. Data is released <a href="https://huggingface.co/datasets/SALT-NLP/GenUI" target="_blank" rel="noopener noreferrer">here</a>. Data viewer is available <a href="https://salt-nlp.github.io/generative_interfaces/dataviewer/data_viewer.html" target="_blank" rel="noopener noreferrer">here</a>.
 
+### Exploratory notes from this fork
+
+This branch also explores a more conservative interaction loop for webpage generation:
+
+- a small pre-router that can keep simple requests in text-only mode;
+- a shorter candidate loop that surfaces the top previews and lets the user commit one into the current HTML workspace;
+- direct HTML download and follow-up editing on the selected page;
+- follow-up directions for more reliable retrieval, stronger source validation, and a more opinionated visual style guide.
+
+These changes are intentionally modest. The goal is to improve controllability and continuity without changing the overall GenUI pipeline.
+
 ## How do Generative Interfaces work?
 - **Requirement specification** [[system prompt](https://github.com/SALT-NLP/GenUI/blob/main/apps/agents/src/open-canvas/prompts.ts#L960)], [[Code](https://github.com/SALT-NLP/GenUI/blob/main/apps/agents/src/open-canvas/nodes/analyze-requirements.ts#L31)]: First, we parse the input into a requirement specification, capturing the main goal, desired features, UI components, interaction styles, and problem-solving strategies.
 
